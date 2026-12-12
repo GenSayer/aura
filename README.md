@@ -1,3 +1,5 @@
+**NOTE: THIS IS AN UNOFFICIAL PORT FOR WINDOWS AND PLEASE NO NOT SEND ANY WINDOWS-RELATED BUGS TO UPSTREAM!** Open an issue here if you're sure it's a Windows-related bug, as upstream doesn't have a Windows port.
+
 # Aura
 
 [![CI](https://github.com/matjam/aura/actions/workflows/ci.yml/badge.svg)](https://github.com/matjam/aura/actions/workflows/ci.yml)
@@ -26,6 +28,8 @@ machine, so that what works there can be made to work on the old one.
 | Linux with GTK4 | mainstream, for testing | in development, `.deb` and AppImage |
 | Amiga with an accelerated 68k processor | legacy | planned |
 | macOS 11 or later | mainstream, for testing | in development, universal zip from CI |
+| Windows 95/NT 3.51+ | unofficial fork, for testing | in development, .zip builds coming soon |
+
 
 Aura is in early development. It loads web pages over HTTP and HTTPS
 (TLS 1.3 and 1.2), runs JavaScript, keeps cookies, blocks trackers with
