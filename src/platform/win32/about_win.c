@@ -43,9 +43,9 @@ typedef struct About {
 
 static About *g_about;
 
-static const char *const k_written = "Written by " AU_AUTHOR ", with help from Claude.\n"
+static const char *const k_written = "Originally Written by " AU_AUTHOR ", with help from Claude.\n"
                                      "Windows Port by GenSayer.";
-static const char *const k_url = "github.com/matjam/aura";
+static const char *const k_url = "github.com/gensayer/aura";
 
 static bool is_button(HWND h)
 {
@@ -100,7 +100,7 @@ static int layout(About *a, HDC dc)
 {
     int x = MARGIN + ICON + GAP, w = WIDTH - x - MARGIN, y = MARGIN;
     set_rect(&a->icon, MARGIN, MARGIN, ICON, ICON);
-    set_rect(&a->name, x, y, w, text_height(dc, a->title, "Aura", w));
+    set_rect(&a->name, x, y, w, text_height(dc, a->title, "Aura Win32", w));
     y = a->name.bottom;
     set_rect(&a->ver, x, y, w, text_height(dc, a->small, a->version, w));
     y = a->ver.bottom + 4;
