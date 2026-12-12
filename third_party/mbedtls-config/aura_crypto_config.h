@@ -108,7 +108,13 @@
 /* Implementation choices. Do not enable
  * MBEDTLS_ECDH_VARIANT_EVEREST_ENABLED: on big-endian PowerPC its X25519
  * gave wrong shared secrets (docs/tls13-feasibility.md). */
+#if defined(_WIN32) && defined(__alpha__)
+/* Windows NT on Alpha: that Clang has neither inline assembly nor a
+ * 128-bit type (docs/win32.md, "To build for NT on RISC"). */
+#define MBEDTLS_NO_UDBL_DIVISION
+#else
 #define MBEDTLS_HAVE_ASM
+#endif
 #define MBEDTLS_ECP_NIST_OPTIM
 #define MBEDTLS_AES_ROM_TABLES
 

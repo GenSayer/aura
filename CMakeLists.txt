@@ -18,19 +18,23 @@ endif()
 
 # The platform to build (docs/porting.md):
 #   macos9  the Mac OS 9 application (src/platform/macos9), with Retro68
-#   host    the aura-host tool and the tests (src/platform/host), on macOS
-#           or Linux
+#   host    the aura-host tool and the tests (src/platform/host), on macOS,
+#           Linux or Windows (there pass -DAURA_PLATFORM=host)
 #   gtk     the Linux GTK4 port (src/platform/gtk), native Wayland
 #   cocoa   the modern macOS port (src/platform/cocoa), AppKit, Aura.app
+#   win32   the Windows port (src/platform/win32), Win32 API, Aura.exe
 # Retro68's toolchain file sets CMAKE_SYSTEM_NAME to RetroPPC (or Retro68,
-# RetroCarbon), and the default follows it, so ./build.sh needs no option.
+# RetroCarbon), and the default follows it, so ./build.sh needs no option;
+# so does a toolchain for Windows (cmake/win32-i586.toolchain.cmake).
 if(CMAKE_SYSTEM_NAME MATCHES "Retro")
     set(AURA_PLATFORM_DEFAULT macos9)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Windows")
+    set(AURA_PLATFORM_DEFAULT win32)
 else()
     set(AURA_PLATFORM_DEFAULT host)
 endif()
-set(AURA_PLATFORM ${AURA_PLATFORM_DEFAULT} CACHE STRING "Platform to build: macos9, host, gtk or cocoa")
-set_property(CACHE AURA_PLATFORM PROPERTY STRINGS macos9 host gtk cocoa)
+set(AURA_PLATFORM ${AURA_PLATFORM_DEFAULT} CACHE STRING "Platform to build: macos9, host, gtk, cocoa or win32")
+set_property(CACHE AURA_PLATFORM PROPERTY STRINGS macos9 host gtk cocoa win32)
 if(AURA_PLATFORM STREQUAL "gtk")
     if(CMAKE_SYSTEM_NAME MATCHES "Retro")
         message(FATAL_ERROR "AURA_PLATFORM=gtk cannot be built with the Retro68 toolchain.")
@@ -45,13 +49,18 @@ elseif(AURA_PLATFORM STREQUAL "macos9")
             "run ./build.sh ppc, or configure an empty folder with "
             "-DCMAKE_TOOLCHAIN_FILE=.../retroppc.toolchain.cmake (docs/building.md).")
     endif()
+elseif(AURA_PLATFORM STREQUAL "win32")
+    if(NOT CMAKE_SYSTEM_NAME STREQUAL "Windows")
+        message(FATAL_ERROR "AURA_PLATFORM=win32 needs a Windows toolchain: run ./build.sh win32, or configure "
+            "with -DCMAKE_TOOLCHAIN_FILE=cmake/win32-i586.toolchain.cmake (docs/win32.md).")
+    endif()
 elseif(AURA_PLATFORM STREQUAL "host")
     if(CMAKE_SYSTEM_NAME MATCHES "Retro")
         message(FATAL_ERROR "AURA_PLATFORM=host cannot be built with the Retro68 toolchain; "
             "use AURA_PLATFORM=macos9 or leave it unset.")
     endif()
 else()
-    message(FATAL_ERROR "AURA_PLATFORM=${AURA_PLATFORM}: use macos9, host, gtk or cocoa (docs/building.md).")
+    message(FATAL_ERROR "AURA_PLATFORM=${AURA_PLATFORM}: use macos9, host, gtk, cocoa or win32 (docs/building.md).")
 endif()
 # Derived from AURA_PLATFORM for the files that test it
 # (third_party/quickjs.cmake, third_party/mbedtls.cmake).
@@ -59,6 +68,11 @@ if(AURA_PLATFORM STREQUAL "macos9")
     set(AURA_MACOS9 ON)
 else()
     set(AURA_MACOS9 OFF)
+endif()
+if(AURA_PLATFORM STREQUAL "win32")
+    set(AURA_WIN32 ON)
+else()
+    set(AURA_WIN32 OFF)
 endif()
 
 # The engine: every .c file under src/ except the platforms. Each area
@@ -79,6 +93,8 @@ if(AURA_PLATFORM STREQUAL "macos9")
     set(AURA_UA_KIND 0)
 elseif(AURA_PLATFORM STREQUAL "cocoa" OR APPLE)
     set(AURA_UA_KIND 1)
+elseif(AURA_PLATFORM STREQUAL "win32" OR WIN32)
+    set(AURA_UA_KIND 4)
 elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm64|ARM64)$")
     set(AURA_UA_KIND 3)
 else()
@@ -121,8 +137,19 @@ if(AURA_PLATFORM STREQUAL "macos9")
         add_subdirectory(src/platform/macos9)
     endif()
 elseif(AURA_PLATFORM STREQUAL "host")
-    # The POSIX services, then the tool that uses them.
-    add_subdirectory(src/platform/posix)
+    # The POSIX services, then the tool that uses them. On Windows
+    # (comp/x64, docs/win32.md "To test") the same names over the Win32
+    # services; QuickJS keeps its threads and atomics, as on the other
+    # hosts, so it needs Vista's declarations.
+    if(WIN32)
+        add_subdirectory(src/platform/win32)
+        target_compile_definitions(aura_quickjs PRIVATE _WIN32_WINNT=0x0600)
+        # The tests that are shell scripts run through Git's sh.
+        find_program(AURA_TEST_SH sh HINTS "C:/Program Files/Git/usr/bin" "C:/Program Files/Git/bin")
+        add_compile_options(-include ${CMAKE_SOURCE_DIR}/src/platform/win32/host_compat.h)
+    else()
+        add_subdirectory(src/platform/posix)
+    endif()
     add_subdirectory(src/platform/host)
     enable_testing()
     # Each folder in tests/ with a CMakeLists.txt is one test area.
@@ -142,4 +169,7 @@ elseif(AURA_PLATFORM STREQUAL "cocoa")
     enable_language(OBJC)
     add_subdirectory(src/platform/posix)
     add_subdirectory(src/platform/cocoa)
+elseif(AURA_PLATFORM STREQUAL "win32")
+    # The Windows port (docs/win32.md).
+    add_subdirectory(src/platform/win32)
 endif()

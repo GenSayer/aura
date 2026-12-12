@@ -646,9 +646,7 @@ static AuTime host_now(void *ctx)
 {
     (void)ctx;
     time_t t = time(NULL);
-    struct tm lt;
-    localtime_r(&t, &lt);
-    return (AuTime)t + (AuTime)lt.tm_gmtoff;
+    return (AuTime)t + (AuTime)au_posix_utc_offset();
 }
 
 static bool host_read_url(void *ctx, const char *url, char **data, size_t *len)
@@ -1389,7 +1387,7 @@ static void print_chrome_state(AuBrowserWindow *w, const char *when)
            w->layout.page.y1 - w->layout.page.y0);
 }
 
-/* crypto for pages: the system's random device. --no-entropy makes it
+/* crypto for pages: the system's generator. --no-entropy makes it
  * answer as the Mac OS 9 pool does before it has gathered enough. */
 static bool host_no_entropy;
 static bool host_random(void *ctx, void *buf, size_t len)
@@ -1397,12 +1395,7 @@ static bool host_random(void *ctx, void *buf, size_t len)
     (void)ctx;
     if (host_no_entropy)
         return false;
-    FILE *f = fopen("/dev/urandom", "rb");
-    if (!f)
-        return false;
-    size_t got = len ? fread(buf, 1, len, f) : 0;
-    fclose(f);
-    return got == len;
+    return !len || au_posix_entropy(buf, len);
 }
 
 static int cmd_chrome(AuFontSet *fonts, const char *out, ChromeOpts *o)
@@ -1512,8 +1505,17 @@ static int cmd_chrome(AuFontSet *fonts, const char *out, ChromeOpts *o)
             char path[4096];
             if (t[0] == '/')
                 snprintf(path, sizeof path, "%s", t);
+#ifdef _WIN32
+            else if (t[0] && t[1] == ':')
+                snprintf(path, sizeof path, "%s", t);
+#endif
             else if (getcwd(path, sizeof path - 2))
                 snprintf(path + strlen(path), sizeof path - strlen(path), "/%s", t);
+#ifdef _WIN32
+            for (char *p = path; *p; p++)
+                if (*p == '\\')
+                    *p = '/';
+#endif
             url = au_url_from_path(path, '/');
         }
         au_bw_new_tab(w, url ? url : o->tabs[i], true, w->ntabs);

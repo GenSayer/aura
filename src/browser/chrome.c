@@ -275,18 +275,55 @@ int au_chrome_drop_index(const AuChromeLayout *l, int x, int y)
 
 /* ---- Painting helpers ---- */
 
-/* Platinum greys. */
-#define C_FACE AU_RGB(221, 221, 221)
+/* The colours: Platinum greys unless the state names a palette
+ * (au_chrome_paint sets pal for the length of one paint). */
+const AuChromePalette au_chrome_platinum = {
+    .face = AU_RGB(221, 221, 221),
+    .light = AU_RGB(255, 255, 255),
+    .shadow = AU_RGB(153, 153, 153),
+    .frame = AU_RGB(102, 102, 102),
+    .dark = AU_RGB(68, 68, 68),
+    .ink = AU_RGB(0, 0, 0),
+    .icon = AU_RGB(34, 34, 34),
+    .icon_off = AU_RGB(160, 160, 160),
+    .field = AU_RGB(255, 255, 255),
+    .focus = AU_RGB(128, 128, 204),
+    .button_hover = AU_RGB(232, 232, 232),
+    .button_pressed = AU_RGB(150, 150, 150),
+    .pressed_hi = AU_RGB(120, 120, 120),
+    .pressed_lo = AU_RGB(180, 180, 180),
+    .strip = AU_RGB(190, 190, 190),
+    .strip_line = AU_RGB(170, 170, 170),
+    .column = AU_RGB(210, 210, 210),
+    .column_line = AU_RGB(190, 190, 190),
+    .tab_off = AU_RGB(200, 200, 200),
+    .tab_hover = AU_RGB(214, 214, 214),
+    .tab_off_edge = AU_RGB(170, 170, 170),
+    .row_active = AU_RGB(236, 236, 236),
+    .ink_inactive = AU_RGB(110, 110, 110),
+    .ink_unloaded = AU_RGB(142, 142, 142),
+    .glyph = AU_RGB(100, 100, 100),
+    .close_hover = AU_RGB(160, 160, 160),
+    .close_pressed = AU_RGB(110, 110, 110),
+    .close_ink = AU_RGB(80, 80, 80),
+    .divider = AU_RGB(210, 210, 210),
+    .splitter_hot = AU_RGB(200, 200, 200),
+    .flat_buttons = false,
+};
+
+static const AuChromePalette *pal = &au_chrome_platinum;
+
+#define C_FACE (pal->face)
 #define C_FACE_DARK AU_RGB(204, 204, 204)
-#define C_LIGHT AU_RGB(255, 255, 255)
-#define C_SHADOW AU_RGB(153, 153, 153)
-#define C_FRAME AU_RGB(102, 102, 102)
-#define C_DARK AU_RGB(68, 68, 68)
-#define C_INK AU_RGB(0, 0, 0)
-#define C_ICON AU_RGB(34, 34, 34)
-#define C_ICON_OFF AU_RGB(160, 160, 160)
-#define C_TAB_OFF AU_RGB(200, 200, 200)
-#define C_FOCUS AU_RGB(128, 128, 204)
+#define C_LIGHT (pal->light)
+#define C_SHADOW (pal->shadow)
+#define C_FRAME (pal->frame)
+#define C_DARK (pal->dark)
+#define C_INK (pal->ink)
+#define C_ICON (pal->icon)
+#define C_ICON_OFF (pal->icon_off)
+#define C_TAB_OFF (pal->tab_off)
+#define C_FOCUS (pal->focus)
 
 static void fill_box(AuCanvas *c, int x0, int y0, int x1, int y1, AuColor col)
 {
@@ -300,9 +337,9 @@ static void vline(AuCanvas *c, int x, int y0, int y1, AuColor col) { fill_box(c,
 /* A raised (or pressed) Platinum bevel with a frame. */
 static void bevel(AuCanvas *c, AuIRect r, bool pressed, bool hover)
 {
-    AuColor face = pressed ? AU_RGB(150, 150, 150) : hover ? AU_RGB(232, 232, 232) : C_FACE;
-    AuColor hi = pressed ? AU_RGB(120, 120, 120) : C_LIGHT;
-    AuColor lo = pressed ? AU_RGB(180, 180, 180) : C_SHADOW;
+    AuColor face = pressed ? pal->button_pressed : hover ? pal->button_hover : C_FACE;
+    AuColor hi = pressed ? pal->pressed_hi : C_LIGHT;
+    AuColor lo = pressed ? pal->pressed_lo : C_SHADOW;
     fill_box(c, r.x0 + 1, r.y0 + 1, r.x1 - 1, r.y1 - 1, face);
     hline(c, r.x0 + 1, r.x1 - 1, r.y0 + 1, hi);
     vline(c, r.x0 + 1, r.y0 + 1, r.y1 - 1, hi);
@@ -499,10 +536,10 @@ static void icon_close(AuCanvas *c, AuIRect r, bool hover, bool pressed)
         AuPath p;
         au_path_init(&p);
         au_path_ellipse(&p, cx, cy, 6, 6);
-        au_fill_path(c, &p, AU_FILL_NONZERO, pressed ? AU_RGB(110, 110, 110) : AU_RGB(160, 160, 160));
+        au_fill_path(c, &p, AU_FILL_NONZERO, pressed ? pal->close_pressed : pal->close_hover);
         au_path_free(&p);
     }
-    AuColor col = hover || pressed ? C_LIGHT : AU_RGB(80, 80, 80);
+    AuColor col = hover || pressed ? C_LIGHT : pal->close_ink;
     line(c, cx - 3, cy - 3, cx + 3, cy + 3, 1.5f, col);
     line(c, cx + 3, cy - 3, cx - 3, cy + 3, 1.5f, col);
 }
@@ -677,6 +714,8 @@ static void tool_button(AuCanvas *c, const AuChromeState *s, AuIRect r, AuHitPar
 {
     bool hover = enabled && is(s->hover, part, -1);
     bool pressed = enabled && hover && is(s->pressed, part, -1);
+    if (pal->flat_buttons && !hover && !pressed)
+        return; /* flat until the pointer is over it */
     bevel(c, r, pressed, hover);
 }
 
@@ -690,8 +729,8 @@ static const char *tab_label(const AuChromeTab *t)
 static AuColor tab_ink(const AuChromeState *s, int i)
 {
     if (s->tabs[i].unloaded)
-        return AU_RGB(142, 142, 142);
-    return s->active_window ? C_INK : AU_RGB(110, 110, 110);
+        return pal->ink_unloaded;
+    return s->active_window ? C_INK : pal->ink_inactive;
 }
 
 static void paint_tab_top(AuCanvas *c, ChromeFont lf, const AuChromeLayout *l, const AuChromeState *s, int i)
@@ -701,7 +740,7 @@ static void paint_tab_top(AuCanvas *c, ChromeFont lf, const AuChromeLayout *l, c
     bool hover = is(s->hover, AU_HIT_TAB, i) || is(s->hover, AU_HIT_TAB_CLOSE, i);
     int y0 = active ? r.y0 : r.y0 + 2;
     int x0 = r.x0, x1 = r.x1 - 1; /* a 1-pixel gap between tabs */
-    AuColor face = active ? C_FACE : hover ? AU_RGB(214, 214, 214) : C_TAB_OFF;
+    AuColor face = active ? C_FACE : hover ? pal->tab_hover : C_TAB_OFF;
     int y1 = active ? r.y1 : r.y1 - 1;
     fill_box(c, x0 + 1, y0 + 1, x1 - 1, y1, face);
     /* Frame: top with cut corners, sides. */
@@ -713,7 +752,7 @@ static void paint_tab_top(AuCanvas *c, ChromeFont lf, const AuChromeLayout *l, c
     /* Inner highlight and shadow. */
     hline(c, x0 + 2, x1 - 2, y0 + 1, C_LIGHT);
     vline(c, x0 + 1, y0 + 2, y1, C_LIGHT);
-    vline(c, x1 - 2, y0 + 2, y1, active ? C_SHADOW : AU_RGB(170, 170, 170));
+    vline(c, x1 - 2, y0 + 2, y1, active ? C_SHADOW : pal->tab_off_edge);
     if (active)
         hline(c, x0 + 2, x1 - 2, r.y1 - 1, C_FACE); /* open into the toolbar */
     if (s->tabs[i].loading)
@@ -721,7 +760,7 @@ static void paint_tab_top(AuCanvas *c, ChromeFont lf, const AuChromeLayout *l, c
     else if (s->tabs[i].icon)
         site_icon(c, s->tabs[i].icon, x0 + 3, y0 + 2 + (y1 - y0 - 2 - 16) / 2);
     else
-        icon_page(c, (float)x0 + 7, (float)y0 + 5, AU_RGB(100, 100, 100));
+        icon_page(c, (float)x0 + 7, (float)y0 + 5, pal->glyph);
     AuIRect cr = au_chrome_tab_close_rect(l, i);
     AuIRect tr = irect(x0 + 21, y0 + 1, cr.x0 - 2, y1);
     text_in(c, lf, 12, tr, tab_label(&s->tabs[i]), tab_ink(s, i), false);
@@ -738,16 +777,16 @@ static void paint_tab_left(AuCanvas *c, ChromeFont lf, const AuChromeLayout *l, 
     if (active) {
         AuIRect b = irect(r.x0 + 3, r.y0 + 1, r.x1 - 3, r.y1 - 1);
         bevel(c, b, false, false);
-        fill_box(c, b.x0 + 2, b.y0 + 2, b.x1 - 2, b.y1 - 2, AU_RGB(236, 236, 236));
+        fill_box(c, b.x0 + 2, b.y0 + 2, b.x1 - 2, b.y1 - 2, pal->row_active);
     } else if (hover) {
-        fill_box(c, r.x0 + 3, r.y0 + 1, r.x1 - 3, r.y1 - 1, AU_RGB(214, 214, 214));
+        fill_box(c, r.x0 + 3, r.y0 + 1, r.x1 - 3, r.y1 - 1, pal->tab_hover);
     }
     if (s->tabs[i].loading)
         throbber(c, irect(r.x0 + 4, r.y0, r.x0 + 24, r.y1), true, s->throbber_frame);
     else if (s->tabs[i].icon)
         site_icon(c, s->tabs[i].icon, r.x0 + 6, r.y0 + (r.y1 - r.y0 - 16) / 2);
     else
-        icon_page(c, (float)r.x0 + 9, (float)r.y0 + 5, AU_RGB(100, 100, 100));
+        icon_page(c, (float)r.x0 + 9, (float)r.y0 + 5, pal->glyph);
     AuIRect cr = au_chrome_tab_close_rect(l, i);
     AuIRect tr = irect(r.x0 + 25, r.y0, (active || hover) ? cr.x0 - 2 : r.x1 - 6, r.y1);
     text_in(c, lf, 12, tr, tab_label(&s->tabs[i]), tab_ink(s, i), false);
@@ -773,12 +812,12 @@ static void paint_tabs(AuCanvas *c, AuFontSet *fonts, const AuChromeLayout *l, c
     if (l->position == AU_TABS_TOP) {
         /* Strip background: a little darker than the toolbar, with a
          * frame line along the bottom that the active tab opens. */
-        fill_box(c, st.x0, st.y0, st.x1, st.y1, AU_RGB(190, 190, 190));
-        hline(c, st.x0, st.x1, st.y0, AU_RGB(170, 170, 170));
+        fill_box(c, st.x0, st.y0, st.x1, st.y1, pal->strip);
+        hline(c, st.x0, st.x1, st.y0, pal->strip_line);
         hline(c, st.x0, st.x1, st.y1 - 1, C_FRAME);
     } else {
-        fill_box(c, st.x0, st.y0, st.x1, st.y1, AU_RGB(210, 210, 210));
-        vline(c, st.x1 - 1, st.y0, st.y1, AU_RGB(190, 190, 190));
+        fill_box(c, st.x0, st.y0, st.x1, st.y1, pal->column);
+        vline(c, st.x1 - 1, st.y0, st.y1, pal->column_line);
         /* The new-tab row is a button with a label. */
         bool hover = is(s->hover, AU_HIT_NEW_TAB, -1);
         bevel(c, l->new_tab, hover && is(s->pressed, AU_HIT_NEW_TAB, -1), hover);
@@ -847,7 +886,7 @@ static void paint_toolbar(AuCanvas *c, AuFontSet *fonts, const AuChromeLayout *l
 
     /* Address field. */
     AuIRect a = l->address;
-    fill_box(c, a.x0 + 2, a.y0 + 2, a.x1 - 2, a.y1 - 2, C_LIGHT);
+    fill_box(c, a.x0 + 2, a.y0 + 2, a.x1 - 2, a.y1 - 2, pal->field);
     sunken(c, a);
     if (s->field_focused) {
         AuIRect f = irect(a.x0 - 2, a.y0 - 2, a.x1 + 2, a.y1 + 2);
@@ -855,7 +894,7 @@ static void paint_toolbar(AuCanvas *c, AuFontSet *fonts, const AuChromeLayout *l
         au_draw_border(c, frect(f), &bd, NULL);
     }
     icon_security(c, l->security, s->security);
-    vline(c, l->security.x1 + 1, a.y0 + 4, a.y1 - 4, AU_RGB(210, 210, 210));
+    vline(c, l->security.x1 + 1, a.y0 + 4, a.y1 - 4, pal->divider);
     if (s->draw_field_text && s->field_text) {
         ChromeFont f = small_font(fonts, s);
         au_canvas_clip_push(c, frect(l->address_text));
@@ -964,6 +1003,8 @@ static bool touches(AuIRect a, AuIRect clip)
 
 void au_chrome_paint(AuCanvas *c, AuFontSet *fonts, const AuChromeLayout *l, const AuChromeState *s, AuIRect clip)
 {
+    const AuChromePalette *saved = pal;
+    pal = s->palette ? s->palette : &au_chrome_platinum;
     au_canvas_clip_push(c, frect(clip));
     if (touches(l->tabstrip, clip))
         paint_tabs(c, fonts, l, s);
@@ -972,7 +1013,7 @@ void au_chrome_paint(AuCanvas *c, AuFontSet *fonts, const AuChromeLayout *l, con
     if (!au_irect_empty(l->splitter) && touches(l->splitter, clip)) {
         AuIRect sp = l->splitter;
         bool hot = is(s->hover, AU_HIT_SPLITTER, -1) || is(s->pressed, AU_HIT_SPLITTER, -1);
-        fill_box(c, sp.x0, sp.y0, sp.x1, sp.y1, hot ? AU_RGB(200, 200, 200) : C_FACE);
+        fill_box(c, sp.x0, sp.y0, sp.x1, sp.y1, hot ? pal->splitter_hot : C_FACE);
         vline(c, sp.x0, sp.y0, sp.y1, C_LIGHT);
         vline(c, sp.x1 - 1, sp.y0, sp.y1, C_FRAME);
         /* A grip: three short dashes in the middle. */
@@ -988,4 +1029,5 @@ void au_chrome_paint(AuCanvas *c, AuFontSet *fonts, const AuChromeLayout *l, con
         (touches(l->vscroll, clip) || touches(l->grow, clip) || touches(l->hscroll, clip)))
         paint_standins(c, l);
     au_canvas_clip_pop(c);
+    pal = saved;
 }

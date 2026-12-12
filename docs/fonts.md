@@ -52,6 +52,19 @@ every face parses and draws.
   a smaller one is read whole, on Mac OS 9 into temporary memory when
   there is room.
 
+## Family names of condensed and expanded faces
+
+A font file can carry two family names: name 16 ("Arial"), which groups
+every width, and name 1 ("Arial Narrow"). Aura uses name 16, but for a
+face whose `OS/2` width class is not normal (1 to 9 and not 5) it uses
+name 1 (`au_font_face_parse` in `src/paint/sfnt.c`). `font-stretch` only sets
+a variable font's `wdth` axis and does not choose between faces, so under
+name 16 Arial Narrow, which Office installs,
+could be drawn wherever a page asked for Arial. `test_family_by_width` in
+`tests/paint/test_font.c` checks it. When you change how faces are named,
+raise `INDEX_RULES` in `src/platform/win32/fonts_win.c` as well: the
+Windows port caches the names in `System Fonts.idx`.
+
 ## Paged faces
 
 A paged face keeps its glyph outlines in the file (`src/paint/fontpage.c`).

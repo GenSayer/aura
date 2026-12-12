@@ -13,6 +13,11 @@ target_link_libraries(test_layout_scaling aura_engine m)
 target_include_directories(test_layout_scaling PRIVATE ${CMAKE_SOURCE_DIR}/src)
 add_test(NAME layout_scaling COMMAND test_layout_scaling)
 set_tests_properties(layout_scaling PROPERTIES TIMEOUT 600)
+# Windows' clock() is wall-clock time, so the measurements must not share
+# the processors with other tests there.
+if(WIN32)
+    set_tests_properties(layout_scaling PROPERTIES RUN_SERIAL ON)
+endif()
 
 # Mixed scripts, symbols and emoji with the bundled fonts.
 add_executable(test_layout_fonts test_fonts.c)

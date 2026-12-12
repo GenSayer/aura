@@ -123,6 +123,24 @@ typedef struct AuChromeTab {
     float progress;   /* 0..1 while loading, else 0 */
 } AuChromeTab;
 
+/* The chrome's colours. au_chrome_platinum is Mac OS 9's Platinum, the
+ * default; a port may fill one from its system's colours (Windows does,
+ * from GetSysColor) to draw the same shapes in its own scheme. */
+typedef struct AuChromePalette {
+    AuColor face, light, shadow, frame, dark; /* button face and bevels */
+    AuColor ink, icon, icon_off;              /* labels, toolbar icons, disabled icons */
+    AuColor field, focus;                     /* the address field and its focus ring */
+    AuColor button_hover, button_pressed, pressed_hi, pressed_lo;
+    AuColor strip, strip_line;   /* the top tab strip and its top line */
+    AuColor column, column_line; /* the left tab column and its right edge */
+    AuColor tab_off, tab_hover, tab_off_edge, row_active;
+    AuColor ink_inactive, ink_unloaded, glyph; /* dimmed labels, the page glyph */
+    AuColor close_hover, close_pressed, close_ink;
+    AuColor divider, splitter_hot;
+    bool flat_buttons; /* toolbar buttons show a bevel only under the pointer */
+} AuChromePalette;
+extern const AuChromePalette au_chrome_platinum;
+
 typedef struct AuChromeState {
     const AuChromeTab *tabs;
     int active;
@@ -147,6 +165,7 @@ typedef struct AuChromeState {
      * titles and status text get per-character fallback. NULL: the plain
      * faces, without fallback. */
     AuFontList *label_list, *small_list;
+    const AuChromePalette *palette; /* NULL: au_chrome_platinum */
 } AuChromeState;
 
 /* Paints the chrome (everything but the page area) inside clip. */

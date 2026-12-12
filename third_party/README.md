@@ -93,7 +93,9 @@ records where the code came from and how to update it.
   the regexp bytecode (Discord's main script has a 343-group literal),
   and `0025` reading a module's bytecode without resolving its imports
   (`JS_READ_OBJ_NO_RESOLVE`), for the modules Aura keeps in its script
-  cache.
+  cache, and `0026` no QuickJS threads where `AURA_QJS_NO_THREADS` is
+  defined (the Windows build: the thread wrappers call Vista APIs that
+  Windows 95 and NT 3.51 lack).
 - **Tests:** `quickjs/tests` holds the subset of upstream's `tests/`
   folder that needs no `quickjs-libc` (no `qjs:std`, `qjs:os`, `bjson`,
   workers or test262 harness); the microbenchmark is left out.

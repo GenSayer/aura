@@ -1,0 +1,20 @@
+Build for Windows 95 and NT 3.51 without QuickJS threads.
+
+On _WIN32, cutils.h turns on its thread wrappers, which call Vista
+APIs (InitOnceExecuteOnce, InitializeConditionVariable,
+WakeConditionVariable, ...); Windows 95 and NT 3.51 export none of
+them, and Aura uses no QuickJS threads. AURA_QJS_NO_THREADS sets
+JS_HAVE_THREADS 0, as macintosh does. The Win32 build defines it with
+JS_NO_ATOMICS (docs/win32.md).
+
+--- a/cutils.h
++++ b/cutils.h
+@@ -646,7 +646,7 @@ static inline int js_exepath(char* buffer, size_t* size);
+ 
+ /* Cross-platform threading APIs. */
+ 
+-#if defined(EMSCRIPTEN) || defined(__wasi__) || defined(__DJGPP) || defined(macintosh)
++#if defined(EMSCRIPTEN) || defined(__wasi__) || defined(__DJGPP) || defined(macintosh) || defined(AURA_QJS_NO_THREADS)
+ 
+ #define JS_HAVE_THREADS 0
+ 

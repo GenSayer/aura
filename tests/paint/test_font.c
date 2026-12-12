@@ -25,16 +25,24 @@ typedef struct {
     size_t off, len;
 } Tab;
 
-static size_t build_font(uint8_t *out)
+/* width: 0, or the width class of an OS/2 table, and then the names are
+ * family "TestSans", typographic family "Test". */
+static size_t build_font_width(uint8_t *out, unsigned width)
 {
     W w = {{0}, 0};
     Tab t[10];
     int nt = 0;
-    /* Directory placeholder: 12 + 16 * 9. */
-    const int ntables = 9;
+    /* Directory placeholder. */
+    const int ntables = width ? 10 : 9;
     w.n = 12 + 16 * ntables;
 #define BEGIN(name) do { pad4(&w); t[nt].tag = name; t[nt].off = w.n; } while (0)
 #define END() do { t[nt].len = w.n - t[nt].off; nt++; } while (0)
+    if (width) {
+        BEGIN("OS/2");
+        w16(&w, 0); w16(&w, 0); w16(&w, 400); w16(&w, width);
+        for (int i = 0; i < 35; i++) w16(&w, 0);
+        END();
+    }
     BEGIN("cmap");
     w16(&w, 0); w16(&w, 1);          /* version, 1 subtable */
     w16(&w, 3); w16(&w, 1); w32(&w, 12); /* Windows Unicode BMP */
@@ -105,8 +113,11 @@ static size_t build_font(uint8_t *out)
     w32(&w, 0x00005000); w16(&w, 4);
     END();
     BEGIN("name");
-    w16(&w, 0); w16(&w, 1); w16(&w, 6 + 12);
+    w16(&w, 0); w16(&w, width ? 2 : 1); w16(&w, width ? 6 + 24 : 6 + 12);
     w16(&w, 3); w16(&w, 1); w16(&w, 0x409); w16(&w, 1); w16(&w, 16); w16(&w, 0);
+    if (width) {
+        w16(&w, 3); w16(&w, 1); w16(&w, 0x409); w16(&w, 16); w16(&w, 8); w16(&w, 0);
+    }
     const char *nm = "TestSans";
     for (const char *c = nm; *c; c++) w16(&w, (unsigned char)*c);
     END();
@@ -124,6 +135,8 @@ static size_t build_font(uint8_t *out)
 #undef BEGIN
 #undef END
 }
+
+static size_t build_font(uint8_t *out) { return build_font_width(out, 0); }
 
 static double glyph_area(const AuFontFace *f, uint16_t g, float scale, int w, int h)
 {
@@ -269,6 +282,29 @@ static uint8_t *read_file(const char *path, size_t *len)
     *len = fread(d, 1, (size_t)n, f);
     fclose(f);
     return d;
+}
+
+/* A face of the normal width goes by its typographic family; a condensed
+ * or expanded one by its own name, so that "Arial" is not Arial Narrow. */
+static void test_family_by_width(void)
+{
+    static uint8_t data[4096];
+    static const struct { unsigned width; const char *family; } rows[] = {
+        {5, "Test"}, {3, "TestSans"}, {7, "TestSans"}, {1, "TestSans"}, {9, "TestSans"}, {10, "Test"}, {0xFFFF, "Test"},
+    };
+    for (size_t i = 0; i < sizeof rows / sizeof *rows; i++) {
+        size_t len = build_font_width(data, rows[i].width);
+        AuFontFace *f = au_font_face_new(data, len, 0);
+        CHECK(f && !strcmp(f->family, rows[i].family));
+        au_font_face_free(f);
+        /* Cut off anywhere, it is read or refused, not read past. */
+        for (size_t n = 0; n < len; n++) {
+            uint8_t *cut = au_alloc(n ? n : 1);
+            memcpy(cut, data, n);
+            au_font_face_free(au_font_face_new(cut, n, 0));
+            au_free(cut);
+        }
+    }
 }
 
 static void test_built_font(void)
@@ -465,6 +501,7 @@ static void test_system_fonts(void)
 void test_fonts(void)
 {
     test_built_font();
+    test_family_by_width();
     test_matching();
     test_system_fonts();
     /* Garbage: not a font. */

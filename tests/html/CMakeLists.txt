@@ -9,6 +9,11 @@ target_link_libraries(test_html_api aura_engine)
 
 # API, serializer, encoding, script and scaling tests.
 add_test(NAME html_api COMMAND test_html_api)
+# Windows' clock() is wall-clock time, so its scaling checks must not share
+# the processors with other tests there.
+if(WIN32)
+    set_tests_properties(html_api PROPERTIES RUN_SERIAL ON)
+endif()
 
 # The <meta charset> prescan (src/html/input.c), with a short fuzz run;
 # pass a larger count for a long session.
@@ -24,10 +29,10 @@ add_test(NAME html_cases COMMAND test_html_tree ${HTML_CASES})
 # by tests/html/fetch-suite.sh into build/. The runner script skips (exit
 # 77) when they are absent.
 add_test(NAME html5lib_tokenizer
-         COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/run-suite.sh tokenizer $<TARGET_FILE:test_html_tokenizer>
+         COMMAND ${AURA_TEST_SH} ${CMAKE_CURRENT_SOURCE_DIR}/run-suite.sh tokenizer $<TARGET_FILE:test_html_tokenizer>
                  ${CMAKE_SOURCE_DIR}/build ${CMAKE_CURRENT_SOURCE_DIR}/expected-failures.txt)
 add_test(NAME html5lib_tree
-         COMMAND ${CMAKE_CURRENT_SOURCE_DIR}/run-suite.sh tree $<TARGET_FILE:test_html_tree>
+         COMMAND ${AURA_TEST_SH} ${CMAKE_CURRENT_SOURCE_DIR}/run-suite.sh tree $<TARGET_FILE:test_html_tree>
                  ${CMAKE_SOURCE_DIR}/build ${CMAKE_CURRENT_SOURCE_DIR}/expected-failures.txt)
 set_tests_properties(html5lib_tokenizer html5lib_tree PROPERTIES SKIP_RETURN_CODE 77)
 

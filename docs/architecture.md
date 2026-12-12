@@ -34,6 +34,7 @@ below.
 | `tests/frames` | nested documents: the document view with a table of pages, and a browser window over the fake transport | [`frames.md`](frames.md) |
 | `tests/canvas` | the canvas element and its 2D context: the context in C, a fuzzer, the document view over made-up origins, script pages, reference pictures | [`canvas.md`](canvas.md) |
 | `tests/js` | binding, loop, limit, lifetime, security and worker scripts for `aura-host js`, scripted pages for `aura-host page`, the benchmark | [`javascript.md`](javascript.md) |
+| `tests/win32` | the Win32 services (files, clocks, entropy, sockets, coroutines, fonts), on Windows only | [`win32.md`](win32.md) |
 | `tests/webapi` | script requests over the fake transport (methods, headers, CORS, redirects), the CORS rules and the digests | [`script-requests-and-cors.md`](script-requests-and-cors.md) |
 | `assets/fonts` | the bundled fonts, their licences and `fonts.idx` | [`fonts.md`](fonts.md) |
 | `assets/net` | `aura-roots.bin`, the root certificate store | [`tls.md`](tls.md) |

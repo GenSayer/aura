@@ -1,0 +1,41 @@
+/* Aura.exe's resources (docs/win32.md, "Resources"), configured by
+ * CMake with the version from src/browser/credits.h. Numbers stand for
+ * the header names so that no Windows header is needed: windres, llvm-rc
+ * and the period SDKs' rc all read it. */
+
+/* The application icon: the kookaburra, made by tools/make-icon.py. The
+ * window class and the shell load it as icon 1. */
+1 ICON "@AURA_RC_DIR@/aura.ico"
+
+/* RT_MANIFEST (24), CREATEPROCESS_MANIFEST_RESOURCE_ID (1): read by
+ * Windows XP and later, ignored before. */
+1 24 "@AURA_RC_DIR@/aura.manifest"
+
+1 VERSIONINFO
+FILEVERSION @AURA_V1@,@AURA_V2@,@AURA_V3@,0
+PRODUCTVERSION @AURA_V1@,@AURA_V2@,@AURA_V3@,0
+FILEFLAGSMASK 0x3F
+FILEFLAGS 0
+FILEOS 0x40004 /* VOS_NT_WINDOWS32 */
+FILETYPE 1     /* VFT_APP */
+FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Aura\0"
+            VALUE "FileDescription", "Aura web browser\0"
+            VALUE "FileVersion", "@AURA_VERSION@\0"
+            VALUE "InternalName", "Aura\0"
+            VALUE "LegalCopyright", "MIT License\0"
+            VALUE "OriginalFilename", "Aura.exe\0"
+            VALUE "ProductName", "Aura\0"
+            VALUE "ProductVersion", "@AURA_VERSION@\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

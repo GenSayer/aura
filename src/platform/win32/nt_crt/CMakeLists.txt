@@ -1,0 +1,51 @@
+# The C runtime of the RISC builds (docs/win32.md, "The C runtime on
+# RISC"): import libraries for crtdll.dll, and the C99 functions it lacks.
+set(AURA_NT_MACHINE ${CMAKE_SYSTEM_PROCESSOR})
+set(AURA_NT_DEFS crtdll)
+# ARM (cmake/win32-arm.toolchain.cmake): msvcrt.dll, and import libraries
+# of the system's DLLs made now from the ARM64 toolchain's lists
+# (tools/win-implibs.py), in AURA_NT_LIBDIR, where the link looks.
+if(AURA_NT_CRT_DLL STREQUAL "msvcrt")
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    get_filename_component(_aura_mingw_lib "${AURA_NT_INCLUDE}/../lib" ABSOLUTE)
+    execute_process(
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/win-implibs.py
+            --nm ${AURA_NT_LLVM}/bin/llvm-nm.exe --dlltool ${AURA_NT_LLVM}/bin/llvm-dlltool.exe
+            --machine ${AURA_NT_ARCH} --from ${_aura_mingw_lib} --out ${AURA_NT_LIBDIR}
+            --crt ${CMAKE_CURRENT_SOURCE_DIR}/crtdll.def
+            kernel32 user32 gdi32 advapi32 comctl32 comdlg32 shell32 wsock32
+        RESULT_VARIABLE _aura_implibs)
+    if(NOT _aura_implibs EQUAL 0)
+        message(FATAL_ERROR "tools/win-implibs.py failed")
+    endif()
+    set(AURA_NT_DEFS)
+    set(AURA_NT_IMPORT_LIBS ${AURA_NT_LIBDIR}/msvcrt.lib)
+endif()
+if(AURA_NT_ARCH STREQUAL "alpha")
+    list(APPEND AURA_NT_DEFS crtdll-alpha)
+endif()
+if(NOT AURA_NT_CRT_DLL STREQUAL "msvcrt")
+    set(AURA_NT_IMPORT_LIBS)
+endif()
+foreach(def ${AURA_NT_DEFS})
+    set(lib ${CMAKE_CURRENT_BINARY_DIR}/${def}.lib)
+    add_custom_command(OUTPUT ${lib}
+        COMMAND ${AURA_NT_LIB} /nologo /def:${CMAKE_CURRENT_SOURCE_DIR}/${def}.def /machine:${AURA_NT_MACHINE} /out:${lib}
+        DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/${def}.def
+        COMMENT "Making ${def}.lib"
+        VERBATIM)
+    list(APPEND AURA_NT_IMPORT_LIBS ${lib})
+endforeach()
+add_custom_target(aura_nt_import_libs DEPENDS ${AURA_NT_IMPORT_LIBS})
+
+add_library(nt_crt STATIC nt_crt.c nt_math.c nt_int64.c nt_start_con.c nt_start_win.c)
+if(AURA_NT_ARCH STREQUAL "arm")
+    target_sources(nt_crt PRIVATE nt_arm.c)
+endif()
+add_dependencies(nt_crt aura_nt_import_libs)
+# Nothing here may turn into a call to itself.
+target_compile_options(nt_crt PRIVATE -fno-builtin)
+target_link_libraries(nt_crt INTERFACE ${AURA_NT_IMPORT_LIBS} user32 kernel32)
+# QuickJS-ng asks for the mathematics library by name (third_party/quickjs.cmake).
+add_library(m INTERFACE)
+target_link_libraries(m INTERFACE nt_crt)

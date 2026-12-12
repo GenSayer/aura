@@ -5,6 +5,7 @@ run/
 __pycache__/
 /chrome.png
 disks/
+/comp/
 toolchain/Retro68/
 toolchain/build/
 qemu/src/

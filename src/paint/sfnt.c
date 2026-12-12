@@ -608,8 +608,13 @@ AuFontFace *au_font_face_parse(const void *data, size_t len, int index, AuFontPa
     if (f->strike_pos <= 0)
         f->strike_pos = (int16_t)(f->x_height / 2);
 
-    if (!read_name(f, 16, f->family, sizeof f->family))
-        read_name(f, 1, f->family, sizeof f->family);
+    /* A condensed or expanded face keeps the family name of its own (name
+     * 1, "Arial Narrow"): its typographic family (name 16) is "Arial", and
+     * nothing after this tells the widths of one family apart. */
+    uint16_t width = f->os2_len >= 8 ? u16(f, f->os2 + 6) : 5;
+    bool own = width >= 1 && width <= 9 && width != 5;
+    if (!read_name(f, own ? 1 : 16, f->family, sizeof f->family))
+        read_name(f, own ? 16 : 1, f->family, sizeof f->family);
     if (!read_name(f, 17, f->subfamily, sizeof f->subfamily))
         read_name(f, 2, f->subfamily, sizeof f->subfamily);
     read_name(f, 4, f->full_name, sizeof f->full_name);

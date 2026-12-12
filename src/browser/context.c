@@ -86,6 +86,24 @@ void au_bw_toggle_site_blocking(AuBrowserWindow *w)
     au_buf_free(&out);
 }
 
+bool au_bw_tab_context_menu(AuBrowserWindow *w, int index, AuContextMenu *m)
+{
+    memset(m, 0, sizeof *m);
+    m->tab = -1;
+    if (index < 0 || index >= w->ntabs)
+        return false;
+    m->kind = AU_CONTEXT_TAB;
+    m->tab = index;
+    add(m, AU_CMD_CLOSE_TAB, true);
+    add(m, AU_CMD_CLOSE_OTHER_TABS, w->ntabs > 1);
+    sep(m);
+    add(m, AU_CMD_RELOAD_TAB, true);
+    add(m, AU_CMD_DUPLICATE_TAB, true);
+    sep(m);
+    add(m, AU_CMD_UNLOAD_TAB, au_bw_can_unload_tab(w, index));
+    return true;
+}
+
 bool au_bw_context_menu(AuBrowserWindow *w, int x, int y, unsigned flags, AuContextMenu *m)
 {
     memset(m, 0, sizeof *m);
@@ -95,18 +113,7 @@ bool au_bw_context_menu(AuBrowserWindow *w, int x, int y, unsigned flags, AuCont
     switch (h.part) {
     case AU_HIT_TAB:
     case AU_HIT_TAB_CLOSE:
-        if (h.index < 0 || h.index >= w->ntabs)
-            break;
-        m->kind = AU_CONTEXT_TAB;
-        m->tab = h.index;
-        add(m, AU_CMD_CLOSE_TAB, true);
-        add(m, AU_CMD_CLOSE_OTHER_TABS, w->ntabs > 1);
-        sep(m);
-        add(m, AU_CMD_RELOAD_TAB, true);
-        add(m, AU_CMD_DUPLICATE_TAB, true);
-        sep(m);
-        add(m, AU_CMD_UNLOAD_TAB, au_bw_can_unload_tab(w, h.index));
-        break;
+        return au_bw_tab_context_menu(w, h.index, m);
     case AU_HIT_ADDRESS:
     case AU_HIT_SECURITY: {
         bool sel = (flags & AU_CONTEXT_FIELD_SELECTION) != 0, clip = (flags & AU_CONTEXT_CLIPBOARD_TEXT) != 0;

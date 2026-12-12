@@ -35,6 +35,7 @@ Further legacy platforms can follow the same plan as a mainstream one.
 | Linux on Wayland | mainstream, for testing | GTK4 | done, with a CI build and `.deb` and AppImage packages ([`gtk.md`](gtk.md)) |
 | Amiga with an accelerated 68k processor | legacy | Intuition, with the system's own gadget classes | planned |
 | Modern macOS (11 or later) | mainstream, for testing | AppKit | in development, with a CI build and a universal zip ([`cocoa.md`](cocoa.md)) |
+| Windows 95 and NT 3.51 and later, on x86; NT 4.0 on Alpha, MIPS and PowerPC; Windows on ARM64 and 32-bit ARM | legacy | Win32 API, common controls | in development: browses on Windows 11, Windows 95, NT 3.51 and NT 4.0 on RISC; the ARM builds are untried here ([`win32.md`](win32.md)) |
 
 What each planned port will need beyond this document's interfaces:
 
@@ -202,6 +203,13 @@ A browser window can show its chrome in one of two ways:
   own widgets, reads their state from the model, and calls `au_bw_*`
   actions when the user uses them. The model tells the port what to
   update through `AuBrowserHost.changed` and the `AU_CHANGED_*` bits.
+
+The Win32 port is between the two: its window is in native mode, but it
+paints the tab strip and toolbar with the same painter into
+a surface of its own, calls `au_chrome_hit` for clicks, and places an
+`EDIT` control in the address field ([`win32.md`](win32.md), "The
+window"). To give the painter other colours, set `AuChromeState.palette`
+to an `AuChromePalette` (NULL is `au_chrome_platinum`, the Mac's).
 
 The GTK4 port uses native chrome: `GtkHeaderBar` with Back, Forward,
 Reload and the address `GtkEntry`, a `GtkNotebook` for tabs, and a

@@ -123,6 +123,8 @@ promise_test('close() ends the worker after the current task', async () => {
     w.onmessage = (e) => got.push(Object.keys(e.data)[0]);
     w.postMessage({ cmd: 'close' });
     w.postMessage({ cmd: 'echo', value: 1 });
+    /* the worker may take long to start on a busy machine; then time for a message that should not come */
+    for (let i = 0; i < 500 && got.length < 2; i++) await delay(10);
     await delay(50);
     assert.deepEqual(got, ['closing', 'afterClose'], 'the task finished, later messages were dropped');
 });

@@ -15,6 +15,7 @@ a machine or need a build other than the default.
 | do both | `./build.sh` |
 | build the Linux GTK4 application | `./build.sh gtk` |
 | build the macOS application | `./build.sh cocoa` |
+| run the tests on Windows | [`win32.md`](win32.md), "To test" |
 
 ## Choosing the platform
 
@@ -24,7 +25,7 @@ toolchain.
 
 | Value | Builds | Default when |
 |---|---|---|
-| `host` | `src/platform/posix`, the `aura-host` tool (`src/platform/host`) and the tests, on macOS or Linux | no toolchain file is given |
+| `host` | `src/platform/posix`, the `aura-host` tool (`src/platform/host`) and the tests, on macOS or Linux; on Windows over the services of `src/platform/win32` | no toolchain file is given (on Windows pass it: the default there is `win32`) |
 | `macos9` | the Mac OS 9 application (`src/platform/macos9`) | the Retro68 toolchain file is given (`./build.sh ppc`) |
 | `gtk` | the Linux GTK4 application for Wayland (`src/platform/gtk`), at `build/gtk/src/platform/gtk/aura` | never; `./build.sh gtk` passes it |
 | `cocoa` | the macOS application (`src/platform/cocoa`), at `build/cocoa/src/platform/cocoa/Aura.app`; macOS only | never; `./build.sh cocoa` passes it |

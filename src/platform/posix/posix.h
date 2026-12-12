@@ -10,7 +10,8 @@
  * timeouts. See docs/porting.md, "The POSIX services".
  *
  * The code builds on macOS and Linux (glibc and musl); each call that one
- * of them lacks has a fallback in the file that uses it. */
+ * of them lacks has a fallback in the file that uses it. The Windows port
+ * (src/platform/win32) builds fontdir_posix.c too, with MinGW. */
 #ifndef AURA_POSIX_H
 #define AURA_POSIX_H
 
@@ -132,6 +133,11 @@ typedef struct AuPosixFontDir AuPosixFontDir;
  * files when there is no index. flags: AU_FONT_*. The result owns the
  * loaded font data; free it after the set. */
 AuPosixFontDir *au_posix_add_font_dir(AuFontSet *set, const char *dir, unsigned flags);
+/* Registers the faces an index text describes (fonts.idx lines, as
+ * au_posix_font_index writes them), with paths relative to dir: for a
+ * port that keeps the index of a system folder itself (Windows). */
+AuPosixFontDir *au_posix_add_font_index(AuFontSet *set, const char *dir, const char *text, size_t len,
+                                        unsigned flags);
 /* An empty AuPosixFontDir, for faces a port lists itself (the GTK4 port:
  * from fontconfig). au_posix_font_dir_add registers one face of the file
  * at path (absolute), loaded on first use like a Fonts folder's faces;

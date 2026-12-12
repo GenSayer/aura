@@ -35,20 +35,6 @@ static int usage(void)
     return 2;
 }
 
-static void file_url(const char *path, char *out, size_t cap)
-{
-    char abs[4096];
-    if (path[0] == '/')
-        snprintf(abs, sizeof abs, "%s", path);
-    else {
-        char cwd[2048];
-        if (!getcwd(cwd, sizeof cwd))
-            cwd[0] = 0;
-        snprintf(abs, sizeof abs, "%s/%s", cwd, path);
-    }
-    snprintf(out, cap, "file://%s", abs);
-}
-
 int au_host_render_main(int argc, char **argv)
 {
     const char *cmd = argv[1];
@@ -94,7 +80,7 @@ int au_host_render_main(int argc, char **argv)
     AuDocView *dv = au_docview_new(fonts, &li, NULL);
     au_docview_set_dark(dv, au_host_dark());
     char url[4200];
-    file_url(page, url, sizeof url);
+    au_host_file_url(page, url, sizeof url);
     t0 = now_ms();
     au_docview_load(dv, data, len, url);
     double t_parse = now_ms() - t0;
@@ -267,7 +253,7 @@ int au_host_layout_bench_main(int argc, char **argv)
     AuDocView *dv = au_docview_new(fonts, &li, NULL);
     au_docview_set_dark(dv, au_host_dark());
     char url[4200];
-    file_url(page, url, sizeof url);
+    au_host_file_url(page, url, sizeof url);
     au_docview_load(dv, data, len, url);
     au_docview_set_viewport(dv, w, h);
     for (int round = 0; round < 20; round++) {

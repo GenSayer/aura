@@ -33,6 +33,7 @@
 #include "js/js.h"
 #include "js/clock.h"
 #include "html/html.h"
+#include "render.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -72,16 +73,11 @@ static double h_now(void *ctx)
     return real_ms() - r->start + r->skipped;
 }
 
-/* crypto.getRandomValues: the system's random device. */
+/* crypto.getRandomValues: the system's generator. */
 static bool h_random(void *ctx, void *buf, size_t len)
 {
     (void)ctx;
-    FILE *f = fopen("/dev/urandom", "rb");
-    if (!f)
-        return false;
-    size_t got = len ? fread(buf, 1, len, f) : 0;
-    fclose(f);
-    return got == len;
+    return !len || au_posix_entropy(buf, len);
 }
 
 static void h_console(void *ctx, AuJsLogLevel level, const char *text, size_t len)
@@ -182,6 +178,7 @@ static char *file_path(const char *url)
         }
     }
     out[o] = 0;
+    au_host_native_path(out);
     return out;
 }
 
@@ -228,14 +225,7 @@ static int usage(void)
 static char *file_url(const char *path)
 {
     char buf[4096];
-    if (path[0] == '/')
-        snprintf(buf, sizeof buf, "file://%s", path);
-    else {
-        char cwd[2048];
-        if (!getcwd(cwd, sizeof cwd))
-            cwd[0] = 0;
-        snprintf(buf, sizeof buf, "file://%s/%s", cwd, path);
-    }
+    au_host_file_url(path, buf, sizeof buf);
     return au_strndup(buf, strlen(buf));
 }
 

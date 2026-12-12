@@ -24,5 +24,11 @@ bool au_host_loader_pump(AuHostLoader *l, AuDocView *dv);
 /* The file path of a file: URL (percent-decoded, without query or
  * fragment). Returns false for other URLs. */
 bool au_host_file_path(const char *url, char *out, size_t cap);
+/* The file: URL of a path, made absolute against the working folder. On
+ * Windows "C:\\a\\b" and "C:/a/b" give "file:///C:/a/b". */
+void au_host_file_url(const char *path, char *out, size_t cap);
+/* On Windows, turns the path of a file: URL ("/C:/a") into a path the
+ * system opens ("C:/a"), in place; elsewhere it does nothing. */
+void au_host_native_path(char *path);
 
 #endif

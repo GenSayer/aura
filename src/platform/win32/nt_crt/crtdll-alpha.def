@@ -1,0 +1,12 @@
+; _controlfp (nt_fp_init), and integer division, which the Alpha has no instruction for: Clang calls
+; these, and crtdll.dll for Alpha has them (NT 3.51 and later).
+LIBRARY CRTDLL.dll
+EXPORTS
+    _OtsDivide32Unsigned
+    _OtsDivide64
+    _OtsDivide64Unsigned
+    _OtsRemainder32
+    _OtsRemainder32Unsigned
+    _OtsRemainder64
+    _OtsRemainder64Unsigned
+    _controlfp

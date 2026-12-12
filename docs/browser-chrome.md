@@ -760,7 +760,9 @@ The Mac OS 9 menus are built from the table at start-up
 To change what a contextual menu offers, edit `src/browser/context.c`:
 `au_bw_context_menu` builds the items for a window point (link, image,
 page, address field or tab, using `au_page_hit_info` for the page),
-with labels from the command table. To run the chosen item, call
+with labels from the command table. A port with native chrome, whose
+tabs are not in the model's surface, gets a tab's menu from
+`au_bw_tab_context_menu`. To run the chosen item, call
 `au_command_run_context`: it runs the model's commands with
 `au_bw_context_command` and passes the rest to the port's
 `AuCommandHost` (the clipboard, editing in the address field, a new

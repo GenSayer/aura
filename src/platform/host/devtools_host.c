@@ -57,7 +57,7 @@ static void host_sysinfo(AuSysInfo *s)
     snprintf(s->script_utc, sizeof s->script_utc, "%s", s->utc);
     localtime_r(&now, &tm);
     strftime(s->local, sizeof s->local, "%Y-%m-%d %H:%M:%S", &tm);
-    s->zone_seconds = (int32_t)tm.tm_gmtoff;
+    s->zone_seconds = au_posix_utc_offset();
     s->daylight_saving = tm.tm_isdst > 0;
 }
 

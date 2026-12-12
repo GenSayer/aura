@@ -76,17 +76,12 @@ static double real_now_ms(void)
     return (double)ts.tv_sec * 1000.0 + (double)ts.tv_nsec / 1e6;
 }
 
-/* crypto for pages: the system's random device. */
+/* crypto for pages: the system's generator. */
 static bool c_random(void *ctx, AuDocView *dv, void *buf, size_t len)
 {
     (void)ctx;
     (void)dv;
-    FILE *f = fopen("/dev/urandom", "rb");
-    if (!f)
-        return false;
-    size_t got = fread(buf, 1, len, f);
-    fclose(f);
-    return got == len;
+    return !len || au_posix_entropy(buf, len);
 }
 
 static double c_now(void *ctx, AuDocView *dv)
@@ -122,15 +117,6 @@ static void c_loaded(void *ctx, AuDocView *dv)
     (void)dv;
     PageRun *r = ctx;
     r->loaded = true;
-}
-
-static void file_url(const char *path, char *out, size_t cap)
-{
-    char cwd[2048];
-    if (path[0] == '/' || !getcwd(cwd, sizeof cwd))
-        snprintf(out, cap, "file://%s", path);
-    else
-        snprintf(out, cap, "file://%s/%s", cwd, path);
 }
 
 /* Runs rounds until the page has loaded and idle_limit rounds in a row
@@ -341,7 +327,7 @@ int au_host_page_main(int argc, char **argv)
     au_docview_set_scripting(dv, scripting);
     au_docview_set_viewport(dv, 800, 600);
     char url[4200];
-    file_url(page, url, sizeof url);
+    au_host_file_url(page, url, sizeof url);
     au_docview_begin(dv, url);
     for (size_t off = 0; off < len; off += chunk) {
         au_docview_feed(dv, data + off, len - off < chunk ? len - off : chunk);

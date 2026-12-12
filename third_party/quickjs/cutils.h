@@ -646,7 +646,7 @@ static inline int js_exepath(char* buffer, size_t* size);
 
 /* Cross-platform threading APIs. */
 
-#if defined(EMSCRIPTEN) || defined(__wasi__) || defined(__DJGPP) || defined(macintosh)
+#if defined(EMSCRIPTEN) || defined(__wasi__) || defined(__DJGPP) || defined(macintosh) || defined(AURA_QJS_NO_THREADS)
 
 #define JS_HAVE_THREADS 0
 

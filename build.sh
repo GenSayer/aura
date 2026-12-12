@@ -1,11 +1,13 @@
 #!/bin/sh
 # Build Aura.
 #
-# Usage: ./build.sh [host|gtk|cocoa|ppc|test|all]
+# Usage: ./build.sh [host|gtk|cocoa|win32|ppc|test|all]
 #   host  build the engine, host tools and tests for this machine (build/host)
 #   test  build host, then run the tests
 #   gtk   build the Linux GTK4 application (build/gtk/src/platform/gtk/aura)
 #   cocoa build the macOS application (build/cocoa/src/platform/cocoa/Aura.app)
+#   win32 build the Windows application with comp/i586, in Git Bash on
+#         Windows (build/win32/src/platform/win32/Aura.exe, docs/win32.md)
 #   ppc   build the Mac OS 9 application with Retro68 (build/ppc), the
 #         distributable folder and the self-extracting archive
 #   all   test, then ppc (default)
@@ -30,6 +32,11 @@ gtk() {
 cocoa() {
     cmake -S . -B build/cocoa -G Ninja -DAURA_PLATFORM=cocoa >/dev/null
     cmake --build build/cocoa
+}
+
+win32() {
+    cmake -S . -B build/win32 -G Ninja -DCMAKE_TOOLCHAIN_FILE=cmake/win32-i586.toolchain.cmake >/dev/null
+    cmake --build build/win32
 }
 
 run_tests() {
@@ -95,7 +102,8 @@ case "${1:-all}" in
     test) run_tests ;;
     gtk) gtk ;;
     cocoa) cocoa ;;
+    win32) win32 ;;
     ppc) ppc ;;
     all) run_tests; ppc ;;
-    *) echo "usage: $0 [host|gtk|cocoa|ppc|test|all]" >&2; exit 2 ;;
+    *) echo "usage: $0 [host|gtk|cocoa|win32|ppc|test|all]" >&2; exit 2 ;;
 esac

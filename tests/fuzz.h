@@ -30,7 +30,9 @@
 #include <string.h>
 #include <time.h>
 
+#ifndef _WIN32
 #include <execinfo.h>
+#endif
 #include <pthread.h>
 #include <signal.h>
 #include <unistd.h>
@@ -376,25 +378,32 @@ typedef struct FzMain {
  * signal. */
 static inline void fz_on_fault(int sig)
 {
-    void *frames[48];
     char line[160];
-    int n, len;
+    int len;
     len = snprintf(line, sizeof line, "fuzz: %s at seed %lu iteration %ld (AURA_FUZZ_FIRST=%ld runs it again)\n",
                    sig == SIGABRT ? "abort" : "bad access (stack overflow?)", (unsigned long)fz_base_seed, fz_iter, fz_iter);
     if (write(2, line, (size_t)len) < 0)
         len = 0;
+#ifndef _WIN32
     if (sig != SIGABRT) {
-        n = backtrace(frames, 48);
+        void *frames[48];
+        int n = backtrace(frames, 48);
         backtrace_symbols_fd(frames, n, 2);
     }
+#endif
     signal(sig, SIG_DFL);
     raise(sig);
 }
 
 /* Handlers for a bad access (on a signal stack of its own, since the
- * fault may be the stack's overflow) and for abort. */
+ * fault may be the stack's overflow) and for abort. Windows has no
+ * signal stack or backtrace: the message only. */
 static inline void fz_handlers(void)
 {
+#ifdef _WIN32
+    signal(SIGSEGV, fz_on_fault);
+    signal(SIGABRT, fz_on_fault);
+#else
     static char alt[1 << 16];
     stack_t ss;
     struct sigaction sa;
@@ -408,6 +417,7 @@ static inline void fz_handlers(void)
     sigaction(SIGSEGV, &sa, NULL);
     sigaction(SIGBUS, &sa, NULL);
     sigaction(SIGABRT, &sa, NULL);
+#endif
 }
 
 static inline void *fz_thread(void *p)

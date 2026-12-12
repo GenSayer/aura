@@ -6,6 +6,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <unistd.h>
 
 typedef struct HostReq {
     uint32_t id;
@@ -52,7 +53,41 @@ bool au_host_file_path(const char *url, char *out, size_t cap)
         out[n++] = (char)c;
     }
     out[n] = 0;
+    au_host_native_path(out);
     return true;
+}
+
+void au_host_native_path(char *path)
+{
+#ifdef _WIN32
+    if (path[0] == '/' && path[1] && path[2] == ':')
+        memmove(path, path + 1, strlen(path));
+#else
+    (void)path;
+#endif
+}
+
+void au_host_file_url(const char *path, char *out, size_t cap)
+{
+    char abs[4096];
+    bool absolute = path[0] == '/';
+#ifdef _WIN32
+    absolute = absolute || path[0] == '\\' || (path[0] && path[1] == ':');
+#endif
+    if (absolute) {
+        snprintf(abs, sizeof abs, "%s", path);
+    } else {
+        char cwd[2048];
+        if (!getcwd(cwd, sizeof cwd))
+            cwd[0] = 0;
+        snprintf(abs, sizeof abs, "%s/%s", cwd, path);
+    }
+#ifdef _WIN32
+    for (char *p = abs; *p; p++)
+        if (*p == '\\')
+            *p = '/';
+#endif
+    snprintf(out, cap, abs[0] == '/' ? "file://%s" : "file:///%s", abs);
 }
 
 static uint32_t req_fn(void *ctx, AuDocView *dv, const char *url, AuResourceKind kind)

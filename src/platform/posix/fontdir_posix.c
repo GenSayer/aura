@@ -123,21 +123,48 @@ static bool has_suffix(const char *s, const char *suf)
     return n >= m && au_ieq(s + n - m, m, suf, m);
 }
 
+static int cmp_names(const void *a, const void *b)
+{
+    return strcmp(*(char *const *)a, *(char *const *)b);
+}
+
+/* The names in dir, sorted, so the index is reproducible (au_free each and
+ * the array). opendir and qsort rather than scandir, which MinGW lacks. */
+static char **list_dir(const char *dir, int *n)
+{
+    *n = 0;
+    DIR *d = opendir(dir);
+    if (!d)
+        return NULL;
+    char **names = NULL;
+    int cap = 0;
+    struct dirent *de;
+    while ((de = readdir(d)) != NULL) {
+        if (de->d_name[0] == '.')
+            continue;
+        if (*n == cap) {
+            cap = cap ? cap * 2 : 64;
+            names = au_realloc(names, sizeof *names * (size_t)cap);
+        }
+        names[(*n)++] = au_strndup(de->d_name, strlen(de->d_name));
+    }
+    closedir(d);
+    if (*n > 1)
+        qsort(names, (size_t)*n, sizeof *names, cmp_names);
+    return names;
+}
+
 /* Describes the fonts under dir (prefix: their path relative to the root)
  * into b, as index lines, two folder levels deep. */
 static void scan(AuBuf *b, const char *dir, const char *prefix, int depth)
 {
-    struct dirent **list;
-    int nlist = scandir(dir, &list, NULL, alphasort); /* sorted: the index is reproducible */
-    if (nlist < 0)
-        return;
+    int nlist;
+    char **list = list_dir(dir, &nlist);
     for (int li = 0; li < nlist; li++) {
-        struct dirent *de = list[li];
-        if (de->d_name[0] == '.')
-            continue;
+        const char *name = list[li];
         char full[1024], rel[512];
-        snprintf(full, sizeof full, "%s/%s", dir, de->d_name);
-        snprintf(rel, sizeof rel, "%s%s", prefix, de->d_name);
+        snprintf(full, sizeof full, "%s/%s", dir, name);
+        snprintf(rel, sizeof rel, "%s%s", prefix, name);
         struct stat st;
         if (stat(full, &st) != 0)
             continue;
@@ -149,7 +176,7 @@ static void scan(AuBuf *b, const char *dir, const char *prefix, int depth)
             }
             continue;
         }
-        if (!has_suffix(de->d_name, ".ttf") && !has_suffix(de->d_name, ".ttc"))
+        if (!has_suffix(name, ".ttf") && !has_suffix(name, ".ttc"))
             continue;
         char *data;
         size_t len;
@@ -159,8 +186,8 @@ static void scan(AuBuf *b, const char *dir, const char *prefix, int depth)
         }
     }
     for (int li = 0; li < nlist; li++)
-        free(list[li]);
-    free(list);
+        au_free(list[li]);
+    au_free(list);
 }
 
 bool au_posix_font_index(const char *dir, AuBuf *out)
@@ -204,6 +231,15 @@ AuPosixFontDir *au_posix_add_font_dir(AuFontSet *set, const char *dir, unsigned 
         au_font_index_parse(b.data ? b.data : "", b.len, add_entry, d);
         au_buf_free(&b);
     }
+    return d;
+}
+
+AuPosixFontDir *au_posix_add_font_index(AuFontSet *set, const char *dir, const char *text, size_t len,
+                                        unsigned flags)
+{
+    AuPosixFontDir *d = au_posix_font_dir_new(set, flags);
+    snprintf(d->root, sizeof d->root, "%s", dir);
+    au_font_index_parse(text, len, add_entry, d);
     return d;
 }
 

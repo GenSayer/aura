@@ -26,7 +26,12 @@ if [ ! -f "$build/domato/generator.py" ]; then
 fi
 out=$build/domato-out/$seed
 rm -rf "$out"
-python3 -I "$here/generate.py" "$build/domato" "$out" "$count" "$seed" >/dev/null || {
+# From inside BUILD_DIR, with relative paths: on Windows the build passes
+# C:/..., which an MSYS2 Python takes for a relative path. A native Python
+# there may be called only "python".
+py=python3
+"$py" -c "" >/dev/null 2>&1 || py=python
+(cd "$build" && "$py" -I "$here/generate.py" domato "domato-out/$seed" "$count" "$seed") >/dev/null || {
     echo "run-domato: the generator failed" >&2
     exit 1
 }

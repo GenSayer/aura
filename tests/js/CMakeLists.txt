@@ -123,5 +123,5 @@ set_tests_properties(js_dom_fuzz_regress PROPERTIES TIMEOUT 300)
 add_executable(fuzz_domato fuzz_domato.c)
 target_link_libraries(fuzz_domato aura_engine m)
 add_test(NAME js_domato
-         COMMAND ${CMAKE_SOURCE_DIR}/tests/domato/run-domato.sh $<TARGET_FILE:fuzz_domato> ${CMAKE_SOURCE_DIR}/build 30 1 60)
+         COMMAND ${AURA_TEST_SH} ${CMAKE_SOURCE_DIR}/tests/domato/run-domato.sh $<TARGET_FILE:fuzz_domato> ${CMAKE_SOURCE_DIR}/build 30 1 60)
 set_tests_properties(js_domato PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 300)

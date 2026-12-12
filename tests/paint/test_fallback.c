@@ -494,6 +494,8 @@ static void test_damaged_folder(void)
 {
     char tmpl[] = "/tmp/aura-fonts-XXXXXX";
     const char *tmpdir = getenv("TMPDIR");
+    if (!tmpdir || !*tmpdir)
+        tmpdir = getenv("TEMP"); /* Windows */
     char base[1024];
     snprintf(base, sizeof base, "%s/aura-fonts-XXXXXX", tmpdir && *tmpdir ? tmpdir : "/tmp");
     char *root = mkdtemp(base);

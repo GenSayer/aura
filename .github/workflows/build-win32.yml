@@ -1,0 +1,83 @@
+# Build the Windows port for x86 (Windows 95, NT 3.51 and later) and its
+# zip with tools/package-win32.sh, and upload it as an artifact. Called by
+# ci.yml (every push and pull request) and by release.yml (when a release
+# is made); both skip it while the variable AURA_I586_URL is not set.
+#
+# The compiler is the MinGW-w64 GCC described in docs/win32.md,
+# "Toolchains": built for the Pentium, with a C runtime free of later
+# instructions, which no package on the runner offers. It is not in this
+# repository. Two repository variables name it:
+#   AURA_I586_URL     a zip of the toolchain folder (bin/ at its top)
+#   AURA_I586_SHA256  that file's SHA-256
+# The import check at the end of the link fails the build when another
+# compiler's runtime brings in a call or an instruction too new.
+#
+# Actions are pinned to a commit; the comment names the release.
+name: Windows build
+
+on:
+  workflow_call:
+    outputs:
+      version:
+        description: Aura's version (AU_VERSION)
+        value: ${{ jobs.win32.outputs.version }}
+      zip-artifact:
+        description: The artifact holding Aura-VERSION-win32-x86.zip
+        value: ${{ jobs.win32.outputs.zip }}
+
+permissions:
+  contents: read
+
+jobs:
+  win32:
+    name: Windows (x86)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    concurrency:
+      group: win32-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      version: ${{ steps.names.outputs.version }}
+      zip: ${{ steps.names.outputs.zip }}
+    steps:
+      - name: Keep line endings as committed
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install the compiler for build tools
+        # From the MSYS2 on the runner image; jsprelude runs on the runner.
+        run: |
+          /c/msys64/usr/bin/pacman.exe -Sy --noconfirm --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-make
+          echo 'C:\msys64\mingw64\bin' >>"$GITHUB_PATH"
+      - name: Fetch the x86 toolchain
+        env:
+          URL: ${{ vars.AURA_I586_URL }}
+          SHA256: ${{ vars.AURA_I586_SHA256 }}
+        run: |
+          curl -fsSL -o i586.zip "$URL"
+          echo "$SHA256  i586.zip" | sha256sum -c -
+          mkdir -p comp/i586
+          unzip -q i586.zip -d comp/i586
+          rm i586.zip
+          comp/i586/bin/i586-w64-mingw32-gcc.exe --version
+      - name: Build the zip
+        env:
+          AURA_HOST_CC: C:/msys64/mingw64/bin/gcc.exe
+          MAKE_PROGRAM: C:/msys64/mingw64/bin/mingw32-make.exe
+          JOBS: "4"
+        run: tools/package-win32.sh x86 dist/win32
+      - name: Name the artifact
+        id: names
+        run: |
+          version=$(tools/version.sh)
+          short=$(git rev-parse --short=7 HEAD)
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+          echo "zip=Aura-$version-$short-win32-x86" >>"$GITHUB_OUTPUT"
+      - name: Upload the zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.names.outputs.zip }}
+          path: dist/win32/Aura-${{ steps.names.outputs.version }}-win32-x86.zip
+          if-no-files-found: error

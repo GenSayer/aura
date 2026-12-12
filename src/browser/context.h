@@ -55,6 +55,9 @@ typedef struct AuContextMenu {
  * false (kind AU_CONTEXT_NONE, no items) where there is nothing to
  * offer. */
 bool au_bw_context_menu(AuBrowserWindow *w, int x, int y, unsigned flags, AuContextMenu *m);
+/* Builds tab index's menu, for a port that shows the tabs with its own
+ * widgets. False when there is no such tab. */
+bool au_bw_tab_context_menu(AuBrowserWindow *w, int index, AuContextMenu *m);
 void au_context_menu_free(AuContextMenu *m);
 /* Runs cmd from menu m. Returns false when it is the shell's to do. */
 bool au_bw_context_command(AuBrowserWindow *w, const AuContextMenu *m, AuCommand cmd);

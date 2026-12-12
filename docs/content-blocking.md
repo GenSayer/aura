@@ -2,9 +2,9 @@
 
 This document covers blocking by domain: the compiled list format and
 matching, the parser, where requests are checked, the catalogue and its
-updates, the preferences and the Mac OS 9 storage. Read it before
-changing `src/net/blocklist.c`, `src/net/blocklist_store.c` or the
-Blocking preferences.
+updates, the preferences and the storage on Mac OS 9 and Windows. Read
+it before changing `src/net/blocklist.c`, `src/net/blocklist_store.c` or
+the Blocking preferences.
 
 Aura blocks by domain: a request to a host on a blocklist is never made
 (no DNS lookup, no connection). Aura carries no list. It downloads the
@@ -118,6 +118,17 @@ act at once. The Content blocking section of Develop > System Status
 shows the totals, where the list memory came from and what the last
 compile cost ([`developer-tools.md`](developer-tools.md)).
 
+## Windows
+
+`blocking_win.c` keeps the compiled files in the `Blocklists` folder of
+the profile and the lists in the heap (`au_try_alloc`). Downloads start
+4 seconds after launch at the earliest, from the tick. Preferences >
+Blocking (`prefswin_win.c`) and the Content blocking section of System
+Status show what the Mac's do; the status bar says "N blocked" once the
+page has loaded. GTK4 and the modern macOS port have no blocking yet: to
+add it, give `AuAppNet.started` and `stopping` the same hooks and
+`AuPrefsHost.blocking` the manager.
+
 ## Tests
 
 `tests/blocklist`:
@@ -129,6 +140,9 @@ compile cost ([`developer-tools.md`](developer-tools.md)).
   manager on the fake transport.
 - `fuzz_blocklist ITERATIONS SEED [SECONDS]`: the parser, compiled
   files and the store's index; it prints the iterations done.
+
+The Windows files are tested in `tests/win32/test_services.c`
+(`test_block_store`).
 
 ## Measured
 

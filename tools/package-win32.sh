@@ -1,0 +1,67 @@
+#!/bin/sh
+# Build Aura's zip for Windows (docs/win32.md, "Packaging"), in Git Bash.
+#
+# Usage: tools/package-win32.sh [ARCH] [OUTDIR]     (default: x86 dist/win32)
+#
+# ARCH is x86 (Windows 95, NT 3.51 and later), alpha, mips or ppc (NT 4.0
+# on those processors), arm (Windows RT and Windows 10 on 32-bit ARM) or
+# arm64 (Windows 10 and 11 on ARM64). Writes OUTDIR/Aura-VERSION-win32-ARCH.zip: a folder
+# Aura with Aura.exe, its assets (fonts, the root certificates), the
+# licences and a read-me. The same commit and toolchain give the same zip.
+#
+# Environment:
+#   BUILD_DIR     build tree (default build/package-win32-ARCH)
+#   AURA_I586     the x86 toolchain (default comp/i586)
+#   AURA_ARM64    the ARM64 toolchain (default comp/arm64; the arm build
+#                 takes its Windows headers too)
+#   AURA_HOST_CC  compiler for tools run during the build (default
+#                 comp/x64/bin/gcc.exe)
+#   MAKE_PROGRAM  mingw32-make.exe (default comp/x64/bin/mingw32-make.exe)
+#   SOURCE_DATE_EPOCH  the date inside the zip (default: the last commit's)
+set -eu
+cd "$(dirname "$0")/.."
+arch=${1:-x86}
+out=${2:-dist/win32}
+build=${BUILD_DIR:-build/package-win32-$arch}
+case $arch in
+    x86) tc=cmake/win32-i586.toolchain.cmake ;;
+    alpha | mips | ppc) tc=cmake/winnt-$arch.toolchain.cmake ;;
+    arm | arm64) tc=cmake/win32-$arch.toolchain.cmake ;;
+    *) echo "usage: $0 [x86|alpha|mips|ppc|arm|arm64] [OUTDIR]" >&2; exit 2 ;;
+esac
+command -v cmake >/dev/null || PATH="/c/Program Files/CMake/bin:$PATH"
+version=$(tools/version.sh)
+date=${SOURCE_DATE_EPOCH:-$(git log -1 --format=%ct 2>/dev/null || date +%s)}
+export SOURCE_DATE_EPOCH="$date"
+
+# The link step runs the import check, which fails the build on a call or an
+# instruction the oldest system lacks.
+cmake -S . -B "$build" -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_TOOLCHAIN_FILE="$tc" \
+    -DCMAKE_MAKE_PROGRAM="$(cygpath -am "${MAKE_PROGRAM:-comp/x64/bin/mingw32-make.exe}")" \
+    ${AURA_I586:+-DAURA_I586="$(cygpath -am "$AURA_I586")"} \
+    ${AURA_ARM64:+-DAURA_ARM64="$(cygpath -am "$AURA_ARM64")"} \
+    ${AURA_HOST_CC:+-DAURA_HOST_CC="$(cygpath -am "$AURA_HOST_CC")"} >/dev/null
+cmake --build "$build" -j "${JOBS:-8}" --target Aura
+
+d=$build/dist/Aura
+rm -rf "$build/dist"
+mkdir -p "$d/assets/net" "$d/Licences"
+cp "$build/src/platform/win32/Aura.exe" "$d/"
+case $arch in
+    x86) "${AURA_I586:-comp/i586}/bin/i586-w64-mingw32-strip.exe" "$d/Aura.exe" ;;
+    arm64) "${AURA_ARM64:-comp/arm64}/bin/aarch64-w64-mingw32-strip.exe" "$d/Aura.exe" ;;
+esac
+cp -R assets/fonts "$d/assets/fonts"
+cp assets/net/aura-roots.bin "$d/assets/net/"
+cp LICENSE "$d/Licences/Aura.txt"
+cp third_party/mbedtls/LICENSE "$d/Licences/MbedTLS.txt"
+cp third_party/quickjs/LICENSE "$d/Licences/QuickJS-ng.txt"
+sed "s/@VERSION@/$version/" packaging/win32/README.txt >"$d/README.txt"
+# Notepad of the time shows a file without carriage returns as one line.
+for f in "$d"/README.txt "$d"/Licences/*.txt; do
+    sed -i 's/\r*$/\r/' "$f"
+done
+
+mkdir -p "$out"
+python3 tools/win-zip.py --date "$date" "$d" "$out/Aura-$version-win32-$arch.zip"

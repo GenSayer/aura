@@ -25,7 +25,9 @@ VERSION").
   commit `vVERSION`, creates the GitHub release with the changelog
   entry as its notes, builds the archive and the Linux packages from that
   commit and attaches `Aura-VERSION.hqx`, `Aura-VERSION.sea.bin`,
-  `aura_VERSION_amd64.deb` and `Aura-VERSION-x86_64.AppImage`.
+  `aura_VERSION_amd64.deb` and `Aura-VERSION-x86_64.AppImage`, and
+  `Aura-VERSION-win32-x86.zip` when the Windows build is set up (the
+  `win32` job below).
 - Do not push a tag or edit `AU_VERSION` by hand.
 - To force a version, add `"release-as": "X.Y.Z"` to the package in
   `release-please-config.json` and remove it after that release.
@@ -75,9 +77,11 @@ repos/OWNER/REPO/commits/TAG -q .sha`) and change both.
 | Job | What it does |
 |---|---|
 | `host` | runs `./build.sh test` on Ubuntu (GCC) and macOS (Apple Clang) |
+| `windows` | builds the tests on Windows with MSYS2's 64-bit GCC and runs `ctest`, over the Win32 services; see [`win32.md`](win32.md), "To test" |
 | `sanitize` | runs the tests on Ubuntu under Clang's AddressSanitizer and UBSan (with `float-cast-overflow` named, as in [`building.md`](building.md)), with leak detection off |
 | `toolchain` | builds Retro68 when the cache has none |
 | `linux` | runs `tools/package-linux.sh` on Ubuntu (`build-linux.yml`, a reusable workflow) and uploads `aura_VERSION_amd64.deb` and `Aura-VERSION-x86_64.AppImage` as artifacts named `Aura-VERSION-SHORTHASH-deb` and `Aura-VERSION-SHORTHASH-appimage`; see [`gtk.md`](gtk.md), "Packaging" |
+| `win32` | runs `tools/package-win32.sh` on Windows (`build-win32.yml`, a reusable workflow) and uploads `Aura-VERSION-win32-x86.zip` as the artifact `Aura-VERSION-SHORTHASH-win32-x86`. Skipped while the repository variable `AURA_I586_URL` (with `AURA_I586_SHA256`) does not name the toolchain; a release is then made without the zip. It has not run yet; see [`win32.md`](win32.md), "Packaging" |
 | `cocoa` | runs `tools/package-macos.sh` on macOS and uploads the universal `Aura-VERSION-macos.zip` as an artifact named `Aura-VERSION-SHORTHASH-macos`; see [`cocoa.md`](cocoa.md), "Packaging". It is not attached to releases yet |
 | `ppc` | runs `./build.sh ppc` and uploads the two archives as artifacts named `Aura-VERSION-SHORTHASH-hqx` and `Aura-VERSION-SHORTHASH-sea-bin` |
 

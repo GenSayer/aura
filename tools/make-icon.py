@@ -7,7 +7,8 @@ colour, its alpha, its index in the 16-colour palette and its 1-bit value.
 See assets/icon/README.txt for the format.
 
 Usage:
-  tools/make-icon.py               write src/platform/macos9/aura_icon.r
+  tools/make-icon.py               write src/platform/macos9/aura_icon.r,
+                                   src/platform/win32/aura.ico
                                    and assets/icon/preview/
   tools/make-icon.py -c platypus   the same for another concept
   tools/make-icon.py --sheet       also write assets/icon/concepts.png,
@@ -31,6 +32,15 @@ written at ID -16455, the file's custom icon, which Icon Services draws in
 32-bit colour with the 8-bit masks; the file then needs its hasCustomIcon
 flag set (tools/finder-flags.py --custom-icon).
 
+aura.ico, the Windows icon, holds the same hand-drawn art at 16, 32 and 48
+pixels in 16 colours (Windows 95 and NT 3.51 on a 16-colour screen), 256
+colours and 32-bit colour with alpha (Windows XP and later), then the
+large illustration (aura.png) at 64 and 128 pixels in 32-bit colour and
+at 256 as PNG (Windows Vista and later), for the large views where the
+pixel art would be scaled up and look blocky. The 16-colour icons take each
+pixel's 16-colour Mac index and use its colour in the Windows VGA
+palette (VGA_FROM_MAC4).
+
 The previews are decoded from the bytes written into aura_icon.r, not from
 the art, so they show what the Mac will draw.
 
@@ -50,6 +60,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(
     __file__)), ".."))
 ART = os.path.join(ROOT, "assets", "icon")
 REZ_OUT = os.path.join(ROOT, "src", "platform", "macos9", "aura_icon.r")
+ICO_OUT = os.path.join(ROOT, "src", "platform", "win32", "aura.ico")
 PREVIEW = os.path.join(ART, "preview")
 CONCEPTS = ["frill", "kookaburra", "platypus", "quoll"]
 CREATOR = "AURA"
@@ -86,6 +97,22 @@ CLUT4 = [(0xFF, 0xFF, 0xFF), (0xFC, 0xF3, 0x05), (0xFF, 0x64, 0x02),
          (0x00, 0x64, 0x11), (0x56, 0x2C, 0x05), (0x90, 0x71, 0x3A),
          (0xC0, 0xC0, 0xC0), (0x80, 0x80, 0x80), (0x40, 0x40, 0x40),
          (0x00, 0x00, 0x00)]
+
+
+# The Windows 16-colour (VGA) palette, in its index order.
+VGA16 = [(0x00, 0x00, 0x00), (0x80, 0x00, 0x00), (0x00, 0x80, 0x00),
+         (0x80, 0x80, 0x00), (0x00, 0x00, 0x80), (0x80, 0x00, 0x80),
+         (0x00, 0x80, 0x80), (0xC0, 0xC0, 0xC0), (0x80, 0x80, 0x80),
+         (0xFF, 0x00, 0x00), (0x00, 0xFF, 0x00), (0xFF, 0xFF, 0x00),
+         (0x00, 0x00, 0xFF), (0xFF, 0x00, 0xFF), (0x00, 0xFF, 0xFF),
+         (0xFF, 0xFF, 0xFF)]
+
+
+# Each Mac OS 16-colour index's colour in the VGA palette, chosen by eye
+# rather than by distance: orange becomes yellow, so that a sun of
+# yellow, orange and a red rim keeps its rim; tan becomes the VGA brown
+# (olive), brown the dark red, dark grey black.
+VGA_FROM_MAC4 = [15, 11, 11, 9, 13, 5, 12, 14, 10, 2, 1, 3, 7, 8, 0, 0]
 
 
 def nearest(clut, c):
@@ -681,6 +708,168 @@ def write_sheet(path):
     c.save(path)
 
 
+# Windows icon -----------------------------------------------------------
+
+
+def read_png(path):
+    """An 8-bit RGBA, non-interlaced PNG as (width, height, rows of
+    (r, g, b, a))."""
+    with open(path, "rb") as f:
+        data = f.read()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        sys.exit("%s: not a PNG" % path)
+    pos, idat, w = 8, b"", 0
+    while pos < len(data):
+        n, t = struct.unpack(">I4s", data[pos:pos + 8])
+        body = data[pos + 8:pos + 8 + n]
+        if t == b"IHDR":
+            w, h, depth, ctype, _, _, inter = struct.unpack(">IIBBBBB", body)
+            if depth != 8 or ctype != 6 or inter:
+                sys.exit("%s: want 8-bit RGBA, not interlaced" % path)
+        elif t == b"IDAT":
+            idat += body
+        pos += 12 + n
+    raw = zlib.decompress(idat)
+    stride = w * 4
+    rows, prev = [], bytearray(stride)
+    for y in range(h):
+        ft = raw[y * (stride + 1)]
+        line = bytearray(raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)])
+        for i in range(stride):
+            a = line[i - 4] if i >= 4 else 0
+            b = prev[i]
+            c = prev[i - 4] if i >= 4 else 0
+            if ft == 1:
+                line[i] = (line[i] + a) & 255
+            elif ft == 2:
+                line[i] = (line[i] + b) & 255
+            elif ft == 3:
+                line[i] = (line[i] + (a + b) // 2) & 255
+            elif ft == 4:
+                pa, pb, pc = abs(b - c), abs(a - c), abs(a + b - 2 * c)
+                pr = a if pa <= pb and pa <= pc else b if pb <= pc else c
+                line[i] = (line[i] + pr) & 255
+        rows.append([tuple(line[i:i + 4]) for i in range(0, stride, 4)])
+        prev = line
+    return w, h, rows
+
+
+def shrink(rows, size):
+    """rows (a square image) averaged down by a whole factor to size,
+    each colour weighted by its alpha."""
+    k = len(rows) // size
+    out = []
+    for y in range(size):
+        line = []
+        for x in range(size):
+            r = g = b = a = 0
+            for j in range(k):
+                for i in range(k):
+                    pr, pg, pb, pa = rows[y * k + j][x * k + i]
+                    r += pr * pa
+                    g += pg * pa
+                    b += pb * pa
+                    a += pa
+            if a:
+                line.append((round(r / a), round(g / a), round(b / a),
+                             round(a / (k * k))))
+            else:
+                line.append((0, 0, 0, 0))
+        out.append(line)
+    return out
+
+
+def dib(rows, bpp, palette=None, index=None):
+    """An icon image as Windows stores it: a BITMAPINFOHEADER of twice the
+    height, the palette, the colour bits and the 1-bit AND mask, rows from
+    the bottom. rows holds (r, g, b, a); index maps a pixel's position to
+    its palette index for bpp 4 and 8. The mask is set (transparent) where
+    alpha is below 128."""
+    size = len(rows)
+    out = bytearray(struct.pack("<IiiHHIIiiII", 40, size, 2 * size, 1, bpp,
+                                0, 0, 0, 0, 0, 0))
+    if palette is not None:
+        for c in palette + [(0, 0, 0)] * ((1 << bpp) - len(palette)):
+            out += bytes((c[2], c[1], c[0], 0))
+    for y in reversed(range(size)):
+        line = bytearray()
+        if bpp == 32:
+            for r, g, b, a in rows[y]:
+                line += bytes((b, g, r, a))
+        elif bpp == 8:
+            line += bytes(index(x, y) for x in range(size))
+        else:
+            for x in range(0, size, 2):
+                line.append(index(x, y) << 4 | index(x + 1, y))
+        line += bytes(-len(line) % 4)
+        out += line
+    for y in reversed(range(size)):
+        line = bytearray()
+        for x in range(0, size, 8):
+            v = 0
+            for i in range(x, x + 8):
+                v = v << 1 | (1 if rows[y][i][3] < 128 else 0)
+            line.append(v)
+        line += bytes(-len(line) % 4)
+        out += line
+    return bytes(out)
+
+
+def ico_images(icon):
+    """The 4-bit, 8-bit and 32-bit images of one hand-drawn size."""
+    size = icon.size
+    rows = [[(e.rgb or (0, 0, 0)) + (e.alpha if m else 0,)
+             for e, m in zip(row, mrow)]
+            for row, mrow in zip(icon.entries, icon.mask)]
+    for row in rows:
+        for i, (r, g, b, a) in enumerate(row):
+            if a < 128:
+                row[i] = (0, 0, 0, 0)  # black under the mask, for the XOR
+    vga = [[VGA_FROM_MAC4[e.c4] if m else 0
+            for e, m in zip(row, mrow)]
+           for row, mrow in zip(icon.entries, icon.mask)]
+    img4 = dib(rows, 4, VGA16, lambda x, y: vga[y][x])
+    colours = sorted({p[:3] for row in rows for p in row if p[3] >= 128})
+    if len(colours) > 255:
+        sys.exit("more than 255 colours in the %dx%d icon" % (size, size))
+    pal8 = [(0, 0, 0)] + colours
+    where = {c: i + 1 for i, c in enumerate(colours)}
+    img8 = dib(rows, 8, pal8,
+               lambda x, y: where.get(rows[y][x][:3], 0)
+               if rows[y][x][3] >= 128 else 0)
+    img32 = dib(rows, 32)
+    return [(size, 16, 4, img4), (size, 0, 8, img8), (size, 0, 32, img32)]
+
+
+def write_ico(art, icons, path):
+    """aura.ico: the hand-drawn sizes in 4, 8 and 32 bits, then the large
+    illustration at 64 and 128 (32-bit) and 256 (PNG)."""
+    images = []
+    for size in (32, 16, 48):
+        if size in icons:
+            images += ico_images(icons[size])
+    # The 4-bit images first, then 8-bit, then 32-bit: Windows 3.x-era
+    # loaders and some shells take the first image of a size.
+    images.sort(key=lambda im: (im[2], [32, 16, 48].index(im[0])))
+    large = os.path.join(ART, art.concept, "aura.png")
+    if os.path.exists(large):
+        w, h, rows = read_png(large)
+        if w == h == 256:
+            for size in (64, 128):
+                images.append((size, 0, 32, dib(shrink(rows, size), 32)))
+            with open(large, "rb") as f:
+                images.append((256, 0, 32, f.read()))
+    head = struct.pack("<HHH", 0, 1, len(images))
+    offset = 6 + 16 * len(images)
+    body = b""
+    for size, colours, bpp, data in images:
+        head += struct.pack("<BBBBHHII", size & 255, size & 255, colours, 0,
+                            1, bpp, len(data), offset + len(body))
+        body += data
+    with open(path, "wb") as f:
+        f.write(head + body)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("-c", "--concept", default=CONCEPT, choices=CONCEPTS)
@@ -689,6 +878,7 @@ def main():
     ap.add_argument("--custom-icon", action="store_true",
                     help="also store the icns at ID -16455 (custom icon)")
     ap.add_argument("-o", default=REZ_OUT, help="the .r file to write")
+    ap.add_argument("--ico", default=ICO_OUT, help="the .ico file to write")
     args = ap.parse_args()
 
     art = Art(args.concept)
@@ -697,13 +887,15 @@ def main():
             sys.exit("%s: no %dx%d icon" % (art.path, s, s))
     icons = {s: Icon(art, s) for s in art.grids}
     write_rez(art, icons, args.o, args.custom_icon)
+    write_ico(art, icons, args.ico)
     res = read_rez(args.o)
     if args.custom_icon and res[("icns", -16455)] != res[("icns", 128)]:
         sys.exit("icns -16455 differs from icns 128")
     decoded = decode_all(res)
     write_previews(decoded, PREVIEW)
-    print("wrote %s and %s/" % (os.path.relpath(args.o, ROOT),
-                                os.path.relpath(PREVIEW, ROOT)))
+    print("wrote %s, %s and %s/" % (os.path.relpath(args.o, ROOT),
+                                    os.path.relpath(args.ico, ROOT),
+                                    os.path.relpath(PREVIEW, ROOT)))
     if args.sheet:
         sheet = os.path.join(ART, "concepts.png")
         write_sheet(sheet)

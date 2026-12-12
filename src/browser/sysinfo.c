@@ -178,9 +178,11 @@ void au_sysinfo_report(const AuSysInfo *s, AuBrowser *b, const AuDevHostInfo *h,
     au_report_kv(out, "Aura", "%s, built %s", au_build_identity(), au_build_date());
     au_sysinfo_line(s, line, sizeof line);
     au_report_kv(out, "Machine", "%s", line);
-    if (s->have_memory)
+    if (s->have_memory && s->partition_kb)
         au_report_kv(out, "Free memory", "%s of %s", size_kb(x, sizeof x, s->heap_free_kb),
                      size_kb(y, sizeof y, s->partition_kb));
+    else if (s->have_memory) /* a system without memory partitions */
+        au_report_kv(out, "Free memory", "%s", size_kb(x, sizeof x, s->heap_free_kb));
     if (s->have_clock)
         au_report_kv(out, "Clock (UTC)", "%s", s->utc);
 

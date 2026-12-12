@@ -3,7 +3,9 @@ Aura's application icon
 Aura's mascot is the kookaburra. To rebuild the icon, run
 tools/make-icon.py. It reads the art of the concept named by CONCEPT at
 the top of the script (kookaburra) and writes
-src/platform/macos9/aura_icon.r and the previews in preview/. To switch to
+src/platform/macos9/aura_icon.r, the Windows icon
+src/platform/win32/aura.ico and the previews in preview/. Run it with
+--custom-icon, as the committed aura_icon.r was made that way. To switch to
 another concept, change CONCEPT (frill, kookaburra, platypus or quoll), or
 pass -c NAME, and run it again. To rebuild the contact sheet of all
 concepts (concepts.png), add --sheet.
@@ -60,6 +62,11 @@ map exactly. Pixels with alpha below 128 (a glow) appear only in the
 32-bit icons; the 1-bit mask and the 8-bit, 4-bit and 1-bit icons leave
 them out. Without a bw grid the 1-bit icon comes from the palette's bw
 column, with black forced on every pixel at the mask's edge.
+
+The Windows icon holds the 16, 32 and 48 pixel art in 16 colours (each
+Mac OS index mapped by hand onto the VGA palette, VGA_FROM_MAC4 in the
+script), 256 colours and 32-bit colour, then 64 and 128 pixels shrunk
+from aura.png, and aura.png itself at 256 (docs/win32.md, "Resources").
 
 Light comes from the upper left. Design each size as pixel art directly;
 do not shrink a larger size.

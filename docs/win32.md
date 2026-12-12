@@ -1,0 +1,480 @@
+# The Windows port
+
+This document says how to build, run, test and package the Windows port
+in `src/platform/win32`, and how it maps the browser model onto the Win32
+API. Read it before you change the port. The boundary between the port
+and `src/browser` is in [`porting.md`](porting.md); the browser model's
+behaviour is in [`browser-chrome.md`](browser-chrome.md).
+
+One x86 executable runs on Windows 95, NT 3.51 and everything later.
+There are also builds for NT 4.0 on Alpha, MIPS and PowerPC, and for
+Windows on ARM.
+
+## To build and run
+
+Run these in Git Bash on Windows, with CMake on the `PATH`
+(`export PATH="/c/Program Files/CMake/bin:$PATH"`) and the compilers in
+`comp/` ("Toolchains"):
+
+```sh
+cmake -S . -B build/win32 -G "MinGW Makefiles" \
+    -DCMAKE_MAKE_PROGRAM="$(cygpath -am comp/x64/bin/mingw32-make.exe)" \
+    -DCMAKE_TOOLCHAIN_FILE=cmake/win32-i586.toolchain.cmake
+cmake --build build/win32 -j 16
+```
+
+| To | Run |
+|---|---|
+| run | `build/win32/src/platform/win32/Aura.exe [URL or file]` |
+| run with a throwaway profile | set `AURA_PROFILE` to an empty folder first |
+| run with the bundled fonts only | set `AURA_NO_SYSTEM_FONTS=1` |
+| point it at another assets folder | set `AURA_ASSETS` |
+| build for another processor | "To build for NT on RISC", "To build for ARM" |
+| make the zip | `tools/package-win32.sh` ("Packaging") |
+
+The build must finish without warnings, and the tests must still pass
+("To test").
+
+- `./build.sh win32` does the same with Ninja. It needs a native
+  `ninja.exe`: Git Bash's `/usr/bin/ninja` breaks the Windows paths CMake
+  writes.
+- After changing a toolchain file, delete the build folder: CMake caches
+  its flags.
+- To start Aura with an address from PowerShell, do not use
+  `Start-Process`: on Windows 11 Aura did not start, and the address
+  seems to have gone to the default browser. Start it from Git Bash.
+
+## Targets
+
+| | Minimum | What it lacks |
+|---|---|---|
+| Windows 9x | Windows 95 retail (4.00.950) | fibers, most `...W` calls, a random generator, `WM_MOUSEWHEEL` |
+| Windows NT, x86 | NT 3.51 SP5 | Winsock 2, a random generator, the Explorer, `DEFAULT_GUI_FONT` |
+| Processor, x86 | Pentium | `cmov`, `fcomi`, MMX, SSE |
+| NT on RISC | NT 4.0 on Alpha (21264), MIPS and PowerPC | as NT 3.51 |
+| Windows on ARM | Windows 10 on ARM64; Windows RT 8.1 and Windows 10 on 32-bit ARM | |
+| Display | 256 colours | |
+
+- Call directly only what both Windows 95 retail and NT 3.51 SP5 export.
+  Look up anything newer with `GetProcAddress` and use it only where it
+  is present. The x86 and RISC builds check this ("To check imports").
+- Never pass `CP_UTF8` to a system call: it came with NT 4.0 and Windows
+  98, and older systems convert nothing. Use `au_win_utf8_to_wide` and
+  `au_win_wide_to_utf8`.
+- Test `au_win.explorer` (Windows 95 and NT 4.0 up) before using the
+  Explorer or its folder dialog.
+
+## Toolchains
+
+`comp/` is not in the repository. Put the compilers there:
+
+| Folder | Compiler | Builds |
+|---|---|---|
+| `comp/i586` | MinGW-w64 GCC 16.2.1, `--with-arch=pentium` | `Aura.exe` for x86 |
+| `comp/x64` | MinGW-w64 GCC 16.2.1 | the tests; tools run during a build (`jsprelude`) |
+| `comp/arm64` | MinGW-w64 GCC 16.2.1 | `Aura.exe` for ARM64; the Windows headers for 32-bit ARM |
+| `comp/built-x64-RelWithDebInfo` | Clang 24 with Alpha, MIPS and PowerPC COFF, `lld`, `llvm-rc` | `Aura.exe` for NT on RISC and 32-bit ARM |
+| `comp/*_SDK` | Win32 SDK, August 1996 (no compiler) | headers and import libraries for NT on RISC |
+
+The MinGW-w64 builds are from
+<https://github.com/Alex313031/mingw-build/releases>, and the Clang from
+<https://github.com/sjljeh/llvm-project/releases>.
+
+- Do not build the x86 release with another MinGW-w64: the usual i686
+  runtimes hold `cmov` and `fcomi`, which need a Pentium Pro.
+- The compiler must accept `#embed` (GCC 15 or later, or Clang).
+- Set `AURA_HOST_CC` to use another compiler for the build-time tools.
+- QuickJS-ng is built without threads and atomics
+  (`AURA_QJS_NO_THREADS`, patch `0026`, and `JS_NO_ATOMICS`), because its
+  Windows thread wrappers call Vista functions.
+
+### The C runtime
+
+The x86 and RISC builds link `crtdll.dll`, the only C runtime that both
+Windows 95 retail and NT 3.51 have, so no runtime is shipped.
+
+- `-D__USE_MINGW_ANSI_STDIO=1` takes `snprintf` and its relatives from
+  `libmingwex`. The old runtime's `_snprintf` does not terminate a string
+  it cuts. The C99 float functions come from `libmingwex` too.
+- Link with `-static-libgcc`, and never with `libwinpthread`.
+
+### Executable format
+
+The x86 toolchain file sets the OS and subsystem version to 4.0. Do not
+change it: a 5.0 image does not load on Windows 95 or NT 3.51, and
+Windows 95 draws the windows of a 3.10 image in the old style. ASLR and
+NX are off. The ARM images are version 6.2, with both on.
+
+## To build for NT on RISC
+
+To build for NT 4.0, run this with `ARCH` one of `alpha`, `mips` or
+`ppc`:
+
+```sh
+cmake -S . -B build/winnt-ARCH -G "MinGW Makefiles" \
+    -DCMAKE_MAKE_PROGRAM="$(cygpath -am comp/x64/bin/mingw32-make.exe)" \
+    -DCMAKE_TOOLCHAIN_FILE=cmake/winnt-ARCH.toolchain.cmake
+cmake --build build/winnt-ARCH -j 8
+```
+
+Two linker warnings are expected: `.idata=.rdata: already merged`, and
+one about the SDK libraries' `.debug$S`.
+
+- Align data handed to Windows to 4 bytes, even where its C type asks for
+  less (a `hostent` buffer, an `ACCEL` table).
+- The import table keeps its own section. Merged into `.rdata` it can
+  start off a 4-byte boundary, and NT refuses the program (0x80000002).
+- This Clang writes no stack probes for these processors. Keep stack
+  frames small.
+
+On Alpha only:
+
+- A 21264 (EV6) is needed: for earlier models this Clang loops for ever
+  on some floating-point code.
+- Every thread and fiber must call `nt_fp_init` (`nt_crt`'s `math.h`)
+  before it computes. Otherwise the first inexact result ends the program
+  (0xC000008F).
+- This Clang zero-extends a pointer argument, and NT wants it
+  sign-extended, so a pointer constant of 0x80000000 or more arrives as
+  another number. The registry's root keys are such constants: use the
+  calls `win32.h` wraps (`RegOpenKeyExA`, `RegCreateKeyExA`,
+  `RegDeleteKeyA`), or add a wrapper.
+
+### The C runtime on RISC
+
+`src/platform/win32/nt_crt` holds small C headers, the start code, and
+the C99 functions and 64-bit division that `crtdll.dll` lacks. To call
+another `crtdll.dll` function, add it to `crtdll.def`, from which
+`llvm-lib` makes the import library.
+
+## To build for ARM
+
+To build for ARM64, run:
+
+```sh
+cmake -S . -B build/win32-arm64 -G "MinGW Makefiles" \
+    -DCMAKE_MAKE_PROGRAM="$(cygpath -am comp/x64/bin/mingw32-make.exe)" \
+    -DCMAKE_TOOLCHAIN_FILE=cmake/win32-arm64.toolchain.cmake
+cmake --build build/win32-arm64 -j 16
+```
+
+For 32-bit ARM (ARMv7), use `-B build/win32-arm` and
+`cmake/win32-arm.toolchain.cmake`. Neither build runs the import check.
+
+- **ARM64** uses the Universal C Runtime that Windows 10 and 11 include.
+- **32-bit ARM** is built as NT on RISC is, with `nt_crt`, but over
+  `msvcrt.dll` and with MinGW-w64's headers. `tools/win-implibs.py` makes
+  its import libraries from the ARM64 toolchain's lists of exports.
+- `nt_crt/nt_arm.c` holds the helpers Clang calls on 32-bit ARM that only
+  Microsoft's compiler supplies: division, conversions between 64-bit
+  integers and floating point, and the stack probe.
+- Windows RT runs only signed desktop programs unless it is unlocked, and
+  Windows 11 24H2 and later run no 32-bit ARM programs.
+
+## To check imports
+
+Each link of an x86 or RISC build runs `tools/check-imports.py`, which
+fails the build and deletes `Aura.exe` when:
+
+- an import is not in the NT 3.51 export list for its DLL. Call that
+  function through `GetProcAddress`;
+- an import is by ordinal, except from `wsock32` and `comctl32` on RISC,
+  where the SDK's libraries use fixed ordinals;
+- the image has delay-load imports;
+- the x86 code holds an instruction a Pentium lacks.
+
+The lists are `refs/imports/DLL.txt` for x86 (NT 3.51 SP5) and
+`refs/imports/ARCH/DLL.txt` for RISC. Keep only these lists in the
+folder.
+
+| To | Run |
+|---|---|
+| check an image by hand | `python3 tools/check-imports.py --objdump comp/i586/bin/i586-w64-mingw32-objdump.exe FILE.exe` |
+| add a DLL's list | `python3 tools/check-imports.py --exports NAME.DLL > refs/imports/name.txt`, with the DLL from the oldest system |
+| check against a second system too | add `--refs DIR=LABEL` for each folder of lists |
+
+## To test
+
+To run the test suite, build the host tool and the tests for 64-bit
+Windows, in Git Bash:
+
+```sh
+export PATH="/c/Program Files/CMake/bin:$PWD/comp/x64/bin:$PATH"
+X=$(cygpath -am comp/x64/bin)
+cmake -S . -B build/win64-test -G "MinGW Makefiles" \
+    -DCMAKE_MAKE_PROGRAM=$X/mingw32-make.exe -DCMAKE_C_COMPILER=$X/gcc.exe \
+    -DAURA_PLATFORM=host
+cmake --build build/win64-test -j 16
+ctest --test-dir build/win64-test -j 16 --output-on-failure
+```
+
+- To test the Win32 services alone, add `-R win32_services`
+  (`tests/win32/test_services.c`). `win32_services_old` runs them without
+  the calls found by `GetProcAddress`, as on Windows 95.
+- `posix_win.c` gives the Win32 services the names of `aura_posix`, which
+  the tool and the tests use. `host_compat.h` supplies the POSIX calls
+  MinGW-w64 lacks; add a new one there.
+- The tests differ from `Aura.exe`: they are 64-bit, use `msvcrt.dll`,
+  and have QuickJS-ng's threads and atomics.
+- `clock()` is wall-clock time on Windows, so tests that measure with it
+  (`html_api`, `layout_scaling`) run alone (`RUN_SERIAL`).
+- CI runs the suite in the `windows` job
+  ([`ci-and-releases.md`](ci-and-releases.md)).
+
+Then try the build on the old systems ("Test machines"). What has been
+tried by hand, up to 2026-12-11:
+
+| System | Tried |
+|---|---|
+| Windows 11 (x64) | browsing over HTTPS, every window, downloads, content blocking, the zip |
+| Windows 95 retail | the same, but not the Cookies, Page Source, Network, Performance and Report a Problem windows |
+| NT 3.51 SP5 | as Windows 95 |
+| NT 4.0 SP2 on PowerPC, SP1 on MIPS, SP6 on Alpha | browsing over HTTPS; on PowerPC also the drawn chrome and About |
+
+## Test machines
+
+`tools/win-guest.sh` installs and drives Windows 95 (`win95`), NT 3.51
+(`nt351`) and NT 4.0 (`nt4`) on x86 in QEMU. In `cmd.exe` or PowerShell,
+use `tools\win-guest.cmd`, which takes the same commands.
+
+| To | Run |
+|---|---|
+| install a system (it prints the steps) | `tools/win-guest.sh install OS` |
+| start an installed system | `tools/win-guest.sh boot OS` (`MEM=32` for 32 MB) |
+| copy a build in | `tools/win-guest.sh push build/win32/src/platform/win32/Aura.exe assets`, then `boot`; the files are on D: |
+| press Ctrl+Alt+Del, or other keys | `tools/win-guest.sh key`, `key alt-f4` |
+| take a screenshot | `tools/win-guest.sh shot run/NAME.png` |
+| change or empty a drive | `change floppy FILE`, `change cd FILE`, `eject floppy` |
+| restart the machine | `tools/win-guest.sh reset` |
+| quit QEMU | shut Windows down, then `tools/win-guest.sh stop` |
+| make the same machine in 86Box | `tools/win-guest.sh 86box OS` |
+
+- Run one machine and one Aura at a time.
+- `push` needs QEMU stopped. It replaces the whole disk, so what the
+  guest wrote there is lost.
+- `boot` writes to the base image, `disks/OS.qcow2`. To leave the image
+  unchanged, make an overlay with
+  `qemu-img create -f qcow2 -F qcow2 -b BASE OVERLAY` and boot that.
+- The install media go in `disks/media/`, under the names
+  `tools/win-guest.sh list` prints, and the emulators in `disks/tools/`.
+  Git ignores both.
+- Use QEMU for everyday testing. Use 86Box, which emulates a Pentium 133
+  at its real speed, to measure time.
+- The network card is an ISA NE2000 at port 300, interrupt 3 for `nt351`
+  and 10 for the others. `NE2K_IRQ` and `NIC` change it.
+
+**Windows 95 on a fast processor** stops during setup with "Windows
+protection error". To fix it, run
+`tools/win-guest.sh change floppy FIX95CPU.IMA`, then `reset`; let it
+patch, eject the floppy and reset again. To apply patcher9x as well, shut
+the guest down and run `tools/win-guest.sh patch9x win95`.
+
+**NT on RISC.** PowerPC runs in QEMU's `40p` machine and MIPS in its
+`sni-rm300`. Use the ES40 emulator for Alpha, not QEMU, which computes
+wrong line spacing. ES40 is slow: a Wikipedia article takes minutes, with
+the status bar at "Waiting, 0%".
+
+## Packaging
+
+To make the zip, run in Git Bash:
+
+```sh
+tools/package-win32.sh [x86|alpha|mips|ppc|arm|arm64] [OUTDIR]
+```
+
+It makes a Release build and packs `Aura.exe`, the fonts, the root store,
+the licences and `packaging/win32/README.txt` as
+`dist/win32/Aura-VERSION-win32-x86.zip` (8.2 MB for x86). The same commit
+and toolchain give the same bytes.
+
+- A Release build looks for its assets only in `$AURA_ASSETS` and beside
+  `Aura.exe`, and holds no path of the build machine.
+- CI makes the x86 zip ([`ci-and-releases.md`](ci-and-releases.md)) once
+  two repository variables are set: `AURA_I586_URL`, the address of a zip
+  of `comp/i586` with `bin/` at its top, and `AURA_I586_SHA256`. The
+  toolchain is GPL software, so whoever hosts that zip must offer its
+  source too.
+
+## Files
+
+`src/platform/win32/win32.h` lists each file and what it holds.
+Everything that includes a Windows header lives in this folder. Win32 is
+not POSIX, so the port has its own services in place of
+`src/platform/posix`:
+
+| Service | File | How |
+|---|---|---|
+| sockets and DNS | `net_win.c` | Winsock 1.1; `WSAAsyncSelect` and `WSAAsyncGetHostByName` post to a hidden window |
+| files | `files_win.c` | ANSI calls; a safe write renames the old file aside, as Windows 95 cannot replace one |
+| entropy | `entropy_win.c` | the system's generator where there is one, mixed with a pool like the Mac OS 9 port's |
+| coroutines | `coro_win.c` | a thread for each worker; fibers for page script, where the system has them |
+| fonts | `fonts_win.c` | reads the font files itself |
+| clocks | `clock_win.c` | `GetTickCount`, `QueryPerformanceCounter` |
+
+## Profile and assets
+
+- The profile is `$AURA_PROFILE`, else `Aura` in the user's application
+  data folder, else `Profile` beside `Aura.exe` (as on Windows 95 retail
+  and NT 3.51).
+- One Aura runs for each profile (`instance_win.c`). A second start hands
+  its address to the first and ends. To run two at once, give each its
+  own `AURA_PROFILE`.
+- Downloads go to the download folder preference, else `Downloads` in the
+  user's profile folder, else `Downloads` beside `Aura.exe`. A download
+  is written as `<id> <name>.part` and renamed when it completes.
+- The assets folder is the first that holds `fonts\fonts.idx`:
+  `$AURA_ASSETS`, `assets` beside `Aura.exe`, then the source tree's
+  `assets` (not in a Release build).
+
+## Fonts
+
+The port indexes the bundled fonts and the files in the Windows font
+folder, and caches the index as `System Fonts.idx` in the profile. It
+makes the index again when the folder's file count or size changes, or
+when `INDEX_RULES` does ([`fonts.md`](fonts.md), "Family names of
+condensed and expanded faces").
+
+## The main loop
+
+`main.c` takes every waiting message, then runs the tick: the network,
+downloads, `au_bw_idle`, painting and saving. The engine has no threads.
+
+- **The tick** runs every 20 ms, every 10 ms while anything is busy, and
+  at once while a page has work ready. A `SetTimer` keeps it running
+  while Windows runs its own loop (an open menu, a window being moved).
+- **The flush** (`au_win_flush`) applies the changes the model recorded
+  in `AuWin.pending`, then paints. Never change a control from inside a
+  model call or a control's own notification.
+- **While a dialog or pop-up menu is open** (`au_win.modal`), the tick,
+  the network and page input do nothing, so the model is never entered
+  from inside its own call.
+
+## The window
+
+The window (`window.c`) is made with `au_browser_window_new_native`, so
+the model's surface holds only the page. The port paints the tabs and
+the toolbar with the shared chrome (`src/browser/chrome.c`), as the Mac
+OS 9 port does, and calls `au_chrome_hit` for clicks. The page is a child
+window with its own scroll bars, and the status bar is the common
+control.
+
+- The colours come from `GetSysColor` through an `AuChromePalette`, so
+  the chrome follows the user's scheme.
+- Labels use Segoe UI, else Tahoma, else the bundled Inter.
+- The address field is an `EDIT` control placed in the drawn field. A
+  control can use only the system's fonts, so it takes the first of Segoe
+  UI, Tahoma and Arial, at the labels' 12 pixels. It is one line high,
+  and the port centres it in the field.
+- Hover is checked on a timer: Windows 95 and NT 3.51 have no
+  `TrackMouseEvent`.
+- Use `au_win_blit` to paint a surface. Windows 95 and NT 3.51 drew parts
+  of a page wrongly when they were handed all of its rows.
+- Use `au_win_fit` on a new window, so that it fits a 640 by 480 screen.
+
+## Appearance
+
+Pages follow the light or dark setting of Windows 10 and later when
+Appearance is Same as system. Older systems count as light. The chrome
+does not turn dark.
+
+## Input and menus
+
+- Ctrl is `AU_MOD_COMMAND`. Ctrl with an arrow, Backspace or Delete is
+  `AU_MOD_OPTION`, which text fields read as "by word".
+- Typed characters come in the ANSI code page, and the port converts them
+  to Unicode.
+- `menus.c` builds the menu bar and the accelerators from the command
+  table ([`browser-chrome.md`](browser-chrome.md), "Commands and menus").
+  About is at the end of Help.
+- On NT 3.51 a pop-up menu closes when the mouse button comes up outside
+  it, so `h_popup` gives `TrackPopupMenu` the control's rectangle.
+
+## Secondary windows
+
+| File | Window | Model |
+|---|---|---|
+| `windows_win.h` | the API the rest of the port calls | |
+| `winutil_win.c` | shared: small dialogs, fonts, `au_win_blit`, `au_win_fit` | |
+| `prefswin_win.c` | Preferences | `prefs_ui.h` |
+| `listwin_win.c` | Bookmarks, History, Downloads, Cookies | `lists.h` |
+| `devwin_win.c` | Page Source, Console, Network, Performance, System Status, Report a Problem | `devwin_model.h` |
+| `about_win.c` | About Aura, laid out as on Mac OS 9 | `credits.h`, `sysinfo.h` |
+
+## Addresses for other programs
+
+To hand an address to another program (`mailto:`), use
+`au_win_open_external` (`external_win.c`), never `ShellExecute`. A page
+chooses the text, and a long address crashes the program on NT 3.51 and
+overwrites its stack on NT 4.0. The function:
+
+- refuses a drive letter, schemes that run script or open parts of the
+  system, and schemes no program has registered;
+- escapes quotes, spaces, backslashes, control characters and bytes above
+  7E;
+- refuses more than 255 characters before Windows 2000, and more than
+  2047 from it.
+
+## The default browser
+
+`defbrowser_win.c` writes the registry only when the user clicks the
+button in Preferences > General.
+
+| Windows | What the button does |
+|---|---|
+| 95 to Me, NT 3.51 and 4.0 | sets `http`, `https`, `.htm` and `.html` in `HKEY_CLASSES_ROOT`, and removes another browser's DDE entries (on NT, administrators only) |
+| 2000, XP | the same in the user's own classes |
+| Vista, 7 | registers Aura for the machine, then sets it as the default |
+| 8 and later | registers Aura and opens Settings, where the user chooses |
+
+On Vista and 7, registering needs an administrator, so Aura starts itself
+with the verb `runas` and the argument `/register-browser`. To try that
+argument by hand, use PowerShell: Git Bash turns it into a path.
+
+## Resources
+
+`Aura.exe` gets its resources from `aura.rc.in`.
+
+- **The icon**, `aura.ico`, is the Mac OS 9 icon. To remake it after a
+  change to `assets/icon`, run
+  `python tools/make-icon.py --custom-icon`. Without `--custom-icon` the
+  tool also rewrites the Mac's `aura_icon.r`. The 16-colour images are
+  for Windows 95 and NT 3.51.
+- **The manifest**, `aura.manifest`, turns on visual styles on Windows XP
+  and later. Older systems ignore it.
+- **The version information** takes its version from
+  `src/browser/credits.h`.
+
+## Known gaps
+
+- IPv4 only.
+- The controls are ANSI: the address field, menus and lists show only
+  what the system's code page holds. Tab labels and pages show all of
+  Unicode.
+- The chrome and the page are not scaled for high DPI; Windows stretches
+  the window.
+- Long scripts block the window on Windows 95, which has no fibers.
+- The bundled fonts have no Arabic, so it shows as boxes on Windows 95
+  and NT 3.51.
+- Pages see `SharedArrayBuffer` without `Atomics`.
+- On Windows 95, a crash in the middle of a safe write can leave a file
+  only as `NAME.old`, which nothing reads back.
+- On NT 3.51, Reveal only names the file, and Program Manager does not
+  open web addresses.
+- Develop > Tests > Timing Test and Paint Benchmark only beep, and
+  bookmarks cannot be dragged, as on GTK.
+- The start page and System Status speak of the Mac.
+- The entropy pool is a copy of the Mac OS 9 port's, not shared code.
+- The import check has no lists for Windows 95, which lacks some calls
+  NT 3.51 has.
+- Not tried: the 32-bit ARM build; NT 3.51 on RISC; Windows 98, Me, 2000,
+  XP, Vista, 7, 8 and 10, and NT 4.0 on x86; the default browser button
+  on Vista, 7 and Alpha. The ARM64 build has not been tried on the
+  development machine.
+- The CI jobs have not run yet.
+
+## Future work
+
+- An Itanium port, once Clang's IA-64 back end has an official release.
+- Alpha again with the next release of the RISC Clang, for the loop that
+  needs a 21264 and the pointer sign extension.
+- Rebasing the port onto a later `main`, if needed.

@@ -30,6 +30,11 @@ if(AURA_MACOS9)
     target_compile_options(aura_quickjs PRIVATE -O2)
     target_compile_definitions(aura_quickjs PRIVATE NDEBUG)
 endif()
+# Windows: no QuickJS threads (their wrappers call Vista APIs; patch 0026)
+# and no C11 atomics, as on Mac OS 9 (docs/win32.md).
+if(AURA_WIN32)
+    target_compile_definitions(aura_quickjs PRIVATE AURA_QJS_NO_THREADS JS_NO_ATOMICS)
+endif()
 target_compile_definitions(aura_quickjs PRIVATE _GNU_SOURCE ${AURA_QJS_DEFINES})
 target_link_libraries(aura_engine PUBLIC aura_quickjs)
 
@@ -79,19 +84,30 @@ else()
     set(AURA_QJS_SOURCES ${AURA_QJS_DIR}/dtoa.c ${AURA_QJS_DIR}/libregexp.c ${AURA_QJS_DIR}/libunicode.c
         ${AURA_QJS_DIR}/quickjs.c)
     file(GLOB AURA_QJS_HEADERS ${AURA_QJS_DIR}/*.h)
-    if(AURA_MACOS9)
+    if(CMAKE_CROSSCOMPILING)
         find_program(AURA_HOST_CC NAMES cc gcc clang NO_CMAKE_FIND_ROOT_PATH)
         if(NOT AURA_HOST_CC)
             message(FATAL_ERROR "no host C compiler (cc) to build tools/jsprelude; set AURA_HOST_CC")
         endif()
-        set(AURA_JSPRELUDE ${AURA_PRELUDE_DIR}/jsprelude-host)
+        set(AURA_JSPRELUDE ${AURA_PRELUDE_DIR}/jsprelude-host${CMAKE_HOST_EXECUTABLE_SUFFIX})
+        # On a Windows build machine: QuickJS's thread wrappers need Vista's
+        # declarations, which MinGW-w64 headers hide by default.
+        set(AURA_HOST_CC_DEFS)
+        if(CMAKE_HOST_WIN32)
+            set(AURA_HOST_CC_DEFS -D_WIN32_WINNT=0x0600)
+        endif()
         add_custom_command(OUTPUT ${AURA_JSPRELUDE}
             COMMAND ${CMAKE_COMMAND} -E make_directory ${AURA_PRELUDE_DIR}
-            COMMAND ${AURA_HOST_CC} -O1 -w -funsigned-char -fno-strict-aliasing -D_GNU_SOURCE -I${AURA_QJS_DIR} -o ${AURA_JSPRELUDE} ${AURA_JSPRELUDE_SRC} ${AURA_QJS_SOURCES} -lm
+            COMMAND ${AURA_HOST_CC} -O1 -w -funsigned-char -fno-strict-aliasing -D_GNU_SOURCE ${AURA_HOST_CC_DEFS} -I${AURA_QJS_DIR} -o ${AURA_JSPRELUDE} ${AURA_JSPRELUDE_SRC} ${AURA_QJS_SOURCES} -lm
             DEPENDS ${AURA_JSPRELUDE_SRC} ${AURA_QJS_SOURCES} ${AURA_QJS_HEADERS}
             COMMENT "Building jsprelude with the host compiler"
             VERBATIM)
-        set(AURA_JSPRELUDE_FLAGS --swap)
+        # Mac OS 9 is big-endian; Windows on x86 reads the host's order.
+        if(AURA_MACOS9)
+            set(AURA_JSPRELUDE_FLAGS --swap)
+        else()
+            set(AURA_JSPRELUDE_FLAGS)
+        endif()
         set(AURA_JSPRELUDE_DEP ${AURA_JSPRELUDE})
     else()
         add_executable(jsprelude ${AURA_JSPRELUDE_SRC})
