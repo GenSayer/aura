@@ -4,14 +4,16 @@
 # Usage: tools/package-win32.sh [ARCH] [OUTDIR]     (default: x86 dist/win32)
 #
 # ARCH is x86 (Windows 95, NT 3.51 and later), alpha, mips or ppc (NT 4.0
-# on those processors), arm (Windows RT and Windows 10 on 32-bit ARM) or
-# arm64 (Windows 10 and 11 on ARM64). Writes OUTDIR/Aura-VERSION-win32-ARCH.zip: a folder
-# Aura with Aura.exe, its assets (fonts, the root certificates), the
-# licences and a read-me. The same commit and toolchain give the same zip.
+# on those processors), amd64 (64-bit Windows XP and later), arm (Windows
+# RT and Windows 10 on 32-bit ARM) or arm64 (Windows 10 and 11 on ARM64).
+# Writes OUTDIR/Aura-VERSION-win32-ARCH.zip: a folder Aura with Aura.exe,
+# its assets (fonts, the root certificates), the licences and a read-me.
+# The same commit and toolchain give the same zip.
 #
 # Environment:
 #   BUILD_DIR     build tree (default build/package-win32-ARCH)
 #   AURA_I586     the x86 toolchain (default comp/i586)
+#   AURA_AMD64    the AMD64 toolchain (default comp/x64)
 #   AURA_ARM64    the ARM64 toolchain (default comp/arm64; the arm build
 #                 takes its Windows headers too)
 #   AURA_HOST_CC  compiler for tools run during the build (default
@@ -26,8 +28,8 @@ build=${BUILD_DIR:-build/package-win32-$arch}
 case $arch in
     x86) tc=cmake/win32-i586.toolchain.cmake ;;
     alpha | mips | ppc) tc=cmake/winnt-$arch.toolchain.cmake ;;
-    arm | arm64) tc=cmake/win32-$arch.toolchain.cmake ;;
-    *) echo "usage: $0 [x86|alpha|mips|ppc|arm|arm64] [OUTDIR]" >&2; exit 2 ;;
+    amd64 | arm | arm64) tc=cmake/win32-$arch.toolchain.cmake ;;
+    *) echo "usage: $0 [x86|amd64|alpha|mips|ppc|arm|arm64] [OUTDIR]" >&2; exit 2 ;;
 esac
 command -v cmake >/dev/null || PATH="/c/Program Files/CMake/bin:$PATH"
 version=$(tools/version.sh)
@@ -40,6 +42,7 @@ cmake -S . -B "$build" -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_TOOLCHAIN_FILE="$tc" \
     -DCMAKE_MAKE_PROGRAM="$(cygpath -am "${MAKE_PROGRAM:-comp/x64/bin/mingw32-make.exe}")" \
     ${AURA_I586:+-DAURA_I586="$(cygpath -am "$AURA_I586")"} \
+    ${AURA_AMD64:+-DAURA_AMD64="$(cygpath -am "$AURA_AMD64")"} \
     ${AURA_ARM64:+-DAURA_ARM64="$(cygpath -am "$AURA_ARM64")"} \
     ${AURA_HOST_CC:+-DAURA_HOST_CC="$(cygpath -am "$AURA_HOST_CC")"} >/dev/null
 cmake --build "$build" -j "${JOBS:-8}" --target Aura
@@ -50,6 +53,7 @@ mkdir -p "$d/assets/net" "$d/Licences"
 cp "$build/src/platform/win32/Aura.exe" "$d/"
 case $arch in
     x86) "${AURA_I586:-comp/i586}/bin/i586-w64-mingw32-strip.exe" "$d/Aura.exe" ;;
+    amd64) "${AURA_AMD64:-comp/x64}/bin/x86_64-w64-mingw32-strip.exe" "$d/Aura.exe" ;;
     arm64) "${AURA_ARM64:-comp/arm64}/bin/aarch64-w64-mingw32-strip.exe" "$d/Aura.exe" ;;
 esac
 cp -R assets/fonts "$d/assets/fonts"

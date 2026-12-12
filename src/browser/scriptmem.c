@@ -60,9 +60,10 @@ void au_script_memory_limits(int pref_page_kb, int pref_worker_kb, uint32_t free
 size_t au_memory_kb_bytes(uint32_t kb)
 {
     /* Half the address space: limit plus a reserve cannot overflow. */
-    if (kb == AU_MEM_UNLIMITED_KB || (size_t)kb > ((size_t)-1 / 2) / 1024)
+    uint64_t bytes = (uint64_t)kb * 1024;
+    if (kb == AU_MEM_UNLIMITED_KB || bytes > (size_t)-1 / 2)
         return (size_t)-1 / 2;
-    return (size_t)kb * 1024;
+    return (size_t)bytes;
 }
 
 uint32_t au_memory_bytes_kb(size_t bytes)

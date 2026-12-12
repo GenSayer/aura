@@ -16,6 +16,7 @@
  * Files:
  *     main.c          start, the message loop and tick, quit, session restore
  *     window.c        a browser window: buttons, address field, tabs, page, status
+ *     appearance_win.c  the Appearance preference: the system's setting, the dark look
  *     input.c         keys, the mouse and the wheel on the page
  *     menus.c         the menu bar and accelerators from the command table,
  *                     the command host, editing, contextual menus
@@ -167,7 +168,7 @@ typedef struct AuWin32 {
     HMENU menubar; /* shared template; each window has its own copy */
     HACCEL accel;
     HFONT ui_font; /* the controls' font */
-    AuChromePalette palette;          /* the chrome's colours, from the system's (au_win_chrome_colours) */
+    AuChromePalette palette;          /* the chrome's colours, the system's or dark (au_win_chrome_colours) */
     AuFontList *label_list, *small_list; /* the chrome's fonts */
     HFONT field_font; /* the address field's: the labels' face where Windows has it */
     int field_height; /* its text's height, tmHeight */
@@ -176,6 +177,8 @@ typedef struct AuWin32 {
     UINT wheel_msg; /* MSH_MOUSEWHEEL, for Windows 95 with IntelliPoint */
     int modal;     /* message boxes and dialogs the model waits for */
     bool quitting, started, kicked, in_tick;
+    bool dark;     /* the windows have the dark look (appearance_win.c) */
+    bool settings_changed; /* WM_SETTINGCHANGE came: the next tick reads them */
     bool show_downloads; /* a download started: show its window at the next flush */
     bool explorer; /* Windows 95 or NT 4 and later: the Explorer and its folder dialog */
     bool nt;       /* Windows NT (Unicode clipboard, its font folder) */
@@ -198,11 +201,22 @@ void au_win_changed(AuWin *w, unsigned what);
 void au_win_flush(AuWin *w);
 void au_win_focus_address(AuWin *w);
 void au_win_find(AuWin *w);
-void au_win_chrome_colours(void); /* at start and on WM_SYSCOLORCHANGE */
+void au_win_chrome_colours(void); /* at start, on WM_SYSCOLORCHANGE and when au_win.dark changes */
 void au_win_chrome_fonts_free(void);
 AuWin *au_win_of(AuBrowserWindow *bw);
 AuWin *au_win_from_hwnd(HWND hwnd);
 AuWin *au_win_front(void);
+
+/* appearance_win.c: sync makes the windows follow the Appearance
+ * preference, at start and from each tick; system_changed has it read the
+ * system's setting first. window prepares a new window. */
+void au_win_appearance_sync(bool system_changed);
+void au_win_appearance_window(AuWin *w);
+void au_win_dark_palette(AuChromePalette *p);
+HBRUSH au_win_face_brush(void); /* for what the chrome does not cover */
+/* The frame's messages that draw its menu bar. False: not handled. */
+bool au_win_dark_menu(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp, LRESULT *result);
+HBRUSH au_win_field_colours(HDC dc); /* WM_CTLCOLOREDIT; NULL: the system's */
 
 /* winutil_win.c (the rest of it is in windows_win.h) */
 void au_win_fit(HWND hwnd); /* moves and shrinks a window into the screen less the taskbar */

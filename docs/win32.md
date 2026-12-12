@@ -7,8 +7,8 @@ and `src/browser` is in [`porting.md`](porting.md); the browser model's
 behaviour is in [`browser-chrome.md`](browser-chrome.md).
 
 One x86 executable runs on Windows 95, NT 3.51 and everything later.
-There are also builds for NT 4.0 on Alpha, MIPS and PowerPC, and for
-Windows on ARM.
+There are also builds for 64-bit Windows (AMD64), for NT 4.0 on Alpha,
+MIPS and PowerPC, and for Windows on ARM.
 
 ## To build and run
 
@@ -52,6 +52,7 @@ The build must finish without warnings, and the tests must still pass
 | Windows NT, x86 | NT 3.51 SP5 | Winsock 2, a random generator, the Explorer, `DEFAULT_GUI_FONT` |
 | Processor, x86 | Pentium | `cmov`, `fcomi`, MMX, SSE |
 | NT on RISC | NT 4.0 on Alpha (21264), MIPS and PowerPC | as NT 3.51 |
+| 64-bit Windows, AMD64 | Windows XP x64 Edition (5.2) | |
 | Windows on ARM | Windows 10 on ARM64; Windows RT 8.1 and Windows 10 on 32-bit ARM | |
 | Display | 256 colours | |
 
@@ -71,7 +72,7 @@ The build must finish without warnings, and the tests must still pass
 | Folder | Compiler | Builds |
 |---|---|---|
 | `comp/i586` | MinGW-w64 GCC 16.2.1, `--with-arch=pentium` | `Aura.exe` for x86 |
-| `comp/x64` | MinGW-w64 GCC 16.2.1 | the tests; tools run during a build (`jsprelude`) |
+| `comp/x64` | MinGW-w64 GCC 16.2.1 | `Aura.exe` for AMD64; the tests; tools run during a build (`jsprelude`) |
 | `comp/arm64` | MinGW-w64 GCC 16.2.1 | `Aura.exe` for ARM64; the Windows headers for 32-bit ARM |
 | `comp/built-x64-RelWithDebInfo` | Clang 24 with Alpha, MIPS and PowerPC COFF, `lld`, `llvm-rc` | `Aura.exe` for NT on RISC and 32-bit ARM |
 | `comp/*_SDK` | Win32 SDK, August 1996 (no compiler) | headers and import libraries for NT on RISC |
@@ -146,6 +147,22 @@ On Alpha only:
 the C99 functions and 64-bit division that `crtdll.dll` lacks. To call
 another `crtdll.dll` function, add it to `crtdll.def`, from which
 `llvm-lib` makes the import library.
+
+## To build for AMD64
+
+To build the 64-bit program for AMD and Intel processors, run:
+
+```sh
+cmake -S . -B build/win32-amd64 -G "MinGW Makefiles" \
+    -DCMAKE_MAKE_PROGRAM="$(cygpath -am comp/x64/bin/mingw32-make.exe)" \
+    -DCMAKE_TOOLCHAIN_FILE=cmake/win32-amd64.toolchain.cmake
+cmake --build build/win32-amd64 -j 16
+```
+
+- It links `msvcrt.dll`, which every 64-bit Windows has, and is marked
+  for Windows 5.2 (XP x64 Edition), with ASLR and NX on.
+- The import check does not run: NT 3.51 never ran on AMD64.
+- The x86 build also runs on 64-bit Windows.
 
 ## To build for ARM
 
@@ -227,6 +244,7 @@ tried by hand, up to 2026-12-11:
 | System | Tried |
 |---|---|
 | Windows 11 (x64) | browsing over HTTPS, every window, downloads, content blocking, the zip |
+| Windows 11 (x64), the AMD64 build | the start page, light and dark, System Status; not yet web sites |
 | Windows 95 retail | the same, but not the Cookies, Page Source, Network, Performance and Report a Problem windows |
 | NT 3.51 SP5 | as Windows 95 |
 | NT 4.0 SP2 on PowerPC, SP1 on MIPS, SP6 on Alpha | browsing over HTTPS; on PowerPC also the drawn chrome and About |
@@ -279,7 +297,7 @@ the status bar at "Waiting, 0%".
 To make the zip, run in Git Bash:
 
 ```sh
-tools/package-win32.sh [x86|alpha|mips|ppc|arm|arm64] [OUTDIR]
+tools/package-win32.sh [x86|amd64|alpha|mips|ppc|arm|arm64] [OUTDIR]
 ```
 
 It makes a Release build and packs `Aura.exe`, the fonts, the root store,
@@ -359,7 +377,8 @@ window with its own scroll bars, and the status bar is the common
 control.
 
 - The colours come from `GetSysColor` through an `AuChromePalette`, so
-  the chrome follows the user's scheme.
+  the chrome follows the user's scheme, or from the dark palette
+  ("Appearance").
 - Labels use Segoe UI, else Tahoma, else the bundled Inter.
 - The address field is an `EDIT` control placed in the drawn field. A
   control can use only the system's fonts, so it takes the first of Segoe
@@ -373,9 +392,26 @@ control.
 
 ## Appearance
 
-Pages follow the light or dark setting of Windows 10 and later when
-Appearance is Same as system. Older systems count as light. The chrome
-does not turn dark.
+`appearance_win.c` makes the browser windows follow the Appearance
+preference, as pages do ([`browser-chrome.md`](browser-chrome.md),
+"Appearance"). Same as system takes the setting of Windows 10 and later;
+older systems count as light.
+
+| Part | Dark on |
+|---|---|
+| tabs, toolbar, address field, status bar | every Windows |
+| title bar, menu bar, page scroll bars | Windows 10 1809 and later |
+| open menus, dialogs, secondary windows | none |
+
+- `au_win_appearance_sync` runs at start and in each tick. It compares
+  `au_win.dark` with the wanted look, so Preferences, its Cancel and a
+  change in Windows need no calls of their own.
+- With high contrast on, the windows keep the user's scheme.
+- To change the dark colours, edit `au_win_dark_palette` and the `DARK_`
+  greys the controls share with it.
+- The status bar paints itself when dark, as the common control takes no
+  text colour. The menu bar is drawn from messages Windows does not
+  document; where they do not come, it stays light.
 
 ## Input and menus
 
@@ -462,14 +498,15 @@ argument by hand, use PowerShell: Git Bash turns it into a path.
   open web addresses.
 - Develop > Tests > Timing Test and Paint Benchmark only beep, and
   bookmarks cannot be dragged, as on GTK.
-- The start page and System Status speak of the Mac.
+- The start page and System Status speak of the Mac, and the start page
+  has no dark style.
 - The entropy pool is a copy of the Mac OS 9 port's, not shared code.
 - The import check has no lists for Windows 95, which lacks some calls
   NT 3.51 has.
-- Not tried: the 32-bit ARM build; NT 3.51 on RISC; Windows 98, Me, 2000,
-  XP, Vista, 7, 8 and 10, and NT 4.0 on x86; the default browser button
-  on Vista, 7 and Alpha. The ARM64 build has not been tried on the
-  development machine.
+- Not tried: the AMD64 build before Windows 11; the 32-bit ARM build;
+  NT 3.51 on RISC; Windows 98, Me, 2000, XP, Vista, 7, 8 and 10, and
+  NT 4.0 on x86; the default browser button on Vista, 7 and Alpha. The
+  ARM64 build has not been tried on the development machine.
 - The CI jobs have not run yet.
 
 ## Future work

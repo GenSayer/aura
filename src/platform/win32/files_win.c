@@ -471,9 +471,13 @@ bool au_win_files_init(AuAppPort *out)
 static bool try_assets(const char *dir)
 {
     char idx[MAX_PATH + 32];
-    if (!dir || !*dir || snprintf(idx, sizeof idx, "%s\\fonts\\fonts.idx", dir) >= (int)sizeof idx || !is_file(idx))
+    size_t n = dir ? strlen(dir) : 0;
+    if (!n || n >= sizeof au_win.assets)
         return false;
-    snprintf(au_win.assets, sizeof au_win.assets, "%s", dir);
+    snprintf(idx, sizeof idx, "%s\\fonts\\fonts.idx", dir);
+    if (!is_file(idx))
+        return false;
+    memcpy(au_win.assets, dir, n + 1);
     return true;
 }
 

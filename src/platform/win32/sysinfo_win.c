@@ -115,11 +115,22 @@ void au_win_sysinfo(AuSysInfo *s)
     SYSTEM_INFO si;
     GetSystemInfo(&si);
     const char *cpu = "x86";
-    switch (si.dwProcessorType) {
-    case 386: cpu = "Intel 386"; break;
-    case 486: cpu = "Intel 486"; break;
-    case 586: cpu = "Pentium"; break;
-    default: break;
+    switch (si.wProcessorArchitecture) {
+    case 0: /* x86; Windows 95 too, which leaves it 0 */
+        switch (si.dwProcessorType) {
+        case 386: cpu = "Intel 386"; break;
+        case 486: cpu = "Intel 486"; break;
+        case 586: cpu = "Pentium"; break;
+        default: break;
+        }
+        break;
+    case 1: cpu = "MIPS"; break;
+    case 2: cpu = "Alpha"; break;
+    case 3: cpu = "PowerPC"; break;
+    case 5: cpu = "ARM"; break;
+    case 9: cpu = "x64"; break;
+    case 12: cpu = "ARM64"; break;
+    default: cpu = "unknown"; break;
     }
     snprintf(s->cpu, sizeof s->cpu, "%s (%lu processor%s)", cpu, (unsigned long)si.dwNumberOfProcessors,
              si.dwNumberOfProcessors == 1 ? "" : "s");

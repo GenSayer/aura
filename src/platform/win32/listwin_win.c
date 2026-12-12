@@ -159,6 +159,8 @@ static bool h_reveal(void *ctx, const AuDownload *d)
         return false;
     char dir[MAX_PATH], path[MAX_PATH * 2], args[MAX_PATH * 2 + 16];
     au_win_download_folder(dir, sizeof dir);
+    if (!dir[0])
+        return false;
     char *name = au_win_to_ansi(d->filename);
     snprintf(path, sizeof path, "%s\\%s", dir, name);
     au_free(name);

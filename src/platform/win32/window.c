@@ -1,5 +1,5 @@
 /* A browser window (win32.h): the tabs and the toolbar painted by the
- * shared chrome (chrome.h) in the system's colours, with an EDIT control
+ * shared chrome (chrome.h) in the system's colours or dark, with an EDIT control
  * for the address field placed in its frame, the page (a child window
  * drawn from Aura's surface with its own scroll bars), and a status bar
  * (docs/win32.md).
@@ -226,6 +226,10 @@ static AuColor sys(int index)
 
 void au_win_chrome_colours(void)
 {
+    if (au_win.dark) {
+        au_win_dark_palette(&au_win.palette);
+        return;
+    }
     COLORREF face = GetSysColor(COLOR_BTNFACE), light = GetSysColor(COLOR_BTNHIGHLIGHT);
     COLORREF shadow = GetSysColor(COLOR_BTNSHADOW), ink = GetSysColor(COLOR_BTNTEXT);
     /* NT 3.51 has no COLOR_3DDKSHADOW. */
@@ -407,7 +411,7 @@ static void chrome_invalidate_all(AuWin *w)
 static void chrome_paint(AuWin *w, HDC dc, const RECT *area)
 {
     if (!w->csurf) {
-        FillRect(dc, area, (HBRUSH)(COLOR_BTNFACE + 1));
+        FillRect(dc, area, au_win_face_brush());
         return;
     }
     if (!au_win.label_list && au_win.fonts) {
@@ -454,7 +458,7 @@ static void chrome_paint(AuWin *w, HDC dc, const RECT *area)
     /* Below the band (only while a resize is on its way): the face. */
     if (area->bottom > w->ch) {
         RECT e = {area->left, w->ch > area->top ? w->ch : area->top, area->right, area->bottom};
-        FillRect(dc, &e, (HBRUSH)(COLOR_BTNFACE + 1));
+        FillRect(dc, &e, au_win_face_brush());
     }
 }
 
@@ -880,6 +884,9 @@ static LRESULT CALLBACK frame_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     }
     if (!w || w->freed)
         return DefWindowProcA(hwnd, msg, wp, lp);
+    LRESULT menu_result;
+    if (au_win_dark_menu(hwnd, msg, wp, lp, &menu_result))
+        return menu_result;
     switch (msg) {
     case WM_SIZE:
         if (wp != SIZE_MINIMIZED)
@@ -894,6 +901,12 @@ static LRESULT CALLBACK frame_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     case WM_COMMAND:
         on_command(w, LOWORD(wp), HIWORD(wp), (HWND)lp);
         return 0;
+    case WM_CTLCOLOREDIT: {
+        HBRUSH b = (HWND)lp == w->address ? au_win_field_colours((HDC)wp) : NULL;
+        if (b)
+            return (LRESULT)b;
+        break;
+    }
     case WM_PAINT: {
         PAINTSTRUCT ps;
         HDC dc = BeginPaint(hwnd, &ps);
@@ -1062,6 +1075,7 @@ AuWin *au_win_create(int width, int height)
                               (HMENU)(INT_PTR)AU_ID_STATUS, au_win.inst, NULL);
     w->page = CreateWindowA(PAGE_CLASS, "", WS_CHILD | WS_VISIBLE | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP, 0, 0,
                             width, height, w->hwnd, NULL, au_win.inst, NULL);
+    au_win_appearance_window(w);
     layout(w);
     w->pending = ~0u & ~(unsigned)(AU_CHANGED_FOCUS_FIELD | AU_CHANGED_FOCUS_PAGE);
     SetFocus(w->page);

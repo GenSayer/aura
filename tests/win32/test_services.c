@@ -710,6 +710,22 @@ static void test_downloads(void)
     f.remove(f.ctx, &d);
     CHECK(!is_file(path));
     au_free(d.filename);
+    /* A folder whose path Windows cannot take is refused, not cut off. */
+    char home[MAX_PATH + 1];
+    snprintf(home, sizeof home, "%s\\", root);
+    size_t hl = strlen(home);
+    memset(home + hl, 'x', sizeof home - hl);
+    home[MAX_PATH - 5] = 0;
+    _putenv_s("USERPROFILE", home);
+    memset(&d, 0, sizeof d);
+    d.id = 9;
+    d.filename = au_strndup("long", 4);
+    err = NULL;
+    CHECK(!f.open(f.ctx, &d, true, &have, &err) && err);
+    f.remove(f.ctx, &d);
+    au_free(err);
+    au_free(d.filename);
+    _putenv_s("USERPROFILE", root);
     CHECK(au_win_download_is_app("Setup.EXE", NULL) && !au_win_download_is_app("a.txt", "text/plain"));
 }
 

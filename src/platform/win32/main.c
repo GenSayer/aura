@@ -83,6 +83,9 @@ static void tick(void)
     if (au_win.quitting || au_win.modal || au_win.in_tick || !au_win.started)
         return;
     au_win.in_tick = true;
+    bool settings = au_win.settings_changed;
+    au_win.settings_changed = false;
+    au_win_appearance_sync(settings);
     au_win_net_pump();
     au_win_blocking_idle(au_app_loads_active(au_win.a) > 0);
     au_downloads_idle(&au_win.browser->downloads, au_win_ms());
@@ -161,23 +164,6 @@ void au_win_quit(void)
     PostQuitMessage(0);
 }
 
-/* Windows 10 and later say in the registry whether programs should be
- * dark; pages follow it when Appearance is System. Older ones are light. */
-static void follow_system_dark(void)
-{
-    HKEY k;
-    DWORD light = 1, size = sizeof light, type = 0;
-    if (RegOpenKeyExA(HKEY_CURRENT_USER, "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", 0,
-                      KEY_READ, &k) == ERROR_SUCCESS) {
-        if (RegQueryValueExA(k, "AppsUseLightTheme", NULL, &type, (BYTE *)&light, &size) != ERROR_SUCCESS ||
-            type != REG_DWORD)
-            light = 1;
-        RegCloseKey(k);
-    }
-    if (au_win.browser->system_dark != !light)
-        au_browser_set_system_dark(au_win.browser, !light);
-}
-
 /* The controls' font. NT 3.51 has no DEFAULT_GUI_FONT: the face its own
  * programs use. */
 static HFONT control_font(void)
@@ -207,10 +193,9 @@ static LRESULT CALLBACK msg_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         }
         return 0;
     case WM_WININICHANGE: /* WM_SETTINGCHANGE: the user switched light and dark */
-        if (au_win.started && !au_win.quitting && !au_win.modal && !au_win.in_tick) {
-            follow_system_dark();
+        au_win.settings_changed = true; /* read by the next tick */
+        if (au_win.started)
             au_win_kick();
-        }
         return 0;
     case WM_COPYDATA: /* a second Aura's address, opened by the next flush */
         if (au_win.quitting || !au_win_instance_receive((const COPYDATASTRUCT *)lp))
@@ -277,9 +262,9 @@ static Started start(const char *url)
     au_win_browser_host(&host);
     au_win.browser = au_browser_new(au_win.fonts, &host);
     au_win.browser->site_icons = true;
-    follow_system_dark();
     au_win.a = au_app_new(au_win.browser, &port);
     bool unclean = files && au_app_load(au_win.a);
+    au_win_appearance_sync(true);
     au_win_menus_init();
     if (!au_win_net_start())
         au_win_notice(NULL, "The network could not be started.", NULL);

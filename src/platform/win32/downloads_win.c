@@ -19,21 +19,27 @@ void au_win_download_folder(char *out, size_t cap)
 {
     const char *pref = au_win.browser ? au_win.browser->prefs.download_folder : NULL;
     const char *home = getenv("USERPROFILE");
+    int n;
     if (pref && *pref) {
         char *a = au_win_to_ansi(pref);
-        snprintf(out, cap, "%s", a);
+        n = snprintf(out, cap, "%s", a);
         au_free(a);
     } else if (home && *home) {
-        snprintf(out, cap, "%s\\Downloads", home);
+        n = snprintf(out, cap, "%s\\Downloads", home);
     } else {
-        snprintf(out, cap, "%s\\Downloads", au_win.exe_dir);
+        n = snprintf(out, cap, "%s\\Downloads", au_win.exe_dir);
     }
+    if (n < 0 || (size_t)n >= cap)
+        out[0] = 0; /* cut off, it would name another folder */
 }
 
 static void partial_path(const AuDownload *d, char *out, size_t cap)
 {
     char dir[MAX_PATH];
+    out[0] = 0;
     au_win_download_folder(dir, sizeof dir);
+    if (!dir[0])
+        return;
     char *name = au_win_to_ansi(d->filename ? d->filename : "download");
     snprintf(out, cap, "%s\\%lu %s.part", dir, (unsigned long)d->id, name);
     au_free(name);
@@ -57,6 +63,10 @@ static void *f_open(void *ctx, AuDownload *d, bool restart, int64_t *existing, c
     char dir[MAX_PATH], path[MAX_PATH * 2];
     (void)ctx;
     au_win_download_folder(dir, sizeof dir);
+    if (!dir[0]) {
+        *error = au_strndup("The download folder's path is too long", 38);
+        return NULL;
+    }
     if (!au_win_make_dirs(dir)) {
         *error = err_text("Cannot make the download folder");
         return NULL;
@@ -128,6 +138,11 @@ static bool f_close(void *ctx, void *file, AuDownload *d, bool complete, char **
     }
     char dir[MAX_PATH], part[MAX_PATH * 2], done[MAX_PATH * 2], unique[128];
     au_win_download_folder(dir, sizeof dir);
+    if (!dir[0]) {
+        if (error)
+            *error = au_strndup("The download folder's path is too long", 38);
+        return false;
+    }
     partial_path(d, part, sizeof part);
     au_hfs_sanitize(d->filename, name_taken, dir, unique, sizeof unique);
     char *a = au_win_to_ansi(unique);
