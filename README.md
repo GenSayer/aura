@@ -1,4 +1,4 @@
-**NOTE: THIS IS AN UNOFFICIAL PORT FOR WINDOWS AND PLEASE DO NOT SEND ANY WINDOWS-RELATED BUGS TO UPSTREAM!** Open an issue here if you're sure it's a Windows-related bug, as upstream doesn't have a Windows port.
+**NOTE: THIS IS AN UNOFFICIAL PORT FOR WINDOWS. PLEASE DO NOT SEND ANY WINDOWS-RELATED BUGS TO UPSTREAM!** Open an issue here if you're sure it's a Windows-related bug, as upstream doesn't have a Windows port. I'm aware some of these README details don't apply to Windows; they'll be updated soon.
 
 # Aura
 
@@ -28,7 +28,7 @@ machine, so that what works there can be made to work on the old one.
 | Linux with GTK4 | mainstream, for testing | in development, `.deb` and AppImage |
 | Amiga with an accelerated 68k processor | legacy | planned |
 | macOS 11 or later | mainstream, for testing | in development, universal zip from CI |
-| Windows 95/NT 3.51+ | unofficial fork, for testing | in development, .zip builds coming soon |
+| Windows 95/NT 3.51+ | unofficial fork, for testing | in development, universal zip |
 
 
 Aura is in early development. It loads web pages over HTTP and HTTPS
