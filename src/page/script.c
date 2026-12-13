@@ -32,6 +32,9 @@
 #include <stdio.h>
 #include <string.h>
 
+/* au_docview_default_trace: the flags every new runtime starts with. */
+static unsigned default_trace;
+
 typedef struct PendingScript PendingScript;
 struct PendingScript {
     AuElement *el; /* referenced */
@@ -422,6 +425,28 @@ static void h_viewport(void *ctx, int *width, int *height, int *scroll_x, int *s
     au_dv_scroll(s->dv, scroll_x, scroll_y, width, height);
     if (doc_w && doc_h)
         au_docview_content_size(s->dv, doc_w, doc_h);
+}
+
+static bool h_screen(void *ctx, int *v)
+{
+    AuDocScript *s = ctx;
+    AuDocView *top = au_dv_top(s->dv);
+    const AuDocViewCallbacks *cb = au_dv_callbacks(top);
+    AuScreenGeom g;
+    memset(&g, 0, sizeof g);
+    if (!cb->screen || !cb->screen(cb->ctx, top, &g))
+        return false;
+    if (s->dv != top) { /* a frame: where its own viewport is */
+        AuIRect r = au_docview_rect_to_top(s->dv, (AuIRect){0, 0, 0, 0});
+        int sx = 0, sy = 0;
+        au_docview_scroll_pos(top, &sx, &sy);
+        g.page_x += r.x0 - sx;
+        g.page_y += r.y0 - sy;
+    }
+    const int all[12] = {g.screen_w, g.screen_h, g.avail_x, g.avail_y, g.avail_w, g.avail_h,
+                         g.win_x,    g.win_y,    g.win_w,   g.win_h,   g.page_x,  g.page_y};
+    memcpy(v, all, sizeof all);
+    return true;
 }
 
 static void h_scroll_to(void *ctx, int x, int y)
@@ -827,6 +852,7 @@ static bool ensure_js(AuDocScript *s)
     h.hit_test = h_hit_test;
     h.computed_style = h_computed_style;
     h.viewport = h_viewport;
+    h.screen = h_screen;
     h.scroll_to = h_scroll_to;
     h.media_matches = h_media_matches;
     h.navigate = h_navigate;
@@ -903,6 +929,10 @@ static bool ensure_js(AuDocScript *s)
     if (!s->js) {
         s->js_failed = true;
         return false;
+    }
+    if (default_trace) { /* a log is on: a frame's script traces from its start */
+        s->trace = default_trace;
+        au_js_set_trace(s->js, default_trace);
     }
     if (s->parser && !au_html_parser_done(s->parser))
         au_js_set_parser(s->js, s->parser);
@@ -1723,6 +1753,11 @@ void au_docscript_element_scrolled(AuDocScript *s, AuElement *el)
         return; /* a wheel moves one box at a time; eight is plenty */
     au_node_ref(&el->node);
     s->scrolled[s->nscrolled++] = el;
+}
+
+void au_docview_default_trace(unsigned flags)
+{
+    default_trace = flags;
 }
 
 void au_docscript_set_trace(AuDocScript *s, unsigned flags)

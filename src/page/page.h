@@ -29,6 +29,7 @@
 #ifndef AURA_PAGE_H
 #define AURA_PAGE_H
 
+#include "screen.h"
 #include "../dom/control.h"
 #include "../core/coro.h"
 #include "../html/html.h"
@@ -208,6 +209,9 @@ typedef struct AuDocViewCallbacks {
     /* Optional. Script puts text on the clipboard; false when it may not
      * (no clipboard, a tab in the background). */
     bool (*copy_text)(void *ctx, AuDocView *dv, const char *utf8, size_t len);
+    /* Optional. Where the window is on the screen (screen.h), page_x and
+     * page_y being the top document's viewport; false when unknown. */
+    bool (*screen)(void *ctx, AuDocView *dv, AuScreenGeom *g);
 } AuDocViewCallbacks;
 
 AuDocView *au_docview_new(AuFontSet *fonts, const AuLoader *loader, const AuDocViewCallbacks *cb);
@@ -373,7 +377,13 @@ bool au_docview_eval(AuDocView *dv, const char *src, AuBuf *out);
  * AU_DV_TRACE_SCROLL (the same bit as AU_TRACE_SCROLL in src/js/js.h)
  * logs its scrolls, scroll events and ResizeObserver deliveries. */
 #define AU_DV_TRACE_SCROLL 1u
+/* AU_DV_TRACE_NET (AU_TRACE_NET) logs the script's WebSockets. */
+#define AU_DV_TRACE_NET 2u
 void au_docview_set_trace(AuDocView *dv, unsigned flags);
+/* The trace flags every document's script starts with from now on, a
+ * frame's too (au_docview_set_trace reaches the top document only once
+ * its script exists): for a log that must miss nothing. */
+void au_docview_default_trace(unsigned flags);
 
 /* ---- Measurements (the developer tools) ---- */
 /* The document's time counters (perf.h): script, style, layout and paint
@@ -517,6 +527,13 @@ void au_docview_submit(AuDocView *dv, AuElement *form, AuElement *submitter);
 
 /* The hovered link's absolute URL, or "". */
 const char *au_docview_hover_link(const AuDocView *dv);
+/* Whether the page cancelled the mousedown of the last press, in the
+ * document or the frame the press went to: the press then starts no text
+ * selection, as in browsers. */
+bool au_docview_press_cancelled(const AuDocView *dv);
+/* The next release still goes to the page, where the pointer is, but
+ * fires no click and follows no link: the end of a selection drag. */
+void au_docview_suppress_click(AuDocView *dv);
 bool au_docview_hit_test(AuDocView *dv, int x, int y, AuHitResult *r);
 
 /* ---- Nested documents ----
@@ -548,6 +565,9 @@ void au_docview_point_from_top(const AuDocView *dv, int *x, int *y);
 void au_docview_scroll_pos(const AuDocView *dv, int *x, int *y);
 /* How many nested documents the page has (all levels). */
 uint32_t au_docview_frame_count(const AuDocView *dv);
+/* The nth (from 1) nested view below dv, depth first in tree order, or
+ * NULL: the Console's "@N expression". */
+AuDocView *au_docview_frame_at(AuDocView *dv, uint32_t n);
 
 /* ---- Fragments ---- */
 /* The element a fragment identifier names (id, or <a name>), or NULL.

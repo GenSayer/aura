@@ -129,6 +129,97 @@ different cookie banner or an animated hero scores high too. Open the
 side-by-side image before taking the ranking as the order of work. On
 2026-11-16, 29 front-page links took four minutes with six jobs.
 
+## The control socket
+
+To drive a running Aura from a script or an agent (click, drag, type,
+run script in the page or a frame, read the console, take pictures),
+start the macOS build with `AURA_CONTROL` and send commands with
+`tools/aura-ctl.py`:
+
+```bash
+AURA_PROFILE=/tmp/aura-prof AURA_CONTROL=/tmp/aura-ctl.sock \
+    build/cocoa/src/platform/cocoa/Aura.app/Contents/MacOS/Aura https://discord.com/login &
+tools/aura-ctl.py wait                                   # until it stops loading
+tools/aura-ctl.py eval @                                 # the frames
+tools/aura-ctl.py eval "@challenge document.querySelectorAll('canvas').length"
+tools/aura-ctl.py clicksel "@checkbox #checkbox"         # click an element by selector
+tools/aura-ctl.py trace net                              # Trace Network on
+tools/aura-ctl.py console 50
+tools/aura-ctl.py shot /tmp/aura.png
+```
+
+- Each connection carries one command line and its reply, which starts
+  "ok" or "error". `src/browser/control.h` lists the commands; they run
+  in `au_control_run` (`src/browser/control.c`), portable C, so other
+  ports can listen too. The Cocoa port's listener is
+  `src/platform/cocoa/control_cocoa.m`: the socket is made with mode
+  0600 and the commands run on the main thread between events, on the
+  front browser window.
+- Coordinates are the page area's (its viewport): `where` and
+  `clicksel` give them for an element, in the page or in a frame
+  ("@N" or "@text", as the Console's input line takes them).
+- `shot` draws the whole window at the screen's scale (2x on a Retina
+  display): halve the picture's pixels for page coordinates.
+- With the Console window open, its Trace check boxes replace what
+  `trace` set at each refresh.
+- `eval` answers "error busy" while the page's script is parked in a
+  long task, because evaluating runs that task to its end without
+  parking and a task that cannot park is stopped after 10 s (hCaptcha's
+  proof of work runs for a minute). Wait and try again, or use `eval!`
+  to accept that.
+
+## The log file
+
+To record everything a page does to a file, start the macOS build with
+`AURA_LOG` set to a path:
+
+```bash
+AURA_LOG=run/aura.log AURA_CONTROL=/tmp/aura-ctl.sock \
+    build/cocoa/src/platform/cocoa/Aura.app/Contents/MacOS/Aura https://discord.com/login &
+tail -f run/aura.log
+```
+
+- The file gets every console line of every tab, the page's and its
+  frames', as it is written and whole (the Console window keeps the
+  last lines, cut to 1 KB). Each line starts with the wall clock time
+  and the level; a line that continues the one before starts with a tab.
+- Trace Network is on for every page and frame from its first line,
+  whatever the Console's boxes say: each request's start, response and
+  end, and each WebSocket's frames.
+- Header recording is on, and each request that ends is followed by its
+  request head as sent (`[net] #12 > Name: value`) and its response head
+  (`<`). A value longer than 32 bytes, and every `Cookie`, `Set-Cookie`
+  and `Authorization` value, is written as its length and FNV-1a hash
+  (`(2615 bytes, hash beee4225)`), so the file can be passed around and
+  a token can still be followed through it: log the same hash from the
+  page's script to compare.
+- The sink is `au_page_set_log` (`src/browser/page.h`), portable; the
+  Cocoa port's writer is in `src/platform/cocoa/control_cocoa.m`.
+
+## To see what a script finds out about the browser
+
+A bot detector (hCaptcha's `hsw.js` and `hsj.js`, Cloudflare's
+Turnstile) inspects the browser and reports what it finds; a page that
+"passes" and is still refused is usually one whose report looked wrong.
+To list what such a script reads and what goes wrong while it runs:
+
+1. Load the frame that runs it alone, with the control socket on.
+2. Set `Error.prepareStackTrace` in the frame to a function that records
+   each error: QuickJS-ng calls it for every error object made, also the
+   ones the script catches.
+3. Replace `navigator`, `screen` and `performance` with proxies that
+   record each property read that gives `undefined`, and wrap
+   `document.createElement`, `createEvent` and the canvas methods.
+4. Run the script's entry point from a timer (not from `eval`, which
+   cannot park) and read the record when its promise settles.
+
+hCaptcha, 2026-11-19: this found `[object global]` for the window's
+tag, the prelude's `Symbol(listeners)` among the window's keys, an empty
+`Object.keys(window)`, `navigator.plugins` as an array, no navigation
+entry in `performance`, and the window's lookup of a missing global
+calling the page's replaced `document.getElementById`. All are fixed.
+What remains is in [`known-gaps.md`](known-gaps.md) ("Bot detection").
+
 ## The Develop menu
 
 The menu is `MENU` 135 in `src/platform/macos9/aura.r`; `main.c`
@@ -186,7 +277,7 @@ change how the Mac OS 9 window draws it, `src/platform/macos9/devwin.c`.
 All six are laid out alike:
 
 - **A tool band at the top** where the window has a filter or options:
-  a text filter and check boxes (Console: Errors, Warnings, Logs, Trace Scrolls), a text filter and radio
+  a text filter and check boxes (Console: Errors, Warnings, Logs, Trace Scrolls, Trace Network), a text filter and radio
   buttons (Network), two lines of instructions and a check box (Report
   a Problem).
 - **The text**, drawn by the text view in Monaco 10 with a vertical
@@ -339,6 +430,15 @@ stack frame gives the source URL and line. The input line calls
 (starting the script runtime on a page that has no script) and adds the
 expression and its result to the console.
 
+- **To run an expression in a frame**, start the line with `@`: `@`
+  alone lists the page's frames as "@N URL" (all levels, depth first in
+  tree order, `au_docview_frame_at`); `@N expression` runs it in the Nth;
+  `@text expression` runs it in the first whose address contains text.
+  This reaches a cross-origin frame, which the page's own script cannot:
+  `@challenge document.querySelectorAll('canvas').length` looks inside
+  hCaptcha's challenge. `test_eval_in_frame` in
+  `tests/browser/test_page_doc.c` covers it.
+
 - The filter field and the Errors, Warnings and Logs check boxes fill
   an `AuConsoleFilter`. Logs covers log, info and debug. The
   expressions typed and their results are always listed.
@@ -356,13 +456,34 @@ expression and its result to the console.
   A line for a scroll ends with "<- host/path.js:line:column", the
   innermost frame of the page's own code, or "(Aura)" for the input line.
   Filter on `[trace]` to see them alone. The model calls
-  `au_page_trace_scrolls` at each refresh, so a page loaded since, or
+  `au_page_set_trace` at each refresh, so a page loaded since, or
   another tab, follows the box; closing the window turns it off for the
   tab shown. The hooks are in `prelude_dom.js` ("the Console's Trace
   Scrolls"); `test_trace_scrolls` in `tests/browser/test_devwin.c`
   covers them. It was made for Discord's message list, which keeps its
   own copy of the scroller's size and re-reads it only on a render, a
   scroll event or a ResizeObserver delivery.
+- **To see what the network is doing while a page waits**, turn on
+  Trace Network (off in a new window). The page then logs, as info
+  lines:
+  - each request of the page and its frames (not `data:` URLs) when it
+    starts, gets its response and ends, from `au_netlog_trace`
+    (`netlog.c`): "[net] MS #N GET kind URL", "[net] MS #N 200 type after
+    N ms", "[net] MS #N done N bytes in N ms: DNS 40, connect 120, TLS
+    410, wait 300; connection #3 1.2.3.4:443", or "failed (timed out)
+    after N ms ... URL". MS is milliseconds since the navigation and #N
+    the request's number in the Network window;
+  - each step of each WebSocket (`wsTrace` in `src/js/eventsource.js`):
+    "[ws N] MS connect", "open", every message each way with its size and
+    first 100 characters ("send 32 bytes: {"op":"heartbeat"}", "recv
+    ..."), pings, close frames, "connection ended, no close frame" and
+    "closed 1006". A socket that closes with 1006 and no close frame
+    lost its connection; the request's "[net]" line says how.
+
+  Filter on `[net]` or `[ws` to see one kind. `test_trace_net` in
+  `tests/browser/test_devwin.c` covers the request lines. It was made for
+  Discord's remote-auth socket, which closed with 1006 every two minutes
+  on a G4 while hCaptcha's challenge ran.
 - The console keeps lines across loads. Where it holds lines of earlier
   pages, a heading line "Page: URL" marks where the lines of the page
   now shown begin. The page counts them (`au_page_console_current` in

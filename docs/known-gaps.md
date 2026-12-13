@@ -224,9 +224,10 @@ What version 1 leaves out on purpose is in [`v1-scope.md`](v1-scope.md).
 - Filters, patterns, markers, textPath, multi-line text, animation.
 - `foreignObject` ([svg.md](svg.md#html-in-a-foreignobject)): one
   with an HTML `<img>` among its first 64 nodes draws only that image,
-  stretched; clicks inside one land on the svg, not on its HTML;
-  `getBoundingClientRect` and scrolling into view find no box for its
-  elements; content in a scaled or rotated user space is drawn at CSS
+  stretched, and a click on it lands on the image's parent; every
+  element in an object answers `getBoundingClientRect` with the
+  object's box, not its own; an object's clip path and mask do not
+  limit where it is hit; content in a scaled or rotated user space is drawn at CSS
   pixels and resampled (soft when scaled up); percentage sizes resolve
   against the nearest svg's viewBox only; an object nested more than
   two deep in others draws nothing; an SVG image (a file) draws none.
@@ -394,6 +395,52 @@ done.
   - A sort with `localeCompare` costs about 0.7 microseconds a
     comparison on the host (2000 strings in 15 to 20 ms), 15 to 20 times
     a plain `<` comparison; not measured on a G4.
+
+## Bot detection
+
+What a script that inspects the browser still finds in Aura (to list
+it again: [`developer-tools.md`](developer-tools.md), "To see what a
+script finds out about the browser"). Measured with hCaptcha's proof
+script on Discord's login, 2026-11-19:
+
+- **No WebAssembly.** hCaptcha's `hsw.js` needs it; without it the
+  server sends the pure script `hsj.js`, which works but runs its proof
+  in the interpreter (6 s on the host for Discord's challenge, 60 s for
+  a spec meant for `hsw`).
+- **No WebGL**: `canvas.getContext('webgl')` is null.
+- **`new FontFace(...).load()` rejects** ("Fonts made by script are not
+  supported"), so a font probe finds no font at all.
+- **Error messages are QuickJS's**, not V8's, SpiderMonkey's or
+  JavaScriptCore's ("not a Date object", "circular prototype chain"):
+  the script provokes errors and reports their text. Aura does not copy
+  another engine's.
+- `navigator.connection`, `deviceMemory`, `userAgentData` and
+  `document.createEvent('TouchEvent')` are absent, as in Firefox and
+  Safari on a desktop.
+- The local time zone is the first of `intl.js`'s table whose January
+  and July offsets are the clock's (`America/Los_Angeles`, `Europe/Paris`
+  for all of central Europe), not the system's own name; a clock no
+  table zone matches is named by its offset (`Etc/GMT-5`). On Mac OS 9
+  the clock has one offset for every date, so the zone is one without
+  daylight time.
+- With "Identify as" Aura, the user agent names a browser no risk
+  check knows; `navigator.oscpu` is there only as Firefox.
+- Discord with "Identify as" Safari crashes ("Well, this is awkward")
+  in a channel that holds a voice message: for Safari it plays them with
+  ogv.js, whose player throws "WebAssembly not supported" when made. As
+  Firefox (or Chrome, or Aura) it makes an `<audio>` element, which
+  does not play but breaks nothing. Use Firefox for Discord: a session
+  signed in as Safari stays signed in (2026-11-19).
+- The GTK shell reports the window at its monitor's top left: GTK 4
+  does not say where a toplevel is.
+- Discord's login works since 2026-11-19 in the macOS build, signed in
+  with "Identify as" Safari: email, password and a TOTP code, and Discord
+  asked for no captcha. Not verified: which change decided it (the
+  Safari identity, the time zone's name, or signing in with a password
+  instead of the QR code); the QR code's sign-in, which had asked for
+  hCaptcha every time and refused the token hCaptcha passed
+  (`invalid-response`), with Aura's own identity and before the time
+  zone fix; and Mac OS 9.
 
 ## Script requests and CORS
 

@@ -1689,7 +1689,14 @@ bool au_frames_mouse(AuDocView *dv, const AuEvent *ev, bool *used)
     e.x = cx;
     e.y = cy;
     au_docview_set_scroll(f->dv, f->sx, f->sy);
-    *used = au_docview_mouse(f->dv, &e);
+    if (ev->type == AU_EVENT_MOUSE_UP) {
+        f->dv->no_click = dv->no_click;
+        dv->no_click = false;
+    }
+    AuDocView *in = f->dv;
+    *used = au_docview_mouse(in, &e);
+    if (ev->type == AU_EVENT_MOUSE_DOWN)
+        dv->press_cancelled = f->dv == in && in->press_cancelled;
     if (dv->doc && dv->restyle_needed) {
         au_docview_update(dv);
         if (au_layout_needs_paint(dv->layout))
@@ -1831,6 +1838,37 @@ uint32_t au_docview_frame_count(const AuDocView *dv)
     while (dv->parent)
         dv = dv->parent;
     return dv->frame_total;
+}
+
+AuDocView *au_docview_frame_at(AuDocView *dv, uint32_t n)
+{
+    /* Depth first in tree order, with an explicit stack (frames nest
+     * as deep as a page likes). */
+    enum { DEPTH = 64 };
+    AuDocView *view[DEPTH];
+    uint32_t next[DEPTH];
+    int top = 0;
+    view[0] = dv;
+    next[0] = 0;
+    uint32_t seen = 0;
+    while (top >= 0) {
+        AuDocView *v = view[top];
+        if (next[top] >= v->nframes) {
+            top--;
+            continue;
+        }
+        AuFrame *f = v->frames[next[top]++];
+        if (!f->dv || f->dead)
+            continue;
+        if (++seen == n)
+            return f->dv;
+        if (top + 1 < DEPTH) {
+            top++;
+            view[top] = f->dv;
+            next[top] = 0;
+        }
+    }
+    return NULL;
 }
 
 /* ---- Sums over the frames ---- */

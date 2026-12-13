@@ -58,6 +58,7 @@ typedef enum {
     MAIN_SIM   /* the network placeholder's simulated load */
 } MainSource;
 
+#define NET_PEEK_MAX 200
 typedef struct Fetch Fetch;
 struct Fetch {
     AuPage *page;
@@ -78,6 +79,10 @@ struct Fetch {
     char *doc_url; /* the nested document that asked (a frame's resources), NULL for the page's own */
     char *mime;    /* a data: URL's type, reported as the response head before its bytes */
     uint32_t log; /* its record in the page's request log (netlog.h) */
+    /* Trace Network: the start of a text or JSON reply, for its end line */
+    char peek[NET_PEEK_MAX];
+    uint8_t peek_len;
+    bool peek_text;
 };
 
 /* A delivery from the network held while the page's script is parked
@@ -286,6 +291,7 @@ struct AuPage {
     AuEvent input[PAGE_INPUT_MAX];
     uint8_t ninput;
     bool input_mouse[PAGE_INPUT_MAX]; /* a mouse event, else a key */
+    unsigned trace; /* AU_DV_TRACE_* the Console asked for (au_page_set_trace) */
 };
 
 /* Milliseconds since the navigation, for the request log. */
@@ -294,6 +300,46 @@ static uint32_t log_ms(AuPage *p)
     return p->env.time_ms ? p->env.time_ms(p->env.ctx) - p->load_start : 0;
 }
 
+static void dv_console(void *ctx, AuDocView *dv, int level, const char *text, size_t len);
+
+/* au_page_set_log: one sink for the application. */
+static AuPageLogFn log_sink;
+static void *log_sink_ctx;
+static unsigned log_trace;
+
+void au_page_set_log(AuPageLogFn fn, void *ctx, unsigned trace)
+{
+    log_sink = fn;
+    log_sink_ctx = ctx;
+    log_trace = fn ? trace : 0;
+    au_docview_default_trace(log_trace);
+}
+
+/* The Console's Trace Network: a line for the request as it now stands. */
+static void net_trace_peek(AuPage *p, uint32_t seq, const Fetch *f)
+{
+    if (!(p->trace & AU_DV_TRACE_NET))
+        return;
+    AuBuf b;
+    au_buf_init(&b);
+    au_netlog_trace(&p->netlog, seq, log_ms(p), &b);
+    if (b.len && f && f->peek_len) {
+        /* what a small reply said: hCaptcha's 400 names its reason */
+        au_buf_puts(&b, " reply: ");
+        for (unsigned i = 0; i < f->peek_len; i++) {
+            char c = f->peek[i];
+            au_buf_putc(&b, c == '\n' || c == '\r' || c == '\t' ? ' ' : c);
+        }
+        if (f->peek_len == NET_PEEK_MAX)
+            au_buf_puts(&b, "...");
+    }
+    if (b.len)
+        dv_console(p, p->dv, 1, au_buf_cstr(&b), b.len);
+    au_buf_free(&b);
+}
+
+static void net_trace(AuPage *p, uint32_t seq) { net_trace_peek(p, seq, NULL); }
+
 static void log_begin(AuPage *p, Fetch *f, const char *method)
 {
     f->log = au_netlog_begin(&p->netlog, f->url, method, f->kind, log_ms(p));
@@ -301,6 +347,7 @@ static void log_begin(AuPage *p, Fetch *f, const char *method)
         au_netlog_source(&p->netlog, f->log, AU_NETREC_FROM_FILE);
     else if (au_url_scheme_is(f->url, "data"))
         au_netlog_source(&p->netlog, f->log, AU_NETREC_FROM_DATA);
+    net_trace(p, f->log);
 }
 
 /* ---- The page source ----
@@ -640,6 +687,7 @@ static void fetch_cancel(Fetch *f)
         return;
     f->cancelled = true;
     au_netlog_end(&f->page->netlog, f->log, AU_NETREC_CANCELLED, NULL, log_ms(f->page));
+    net_trace(f->page, f->log);
     if (f->fetcher && f->fetcher->cancel)
         f->fetcher->cancel(f->fetcher->ctx, f->fid);
 }
@@ -695,6 +743,12 @@ static void sink_response(void *ctx, uint32_t id, const AuFetchResponse *r)
         return;
     au_netlog_response(&f->page->netlog, f->log, r->status, r->content_type, r->from_cache, log_ms(f->page));
     au_netlog_set_url(&f->page->netlog, f->log, r->url);
+    net_trace(f->page, f->log);
+    {
+        const char *t = r->content_type ? r->content_type : "";
+        f->peek_text = (f->page->trace & AU_DV_TRACE_NET) &&
+                       (strstr(t, "json") || !strncmp(t, "text/plain", 10) || strstr(t, "xml"));
+    }
     if (f->main) {
         thaw(f->page); /* the main response may replace the document */
         main_response(f->page, r);
@@ -783,6 +837,11 @@ static void sink_data(void *ctx, uint32_t id, const void *bytes, size_t len)
         return;
     f->off += len;
     au_netlog_data(&f->page->netlog, f->log, len);
+    if (f->peek_text && f->peek_len < NET_PEEK_MAX) {
+        size_t n = NET_PEEK_MAX - f->peek_len < len ? NET_PEEK_MAX - f->peek_len : len;
+        memcpy(f->peek + f->peek_len, bytes, n);
+        f->peek_len = (uint8_t)(f->peek_len + n);
+    }
     if (f->page->parked)
         hold_bytes(f->page, f->main ? HELD_MAIN_DATA : HELD_DATA, f->id, bytes, len);
     else if (f->main)
@@ -802,6 +861,15 @@ static void sink_done(void *ctx, uint32_t id, bool ok, const AuFetchInfo *info)
     f->ok = ok;
     AuPage *p = f->page;
     au_netlog_end(&p->netlog, f->log, ok ? AU_NETREC_DONE : AU_NETREC_FAILED, info, log_ms(p));
+    net_trace_peek(p, f->log, f);
+    if (log_sink) {
+        AuBuf h;
+        au_buf_init(&h);
+        au_netlog_heads(&p->netlog, f->log, &h);
+        if (h.len)
+            log_sink(log_sink_ctx, 1, au_buf_cstr(&h), h.len - 1); /* less the last newline */
+        au_buf_free(&h);
+    }
     if (f->main) {
         thaw(p); /* the bytes held for the parser go first */
         main_done(p, ok, info);
@@ -1157,6 +1225,13 @@ static bool dv_copy_text(void *ctx, AuDocView *dv, const char *utf8, size_t len)
     return p->cb.copy_text && p->cb.copy_text(p->cb.ctx, p, utf8, len);
 }
 
+static bool dv_screen(void *ctx, AuDocView *dv, AuScreenGeom *g)
+{
+    AuPage *p = ctx;
+    (void)dv;
+    return p->cb.screen && p->cb.screen(p->cb.ctx, p, g);
+}
+
 static int dv_history_length(void *ctx, AuDocView *dv)
 {
     AuPage *p = ctx;
@@ -1301,15 +1376,16 @@ static void dv_message(void *ctx, AuDocView *dv, const char *text)
  * runs it on the caller's stack, as without coroutines. */
 /* What a slice on the coroutine runs: the page's scripts, or the loading
  * layout (whose style pass parks as script does). */
-enum { CO_SCRIPTS, CO_LAYOUT };
+enum { CO_SCRIPTS, CO_LAYOUT, CO_MOUSE };
 
 static struct {
     const AuCoroOps *ops;
     void *co;
     AuPage *owner;    /* the page whose slice runs or is parked; NULL between slices */
     AuDocView *dv;    /* the view whose scripts the slice runs */
-    int job;          /* CO_SCRIPTS or CO_LAYOUT */
-    bool ran;         /* what the slice's au_docview_run_scripts returned */
+    int job;          /* CO_SCRIPTS, CO_LAYOUT or CO_MOUSE */
+    bool ran;         /* what the slice's au_docview_run_scripts (or au_docview_mouse) returned */
+    AuEvent ev;       /* CO_MOUSE: the press or release */
     AuAtomBits atoms; /* the atom scope entered on the coroutine when it left */
 } script_co;
 
@@ -1319,6 +1395,8 @@ static void script_entry(void *arg)
     for (;;) {
         if (script_co.job == CO_LAYOUT)
             au_docview_update(script_co.dv);
+        else if (script_co.job == CO_MOUSE)
+            script_co.ran = au_docview_mouse(script_co.dv, &script_co.ev);
         else
             script_co.ran = au_docview_run_scripts(script_co.dv, SCRIPT_BUDGET_MS);
         script_co.owner = NULL;
@@ -1399,6 +1477,23 @@ static bool run_scripts(AuPage *p)
     if (!co_job(p, CO_SCRIPTS))
         return au_docview_run_scripts(p->dv, SCRIPT_BUDGET_MS);
     return p->parked || script_co.ran;
+}
+
+/* The page's handling of a press or release (its listeners, the click,
+ * the controls), on the coroutine when there is one to be had, so that a
+ * long listener parks as a timer's does instead of being stopped by
+ * UNPARKED_LIMIT_MS: hCaptcha's Verify ran its proof of work in the click
+ * and was stopped after 10 s in the Mac OS 9 guest. True when parked: the
+ * slice ends on a later au_page_idle, and the input queue holds what
+ * comes meanwhile. Moves stay on this stack (a drag sends many). */
+static bool dispatch_mouse(AuPage *p, const AuEvent *ev)
+{
+    if (ev->type != AU_EVENT_MOUSE_MOVE && p->env.script_coro && !script_co.owner) {
+        script_co.ev = *ev;
+        if (co_job(p, CO_MOUSE))
+            return p->parked || script_co.ran;
+    }
+    return au_docview_mouse(p->dv, ev);
 }
 
 /* How long the page's script may run while it cannot park: on the
@@ -1810,6 +1905,8 @@ static void dv_console(void *ctx, AuDocView *dv, int level, const char *text, si
 {
     AuPage *p = ctx;
     (void)dv;
+    if (log_sink)
+        log_sink(log_sink_ctx, level, text, len);
     size_t i = (p->console_start + p->console_count) % AU_PAGE_CONSOLE_LINES;
     if (p->console_count == AU_PAGE_CONSOLE_LINES) {
         au_free(p->console[i]);
@@ -2342,6 +2439,7 @@ static void new_view(AuPage *p)
     dcb.history_go = dv_history_go;
     dcb.history_length = dv_history_length;
     dcb.copy_text = dv_copy_text;
+    dcb.screen = dv_screen;
     p->dv = au_docview_new(p->env.fonts, &loader, &dcb);
     au_docview_set_request_ex(p->dv, loader_request_ex);
     au_docview_set_viewport(p->dv, p->vw, p->vh);
@@ -2823,6 +2921,8 @@ static void begin_doc(AuPage *p, const char *url)
     au_docview_set_viewport(p->dv, p->vw, p->vh);
     au_docview_set_scroll(p->dv, 0, 0);
     p->begun = true;
+    if (log_trace) /* the log traces from the document's first line */
+        au_docview_set_trace(p->dv, p->trace);
     p->dirty = true;
     p->begun_at = now(p);
     p->hold_over = false;
@@ -4313,6 +4413,7 @@ AuPage *au_page_new(const AuPageEnv *env, const AuPageCallbacks *cb)
     p->cb = *cb;
     p->url = au_strndup("about:blank", 11);
     p->title = au_strndup("", 0);
+    p->trace = log_trace;
     p->kind = K_DOC;
     p->vw = 640;
     p->vh = 480;
@@ -4415,6 +4516,64 @@ void au_page_console_clear(AuPage *p)
     p->console_total++;
 }
 
+/* The frame a Console "@key" names: the Nth nested view when key is a
+ * number, else the first whose address contains key. */
+static AuDocView *frame_view(AuPage *p, const char *key)
+{
+    bool digits = *key != 0;
+    uint32_t num = 0;
+    for (size_t i = 0; key[i]; i++) {
+        digits = digits && au_is_digit((unsigned char)key[i]);
+        if (digits && num < 100000)
+            num = num * 10 + (uint32_t)(key[i] - '0');
+    }
+    if (digits)
+        return au_docview_frame_at(p->dv, num);
+    for (uint32_t i = 1; i <= au_docview_frame_count(p->dv); i++) {
+        AuDocView *v = au_docview_frame_at(p->dv, i);
+        if (v && strstr(au_docview_url(v), key))
+            return v;
+    }
+    return NULL;
+}
+
+bool au_page_element_rect(AuPage *p, const char *frame, const char *selector, AuIRect *out)
+{
+    if (p->kind != K_DOC || !p->begun || !thaw(p) || !au_docview_scripting(p->dv))
+        return false;
+    AuDocView *in = frame && *frame ? frame_view(p, frame) : p->dv;
+    if (!in)
+        return false;
+    /* The selector as a string literal for the expression. */
+    AuBuf src;
+    au_buf_init(&src);
+    au_buf_puts(&src, "(function(){var e=document.querySelector(\"");
+    for (const char *c = selector; *c; c++) {
+        if (*c == '"' || *c == '\\')
+            au_buf_putc(&src, '\\');
+        if ((unsigned char)*c >= 32)
+            au_buf_putc(&src, *c);
+    }
+    au_buf_puts(&src, "\");if(!e)return '';e.scrollIntoView&&e.scrollIntoView({block:'nearest'});"
+                      "var r=e.getBoundingClientRect();return [Math.round(r.left+scrollX),"
+                      "Math.round(r.top+scrollY),Math.round(r.width),Math.round(r.height)].join(',');})()");
+    AuBuf res;
+    au_buf_init(&res);
+    bool ok = au_docview_eval(in, au_buf_cstr(&src), &res);
+    int x = 0, y = 0, wd = 0, ht = 0;
+    ok = ok && sscanf(au_buf_cstr(&res), "%d,%d,%d,%d", &x, &y, &wd, &ht) == 4;
+    au_buf_free(&src);
+    au_buf_free(&res);
+    if (!ok)
+        return false;
+    au_docview_update(p->dv);
+    AuIRect r = au_docview_rect_to_top(in, (AuIRect){x, y, x + wd, y + ht});
+    int sx = 0, sy = 0;
+    au_docview_scroll_pos(p->dv, &sx, &sy);
+    *out = (AuIRect){r.x0 - sx, r.y0 - sy, r.x1 - sx, r.y1 - sy};
+    return true;
+}
+
 bool au_page_eval(AuPage *p, const char *src, AuBuf *out)
 {
     if (!thaw(p)) {
@@ -4429,18 +4588,51 @@ bool au_page_eval(AuPage *p, const char *src, AuBuf *out)
         au_buf_puts(out, "JavaScript is turned off (Preferences), or was when this page loaded");
         return false;
     }
+    /* "@" lists the frames; "@N expression" runs it in the Nth, and
+     * "@text expression" in the first whose address contains text: a
+     * cross-origin frame (hCaptcha's challenge) cannot be reached from
+     * the page's own script. */
+    AuDocView *in = p->dv;
+    if (src[0] == '@') {
+        const char *s = src + 1;
+        const char *sp = strchr(s, ' ');
+        size_t n = sp ? (size_t)(sp - s) : strlen(s);
+        if (n == 0 || !sp) {
+            uint32_t total = au_docview_frame_count(p->dv);
+            if (!total)
+                au_buf_puts(out, "This page has no frames");
+            for (uint32_t i = 1; i <= total; i++) {
+                AuDocView *v = au_docview_frame_at(p->dv, i);
+                if (v)
+                    au_buf_printf(out, "%s@%lu %s", i > 1 ? "\n" : "", (unsigned long)i, au_docview_url(v));
+            }
+            return true;
+        }
+        char key[200];
+        snprintf(key, sizeof key, "%.*s", (int)(n < sizeof key ? n : sizeof key - 1), s);
+        in = frame_view(p, key);
+        if (!in) {
+            au_buf_printf(out, "No frame %s (\"@\" lists them)", key);
+            return false;
+        }
+        src = sp + 1;
+    }
     uint32_t gen = p->gen;
-    bool ok = au_docview_eval(p->dv, src, out);
+    bool ok = au_docview_eval(in, src, out);
     if (gen == p->gen)
         follow_open_url(p); /* the expression may have navigated */
     return ok;
 }
 
-void au_page_trace_scrolls(AuPage *p, bool on)
+void au_page_set_trace(AuPage *p, unsigned flags)
 {
+    if (!p)
+        return;
+    flags |= log_trace;
+    p->trace = flags; /* the request lines (net_trace) */
     /* not while its script is parked: the next refresh tries again */
-    if (p && p->kind == K_DOC && p->begun && p->dv && !p->parked)
-        au_docview_set_trace(p->dv, on ? AU_DV_TRACE_SCROLL : 0);
+    if (p->kind == K_DOC && p->begun && p->dv && !p->parked)
+        au_docview_set_trace(p->dv, flags);
 }
 
 bool au_page_update_stats(const AuPage *p, struct AuDocViewStats *s)
@@ -4688,14 +4880,33 @@ bool au_page_mouse(AuPage *p, const AuEvent *ev)
         p->ctl_press = au_docview_control_at(v, vx, vy);
         if (p->ctl_press)
             au_page_clear_selection(p);
+        /* The page's mousedown first, then the selection, its default
+         * action: a page that cancels the press (a drag in hCaptcha's
+         * challenge, a slider) starts no selection. */
+        bool used = dispatch_mouse(p, ev);
+        if (p->parked)
+            return true; /* no selection for a press whose listener parked */
+        if (follow_open_url(p))
+            return true;
+        if (!p->ctl_press && !au_docview_press_cancelled(p->dv))
+            used = sel_mouse(p, ev) || used;
+        else
+            p->selecting = false;
+        settle(p);
+        return used;
     }
     bool gesture = !p->ctl_press && sel_mouse(p, ev);
     if (ev->type == AU_EVENT_MOUSE_UP)
         p->ctl_press = false;
-    AuEvent e = *ev;
+    /* The release of a selection drag goes to the page where the pointer
+     * is (a drag and drop reads its place) but clicks nothing. Before
+     * 2026-11-19 it went to -100000, -100000, and hCaptcha's challenge
+     * took every drop for one far outside its picture. */
     if (gesture && ev->type == AU_EVENT_MOUSE_UP)
-        e.x = e.y = -100000; /* end the press without activating a link */
-    bool used = au_docview_mouse(p->dv, &e) || gesture;
+        au_docview_suppress_click(p->dv);
+    bool used = dispatch_mouse(p, ev) || gesture;
+    if (p->parked)
+        return true;
     if (follow_open_url(p))
         return true;
     settle(p);

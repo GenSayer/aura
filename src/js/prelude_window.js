@@ -29,16 +29,18 @@ defProps(WP, {
     get event() { return currentEvent(); },
     get innerWidth() { return N.viewport()[0]; },
     get innerHeight() { return N.viewport()[1]; },
-    get outerWidth() { return N.viewport()[0]; },
-    get outerHeight() { return N.viewport()[1]; },
+    /* The window on its screen, as the shell reports it (screenGeom:
+     * page/screen.h); a viewport at the screen's top left without. */
+    get outerWidth() { const g = N.screenGeom(); return g ? g[8] : N.viewport()[0]; },
+    get outerHeight() { const g = N.screenGeom(); return g ? g[9] : N.viewport()[1]; },
     get scrollX() { return N.viewport()[2]; },
     get scrollY() { return N.viewport()[3]; },
     get pageXOffset() { return N.viewport()[2]; },
     get pageYOffset() { return N.viewport()[3]; },
-    get screenX() { return 0; },
-    get screenY() { return 0; },
-    get screenLeft() { return 0; },
-    get screenTop() { return 0; },
+    get screenX() { const g = N.screenGeom(); return g ? g[6] : 0; },
+    get screenY() { const g = N.screenGeom(); return g ? g[7] : 0; },
+    get screenLeft() { const g = N.screenGeom(); return g ? g[6] : 0; },
+    get screenTop() { const g = N.screenGeom(); return g ? g[7] : 0; },
     get devicePixelRatio() { return 1; },
     scrollTo(x, y) {
         const v = N.viewport();
@@ -278,28 +280,52 @@ const navProps = {
     get maxTouchPoints() { return 0; },
     get webdriver() { return false; },
     get pdfViewerEnabled() { return false; },
-    get plugins() { return Object.freeze([]); },
-    get mimeTypes() { return Object.freeze([]); },
+    get plugins() { return thePlugins; },
+    get mimeTypes() { return theMimeTypes; },
     javaEnabled() { return false; },
     sendBeacon(url, data) { if (!arguments.length) throw new TypeError('sendBeacon: 1 argument required'); return sendBeacon(url, data); },
     vibrate() { return false; },
     registerProtocolHandler() {},
 };
+/* Aura has no plugins: both lists are empty, but they are the lists a
+ * page expects (item, namedItem), not arrays. */
+class PluginArray {
+    constructor() { throw new TypeError('Illegal constructor'); }
+}
+class MimeTypeArray {
+    constructor() { throw new TypeError('Illegal constructor'); }
+}
+for (const C of [PluginArray, MimeTypeArray]) {
+    defProps(C.prototype, {
+        get length() { return 0; },
+        item() { return null; },
+        namedItem() { return null; },
+        [Symbol.iterator]() { return [][Symbol.iterator](); },
+    });
+    tag(C);
+    defGlobal(C.name, C);
+}
+defProps(PluginArray.prototype, { refresh() {} });
+const thePlugins = Object.create(PluginArray.prototype);
+const theMimeTypes = Object.create(MimeTypeArray.prototype);
+/* navigator.oscpu is Firefox's alone: a page that sees it beside
+ * Safari's or Chrome's user agent sees a browser that is neither. */
+if (!/ Firefox\//.test(settings.userAgent)) delete navProps.oscpu;
 defProps(Navigator.prototype, navProps);
 tag(Navigator);
 defGlobal('Navigator', Navigator);
 const theNavigator = Object.create(Navigator.prototype);
 class Screen { constructor() { throw new TypeError('Illegal constructor'); } }
 defProps(Screen.prototype, {
-    get width() { return settings.screenWidth; },
-    get height() { return settings.screenHeight; },
-    get availWidth() { return settings.screenWidth; },
-    get availHeight() { return settings.screenHeight - 20; },
-    get availLeft() { return 0; },
-    get availTop() { return 20; },
+    get width() { const g = N.screenGeom(); return g ? g[0] : settings.screenWidth; },
+    get height() { const g = N.screenGeom(); return g ? g[1] : settings.screenHeight; },
+    get availWidth() { const g = N.screenGeom(); return g ? g[4] : settings.screenWidth; },
+    get availHeight() { const g = N.screenGeom(); return g ? g[5] : settings.screenHeight - 20; },
+    get availLeft() { const g = N.screenGeom(); return g ? g[2] : 0; },
+    get availTop() { const g = N.screenGeom(); return g ? g[3] : 20; },
     get colorDepth() { return 24; },
     get pixelDepth() { return 24; },
-    get orientation() { return { type: settings.screenWidth >= settings.screenHeight ? 'landscape-primary' : 'portrait-primary', angle: 0 }; },
+    get orientation() { return { type: this.width >= this.height ? 'landscape-primary' : 'portrait-primary', angle: 0 }; },
 });
 tag(Screen);
 defGlobal('Screen', Screen);
@@ -388,6 +414,40 @@ class PerformanceEntry {
 }
 class PerformanceMark extends PerformanceEntry {}
 class PerformanceMeasure extends PerformanceEntry {}
+/* The document's navigation entry. Its document milestones are real
+ * (navTimes); the network phases all read 0, the time origin, since the
+ * script's clock starts when the document does. */
+class PerformanceResourceTiming extends PerformanceEntry {}
+class PerformanceNavigationTiming extends PerformanceResourceTiming {
+    constructor() { throw new TypeError('Illegal constructor'); }
+}
+const navEntryProps = {
+    get name() { return N.docUrl(0); },
+    get entryType() { return 'navigation'; },
+    get startTime() { return 0; },
+    get duration() { return navTimes.loadEnd; },
+    get initiatorType() { return 'navigation'; },
+    get nextHopProtocol() { return 'http/1.1'; },
+    get type() { return 'navigate'; },
+    get redirectCount() { return 0; },
+    get domInteractive() { return navTimes.interactive; },
+    get domContentLoadedEventStart() { return navTimes.contentLoaded; },
+    get domContentLoadedEventEnd() { return navTimes.contentLoadedEnd; },
+    get domComplete() { return navTimes.complete; },
+    get loadEventStart() { return navTimes.complete; },
+    get loadEventEnd() { return navTimes.loadEnd; },
+    get serverTiming() { return Object.freeze([]); },
+    toJSON() { const o = {}; for (const k of navEntryNames) o[k] = this[k]; return o; },
+};
+const navEntryZero = ['workerStart', 'redirectStart', 'redirectEnd', 'fetchStart', 'domainLookupStart', 'domainLookupEnd',
+    'connectStart', 'secureConnectionStart', 'connectEnd', 'requestStart', 'responseStart', 'responseEnd', 'transferSize',
+    'encodedBodySize', 'decodedBodySize', 'unloadEventStart', 'unloadEventEnd', 'activationStart'];
+for (const k of navEntryZero) Object.defineProperty(navEntryProps, k, { get() { return 0; }, enumerable: true, configurable: true });
+const navEntryNames = ['name', 'entryType', 'startTime', 'duration', 'initiatorType', 'nextHopProtocol', ...navEntryZero.slice(0, 15),
+    'serverTiming', 'unloadEventStart', 'unloadEventEnd', 'domInteractive', 'domContentLoadedEventStart',
+    'domContentLoadedEventEnd', 'domComplete', 'loadEventStart', 'loadEventEnd', 'type', 'redirectCount', 'activationStart'];
+defProps(PerformanceNavigationTiming.prototype, navEntryProps);
+const theNavEntry = Object.create(PerformanceNavigationTiming.prototype);
 const nowRel = () => N.now() - timeOriginNow;
 const markTime = (m) => {
     if (typeof m === 'number') return m;
@@ -423,9 +483,13 @@ defProps(Performance.prototype, {
     },
     clearMarks(name) { for (let i = marks.length - 1; i >= 0; i--) if (marks[i].entryType === 'mark' && (name === undefined || marks[i].name === name)) marks.splice(i, 1); },
     clearMeasures(name) { for (let i = marks.length - 1; i >= 0; i--) if (marks[i].entryType === 'measure' && (name === undefined || marks[i].name === name)) marks.splice(i, 1); },
-    getEntries() { return marks.slice(); },
-    getEntriesByType(t) { return marks.filter((m) => m.entryType === t); },
-    getEntriesByName(n, t) { return marks.filter((m) => m.name === n && (t === undefined || m.entryType === t)); },
+    getEntries() { return [theNavEntry, ...marks]; },
+    getEntriesByType(t) { return t === 'navigation' ? [theNavEntry] : marks.filter((m) => m.entryType === t); },
+    getEntriesByName(n, t) {
+        const r = marks.filter((m) => m.name === n && (t === undefined || m.entryType === t));
+        if (n === theNavEntry.name && (t === undefined || t === 'navigation')) r.unshift(theNavEntry);
+        return r;
+    },
     clearResourceTimings() {},
     setResourceTimingBufferSize() {},
     get timing() { return theTiming; },
@@ -463,7 +527,13 @@ const theNavigation = Object.create(PerformanceNavigation.prototype);
 tag(Performance);
 tag(PerformanceTiming);
 tag(PerformanceNavigation);
-for (const C of [Performance, PerformanceEntry, PerformanceMark, PerformanceMeasure, PerformanceTiming, PerformanceNavigation])
+tag(PerformanceEntry);
+tag(PerformanceMark);
+tag(PerformanceMeasure);
+tag(PerformanceResourceTiming);
+tag(PerformanceNavigationTiming);
+for (const C of [Performance, PerformanceEntry, PerformanceMark, PerformanceMeasure, PerformanceTiming, PerformanceNavigation,
+    PerformanceResourceTiming, PerformanceNavigationTiming])
     defGlobal(C.name, C);
 const thePerformance = Object.create(Performance.prototype);
 defProps(WP, { get performance() { return thePerformance; } });
@@ -472,7 +542,7 @@ class PerformanceObserver {
     observe() {}
     disconnect() {}
     takeRecords() { return []; }
-    static get supportedEntryTypes() { return Object.freeze(['mark', 'measure']); }
+    static get supportedEntryTypes() { return Object.freeze(['mark', 'measure', 'navigation']); }
 }
 defGlobal('PerformanceObserver', PerformanceObserver);
 
@@ -663,7 +733,7 @@ const storageHandler = {
     },
     has(t, p) { return typeof p === 'string' && N.storageGet(kindOf(t), p) !== null || p in t; },
     deleteProperty(t, p) { if (typeof p !== 'string') return Reflect.deleteProperty(t, p); t.removeItem(p); return true; },
-    ownKeys(t) { return N.storageKeys(kindOf(t)).concat(Reflect.ownKeys(t)); },
+    ownKeys(t) { return N.storageKeys(kindOf(t)).concat(ownKeysAll(t)); },
     getOwnPropertyDescriptor(t, p) {
         if (typeof p !== 'string') return Reflect.getOwnPropertyDescriptor(t, p);
         const v = N.storageGet(kindOf(t), p);

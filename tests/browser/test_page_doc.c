@@ -75,6 +75,24 @@ static const struct {
      "<!DOCTYPE html><body style='margin:0'><div style='height:100px;overflow:auto'>"
      "<div style='height:1000px'>inner</div></div><div style='height:3000px'></div>"},
     {"wide.html", "<!DOCTYPE html><body style='margin:0'><p style='margin:0'>xx xx xx xx xx xx xx xx xx xx</p>"},
+    {"fr.html", "<!DOCTYPE html><body><iframe src='frin.html'></iframe>"},
+    {"fo.html", "<!DOCTYPE html><body style='margin:0'>"
+                "<svg width=48 height=48 viewBox='0 0 48 48' style='display:block'><foreignObject x=4 y=4 width=40 height=40>"
+                "<div id=wrap><img id=im src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==' "
+                "style='width:40px;height:40px;pointer-events:none'></div></foreignObject></svg>"
+                "<svg width=100 height=60 style='display:block'><foreignObject x=10 y=5 width=60 height=40>"
+                "<div id=box style='width:60px;height:40px'><span id=word>hello</span></div></foreignObject></svg>"
+                "<script>var got='';for(const id of ['wrap','box'])document.getElementById(id)"
+                ".addEventListener('click',e=>{got+=id+':'+e.target.id+';'});</script>"},
+    {"frin.html", "<!DOCTYPE html><title>Inner</title><body><script>var where = 'inner';</script>"},
+    {"drag.html",
+     "<!DOCTYPE html><body style='margin:0;font-size:10px;line-height:20px'>"
+     "<p id=t style='margin:0'>alpha beta gamma delta</p><div id=pad style='height:100px'></div>"
+     "<script>var log = '';"
+     "document.addEventListener('pointerup', e => log += 'up ' + e.clientX + ',' + e.clientY + ';');"
+     "document.addEventListener('click', e => log += 'click;');"
+     "document.getElementById('t').addEventListener('mousedown', e => { if (window.cancel) e.preventDefault(); });"
+     "</script>"},
 };
 
 static char read_log[2048];
@@ -727,6 +745,146 @@ static void test_selection(void)
     au_browser_free(b);
 }
 
+static const char *page_js(AuBrowserWindow *w, const char *src)
+{
+    static char buf[256];
+    AuBuf b;
+    au_buf_init(&b);
+    au_page_eval(au_bw_active_tab(w)->page, src, &b);
+    snprintf(buf, sizeof buf, "%s", au_buf_cstr(&b));
+    au_buf_free(&b);
+    return buf;
+}
+
+/* A drag's release goes to the page where the pointer is, also when the
+ * drag selected text (it then clicks nothing); a press the page cancels
+ * selects nothing. hCaptcha's challenge took every drop for one at
+ * -100000, -100000. */
+static void test_drag_release(void)
+{
+    AuBrowser *b = make_browser();
+    AuBrowserWindow *w = au_browser_window_new(b, 800, 600);
+    au_bw_new_tab(w, "file:///mem/drag.html", true, -1);
+    settle(w);
+    press(w, AU_EVENT_MOUSE_DOWN, 4, 10, 0, 1);
+    press(w, AU_EVENT_MOUSE_MOVE, 40, 10, 0, 1);
+    press(w, AU_EVENT_MOUSE_MOVE, 90, 60, 0, 1);
+    press(w, AU_EVENT_MOUSE_UP, 90, 60, 0, 1);
+    CHECK(strstr(page_js(w, "log"), "up 90,60;") != NULL);
+    CHECK(strstr(page_js(w, "log"), "click") == NULL);
+    CHECK(au_bw_has_selection(w));
+
+    page_js(w, "log = ''; window.cancel = true");
+    press(w, AU_EVENT_MOUSE_DOWN, 300, 70, 0, 1); /* clears the selection */
+    press(w, AU_EVENT_MOUSE_UP, 300, 70, 0, 1);
+    press(w, AU_EVENT_MOUSE_DOWN, 4, 10, 0, 1);
+    press(w, AU_EVENT_MOUSE_MOVE, 60, 10, 0, 1);
+    press(w, AU_EVENT_MOUSE_UP, 60, 10, 0, 1);
+    CHECK(!au_bw_has_selection(w));
+    CHECK(strstr(page_js(w, "log"), "up 60,10;") != NULL);
+    settle(w);
+    au_browser_free(b);
+}
+
+/* The Console's "@" prefix: "@" lists the frames, "@N expr" and "@text
+ * expr" run in one, where the page's own script cannot reach. */
+static void test_eval_in_frame(void)
+{
+    AuBrowser *b = make_browser();
+    AuBrowserWindow *w = au_browser_window_new(b, 800, 600);
+    au_bw_new_tab(w, "file:///mem/fr.html", true, -1);
+    settle(w);
+    CHECK_STR(page_js(w, "@"), "@1 file:///mem/frin.html");
+    CHECK_STR(page_js(w, "@1 where"), "inner");
+    CHECK_STR(page_js(w, "@frin document.title"), "Inner");
+    CHECK_STR(page_js(w, "typeof where"), "undefined");
+    CHECK(strstr(page_js(w, "@7 1"), "No frame 7") != NULL);
+    settle(w);
+    au_browser_free(b);
+}
+
+/* A click on a foreignObject's HTML reaches that HTML's listeners (the
+ * servers in Discord's rail are an svg holding an object holding the div
+ * that listens), and script finds the same elements at the point and
+ * with the object's rectangle. */
+static void test_foreign_click(void)
+{
+    AuBrowser *b = make_browser();
+    AuBrowserWindow *w = au_browser_window_new(b, 800, 600);
+    au_bw_new_tab(w, "file:///mem/fo.html", true, -1);
+    settle(w);
+    paint(w);
+    CHECK_STR(page_js(w, "document.elementFromPoint(24,24).id+' '+document.elementFromPoint(13,55).id"), "wrap word");
+    CHECK_STR(page_js(w, "(r=>[r.x,r.y,r.width,r.height].join())(document.getElementById('wrap').getBoundingClientRect())"),
+              "4,4,40,40");
+    press(w, AU_EVENT_MOUSE_DOWN, 24, 24, 0, 1);
+    press(w, AU_EVENT_MOUSE_UP, 24, 24, 0, 1);
+    press(w, AU_EVENT_MOUSE_DOWN, 13, 55, 0, 1);
+    press(w, AU_EVENT_MOUSE_UP, 13, 55, 0, 1);
+    CHECK_STR(page_js(w, "got"), "wrap:wrap;box:word;");
+    settle(w);
+    au_browser_free(b);
+}
+
+/* AuBrowserHost.window_geometry: script reads the screen, the window's
+ * frame and each mouse event's place on the screen from what the shell
+ * says, in the page and in a frame; a move says how far it came. */
+static bool t_geometry(void *ctx, AuBrowserWindow *w, AuScreenGeom *g)
+{
+    (void)ctx;
+    (void)w;
+    *g = (AuScreenGeom){1600, 1000, 0, 25, 1600, 975, 100, 50, 820, 700, 110, 130};
+    return true;
+}
+
+static void test_window_geometry(void)
+{
+    AuBrowserHost h = {.time_ms = t_ms, .now = t_now, .read_file_url = t_read, .window_geometry = t_geometry};
+    AuBrowser *b = au_browser_new(fonts, &h);
+    AuBrowserWindow *w = au_browser_window_new(b, 800, 600);
+    au_bw_new_tab(w, "file:///mem/fr.html", true, -1);
+    settle(w);
+    paint(w);
+    CHECK_STR(page_js(w, "[screenX,screenY,screenLeft,screenTop,outerWidth,outerHeight].join()"), "100,50,100,50,820,700");
+    CHECK_STR(page_js(w, "[screen.width,screen.height,screen.availLeft,screen.availTop,screen.availWidth,screen.availHeight].join()"),
+              "1600,1000,0,25,1600,975");
+    CHECK_STR(page_js(w, "@1 [screenX,outerWidth,screen.width].join()"), "100,820,1600");
+    const char *listen = "window.log='';for(const t of ['mousemove','mousedown'])addEventListener(t,e=>{log+=t+' '+"
+                         "(e.screenX-e.clientX)+','+(e.screenY-e.clientY)+' '+e.movementX+','+e.movementY+' '+e.which+';'},true);1";
+    page_js(w, listen);
+    char in_frame[700];
+    snprintf(in_frame, sizeof in_frame, "@1 %s", listen);
+    page_js(w, in_frame);
+    int px = w->layout.page.x0, py = w->layout.page.y0;
+    /* in the page, right of the frame (300 wide at the body's margin) */
+    press(w, AU_EVENT_MOUSE_MOVE, px + 400, py + 40, 0, 1);
+    press(w, AU_EVENT_MOUSE_MOVE, px + 410, py + 44, 0, 1);
+    press(w, AU_EVENT_MOUSE_DOWN, px + 410, py + 44, 0, 1);
+    press(w, AU_EVENT_MOUSE_UP, px + 410, py + 44, 0, 1);
+    char want[200];
+    snprintf(want, sizeof want, "mousemove %d,%d 0,0 0;mousemove %d,%d 10,4 0;mousedown %d,%d 0,0 1;", 110 + px, 130 + py,
+             110 + px, 130 + py, 110 + px, 130 + py);
+    CHECK_STR(page_js(w, "log"), want);
+    /* in the frame: its events are measured from the same screen */
+    press(w, AU_EVENT_MOUSE_MOVE, px + 50, py + 50, 0, 1);
+    const char *got = page_js(w, "@1 log");
+    int dx = 0, dy = 0;
+    CHECK(sscanf(got, "mousemove %d,%d", &dx, &dy) == 2);
+    /* the frame's viewport starts at the body's margin and the frame's border */
+    CHECK(dx > 110 + px && dx <= 110 + px + 12 && dy > 130 + py && dy <= 130 + py + 12);
+    settle(w);
+    au_browser_free(b);
+
+    /* a shell that does not say: the old numbers */
+    b = make_browser();
+    w = au_browser_window_new(b, 800, 600);
+    au_bw_new_tab(w, "file:///mem/fr.html", true, -1);
+    settle(w);
+    CHECK_STR(page_js(w, "[screenX,screenY,outerWidth===innerWidth,screen.width,screen.height].join()"), "0,0,true,1024,768");
+    settle(w);
+    au_browser_free(b);
+}
+
 static bool has_item(const AuContextMenu *m, AuCommand cmd, bool enabled)
 {
     for (int i = 0; i < m->n; i++)
@@ -1037,6 +1195,10 @@ int main(void)
     test_stop_scroll_resize();
     test_zoom();
     test_selection();
+    test_drag_release();
+    test_eval_in_frame();
+    test_window_geometry();
+    test_foreign_click();
     test_context_menu();
     test_save_source();
     test_session_scroll();

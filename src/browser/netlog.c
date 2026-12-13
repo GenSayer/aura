@@ -335,6 +335,132 @@ static const char *error_name(int e)
     return e >= 0 && e < (int)(sizeof names / sizeof names[0]) ? names[e] : "failed";
 }
 
+/* How long each phase of r took, as ", queued 10, DNS 40, connect 120". */
+static void trace_phases(const AuNetRecord *r, AuBuf *out)
+{
+    static const char *const names[] = {"queued",  "entropy", "DNS",     "connect",
+                                        "TLS",     "send",    "wait",    "receive"};
+    bool first = true;
+    for (int i = AU_FETCH_PHASE_QUEUED; i < AU_FETCH_PHASE_DONE; i++) {
+        if (r->at[i] < 0)
+            continue;
+        int32_t next = -1;
+        for (int k = i + 1; k <= AU_FETCH_PHASE_DONE && next < 0; k++)
+            next = r->at[k];
+        if (next < 0)
+            next = r->total_ms;
+        int32_t d = next - r->at[i];
+        if (d < 1 && i != AU_FETCH_PHASE_WAITING)
+            continue;
+        au_buf_printf(out, "%s%s %ld", first ? ": " : ", ", names[i], (long)d);
+        first = false;
+    }
+}
+
+static bool name_is(const char *line, size_t n, const char *name)
+{
+    size_t k = strlen(name);
+    if (n != k)
+        return false;
+    for (size_t i = 0; i < k; i++) {
+        char c = line[i];
+        if (c >= 'A' && c <= 'Z')
+            c = (char)(c + 32);
+        if (c != name[i])
+            return false;
+    }
+    return true;
+}
+
+static void head_lines(uint32_t seq, char dir, const char *head, AuBuf *out)
+{
+    bool first = true;
+    for (const char *p = head; p && *p;) {
+        const char *e = p;
+        while (*e && *e != '\r' && *e != '\n')
+            e++;
+        size_t len = (size_t)(e - p);
+        if (len) {
+            au_buf_printf(out, "[net] #%lu %c ", (unsigned long)seq, dir);
+            const char *colon = first ? NULL : memchr(p, ':', len);
+            if (!colon) {
+                au_buf_append(out, p, len); /* the request or status line */
+            } else {
+                size_t nlen = (size_t)(colon - p);
+                const char *v = colon + 1;
+                while (v < e && *v == ' ')
+                    v++;
+                size_t vlen = (size_t)(e - v);
+                bool secret = name_is(p, nlen, "cookie") || name_is(p, nlen, "set-cookie") ||
+                              name_is(p, nlen, "authorization") || name_is(p, nlen, "proxy-authorization");
+                au_buf_append(out, p, nlen);
+                au_buf_puts(out, ": ");
+                if (!secret && vlen <= 32) {
+                    au_buf_append(out, v, vlen);
+                } else {
+                    uint32_t h = 2166136261u;
+                    for (size_t i = 0; i < vlen; i++)
+                        h = (h ^ (uint8_t)v[i]) * 16777619u;
+                    au_buf_printf(out, "(%lu bytes, hash %08lx)", (unsigned long)vlen, (unsigned long)h);
+                }
+            }
+            au_buf_putc(out, '\n');
+            first = false;
+        }
+        p = e;
+        while (*p == '\r' || *p == '\n')
+            p++;
+    }
+}
+
+void au_netlog_heads(AuNetLog *l, uint32_t seq, AuBuf *out)
+{
+    AuNetRecord *r = find(l, seq);
+    if (!r)
+        return;
+    head_lines(seq, '>', r->request_head, out);
+    head_lines(seq, '<', r->response_head, out);
+}
+
+void au_netlog_trace(AuNetLog *l, uint32_t seq, uint32_t now_ms, AuBuf *out)
+{
+    const AuNetRecord *r = find(l, seq);
+    if (!r || r->source == AU_NETREC_FROM_DATA)
+        return; /* data: URLs are many and say nothing about the network */
+    au_buf_printf(out, "[net] %lu #%lu ", (unsigned long)now_ms, (unsigned long)r->seq);
+    switch (r->state) {
+    case AU_NETREC_PENDING:
+        if (r->first_ms < 0)
+            au_buf_printf(out, "%s %s %s", r->method, kind_name(r), r->url);
+        else
+            au_buf_printf(out, "%d %s after %ld ms%s", r->status, r->type[0] ? r->type : "-", (long)r->first_ms,
+                          r->source == AU_FETCH_FROM_NETWORK || r->source >= AU_NETREC_FROM_FILE
+                              ? ""
+                              : r->source == AU_FETCH_FROM_304 ? " (revalidated)" : " (from the cache)");
+        return;
+    case AU_NETREC_DONE:
+        au_buf_printf(out, "done %lu bytes in %ld ms", (unsigned long)r->decoded, (long)r->total_ms);
+        break;
+    case AU_NETREC_FAILED:
+        au_buf_printf(out, "failed (%s) after %ld ms", error_name(r->error), (long)r->total_ms);
+        break;
+    case AU_NETREC_BLOCKED:
+        au_buf_printf(out, "blocked (%s)", r->blocked_reason);
+        break;
+    default:
+        au_buf_printf(out, "cancelled after %ld ms", (long)r->total_ms);
+        break;
+    }
+    if (r->have_net) {
+        trace_phases(r, out);
+        if (r->connection)
+            au_buf_printf(out, "; connection #%lu%s %s", (unsigned long)r->connection, r->reused ? " (reused)" : "",
+                          r->remote);
+    }
+    if (r->state != AU_NETREC_DONE)
+        au_buf_printf(out, " %s", r->url);
+}
+
 /* The table's columns: title, width in cells, right-aligned. Two spaces
  * separate them; the URL takes the rest of the line. The transferred
  * size, the connection and the remote address are in the details, so

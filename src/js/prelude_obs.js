@@ -923,14 +923,22 @@ function firePointer(target, type, init, before) {
     }
     return t;
 }
+let lastMove = null; /* the last mousemove's place on the screen */
 P.fireMouse = function (target, type, x, y, button, mods, detail, related) {
     if (type === 'mousedown' || type === 'mouseup' || type === 'click') activate5();
     const before = buttonsDown;
     if (type === 'mousedown') buttonsDown |= 1 << button;
     else if (type === 'mouseup') buttonsDown &= ~(1 << button);
     const noBubble = type === 'mouseenter' || type === 'mouseleave';
+    /* On the screen: where this document's viewport is, plus the place in
+     * it. A move says how far the pointer came since the last one. */
+    const geom = N.screenGeom();
+    const sx = geom ? geom[10] + x : x, sy = geom ? geom[11] + y : y;
+    const moved = type === 'mousemove' && lastMove ? [sx - lastMove[0], sy - lastMove[1]] : [0, 0];
+    if (type === 'mousemove') lastMove = [sx, sy];
     const init = Object.assign({ bubbles: !noBubble, cancelable: !noBubble, composed: !noBubble, view: G, detail,
-        clientX: x, clientY: y, screenX: x, screenY: y, button, buttons: buttonsDown, relatedTarget: related }, modsOf(mods));
+        clientX: x, clientY: y, screenX: sx, screenY: sy, movementX: moved[0], movementY: moved[1], button,
+        buttons: buttonsDown, relatedTarget: related }, modsOf(mods));
     if (pointerOf[type]) {
         const t = firePointer(target, type, init, before);
         if (!t) return true;
@@ -1479,6 +1487,40 @@ defProps(DP, {
         return [...liveAnimations].filter((a) => a._effect && a._effect._target && this.contains(a._effect._target)).sort(byAge);
     },
 });
+
+/* A window's own attributes and operations are enumerable own
+ * properties (Window is a [Global] interface), so Object.keys(window)
+ * names them: "window", "document", "location", "alert", every "on..."
+ * handler. The prelude defines them hidden, some on Window.prototype;
+ * this pass shows the ones a browser shows. hCaptcha sends the list to
+ * its server (its "wdata"), where a window with none of them reads as a
+ * scripted one. */
+{
+    const shown = ['window', 'self', 'document', 'name', 'location', 'customElements', 'history', 'navigation', 'locationbar',
+        'menubar', 'personalbar', 'scrollbars', 'statusbar', 'toolbar', 'status', 'closed', 'frames', 'length', 'top', 'opener',
+        'parent', 'frameElement', 'navigator', 'origin', 'external', 'screen', 'innerWidth', 'innerHeight', 'scrollX',
+        'pageXOffset', 'scrollY', 'pageYOffset', 'visualViewport', 'screenX', 'screenY', 'outerWidth', 'outerHeight',
+        'devicePixelRatio', 'event', 'clientInformation', 'screenLeft', 'screenTop', 'styleMedia', 'isSecureContext',
+        'crossOriginIsolated', 'scheduler', 'performance', 'trustedTypes', 'crypto', 'indexedDB', 'localStorage',
+        'sessionStorage', 'alert', 'atob', 'blur', 'btoa', 'cancelAnimationFrame', 'cancelIdleCallback', 'captureEvents',
+        'clearInterval', 'clearTimeout', 'close', 'confirm', 'createImageBitmap', 'fetch', 'find', 'focus', 'getComputedStyle',
+        'getSelection', 'matchMedia', 'moveBy', 'moveTo', 'open', 'postMessage', 'print', 'prompt', 'queueMicrotask',
+        'releaseEvents', 'reportError', 'requestAnimationFrame', 'requestIdleCallback', 'resizeBy', 'resizeTo', 'scroll',
+        'scrollBy', 'scrollTo', 'setInterval', 'setTimeout', 'stop', 'structuredClone', 'cookieStore', 'caches',
+        'speechSynthesis'];
+    const show = (k) => {
+        const own = Object.getOwnPropertyDescriptor(G, k);
+        const d = own || Object.getOwnPropertyDescriptor(WP, k);
+        if (!d || (own && (own.enumerable || !own.configurable))) return;
+        d.enumerable = true;
+        Object.defineProperty(G, k, d);
+    };
+    for (const k of shown) show(k);
+    for (const o of [G, WP])
+        for (const k of Object.getOwnPropertyNames(o)) if (/^on[a-z]+$/.test(k)) show(k);
+}
+
+namedLookups = { byId: doc.getElementById, byName: doc.getElementsByName };
 
 return P;
 })
