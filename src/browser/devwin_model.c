@@ -30,7 +30,7 @@ static const AuDevWinKindInfo kinds[AU_DEVWIN_KINDS] = {
      false,
      false,
      {"This is all that Copy and Save take. It has no cookies, passwords or history. You can edit it after pasting.",
-      "Paste it into a new issue at github.com/matjam/aura/issues"}},
+      "Paste it into a new issue at " AU_REPOSITORY "/issues"}},
 };
 
 static const AuDevWinButton text_buttons[] = {{AU_DEVWIN_COPY_ALL, "Copy All", 80}, {AU_DEVWIN_FIND, "Find...", 66}};

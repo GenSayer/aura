@@ -15,7 +15,14 @@
 #define AU_VERSION "0.10.0" /* x-release-please-version */
 #define AU_TAGLINE "A web browser for Mac OS 9, with its engine written from scratch."
 #define AU_AUTHOR "Nathan Ollerenshaw"
-#define AU_HOMEPAGE "https://github.com/matjam/aura"
+/* Where Aura's source and issues are. The Windows port is a fork's, which
+ * takes its bug reports. */
+#if AU_UA_KIND == AU_UA_KIND_WINDOWS
+#define AU_REPOSITORY "github.com/GenSayer/aura"
+#else
+#define AU_REPOSITORY "github.com/matjam/aura"
+#endif
+#define AU_HOMEPAGE "https://" AU_REPOSITORY
 /* What Aura says it is (au_prefs_user_agent): a browser (Preferences >
  * Network > Identify as) on a platform (Platform). By default the truth:
  * Aura on the platform it runs on (au_ua_platform, core/core.h).

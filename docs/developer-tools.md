@@ -610,8 +610,9 @@ Then a footer that says what was left out.
   `storage.c`) and writes a TEXT file, creator AURA, with CR LF line
   ends, which editors on every system read. SimpleText shows the line
   feeds as boxes and cannot open a file over 32 KB.
-- Open GitHub Issues opens `github.com/matjam/aura/issues/new` in a new
-  tab of the front browser window.
+- Open GitHub Issues opens `AU_BUGREPORT_ISSUES_URL` in a new tab of the
+  front browser window: the new issue page of `AU_REPOSITORY`
+  (`src/browser/credits.h`), which on Windows is the port's fork.
 - Choosing the menu item again builds the report again.
 
 ## Tests

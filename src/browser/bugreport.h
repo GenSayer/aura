@@ -20,12 +20,13 @@
 #ifndef AURA_BROWSER_BUGREPORT_H
 #define AURA_BROWSER_BUGREPORT_H
 
+#include "credits.h"
 #include "sysinfo.h"
 
 #define AU_BUGREPORT_QUERY_MAX 100
 #define AU_BUGREPORT_CONSOLE_LINES 50
 #define AU_BUGREPORT_REQUESTS 200 /* table rows; with the limits in bugreport.c the report fits a GitHub issue */
-#define AU_BUGREPORT_ISSUES_URL "https://github.com/matjam/aura/issues/new"
+#define AU_BUGREPORT_ISSUES_URL AU_HOMEPAGE "/issues/new"
 
 typedef struct AuBugReport {
     AuBrowser *browser;

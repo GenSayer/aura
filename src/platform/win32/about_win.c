@@ -45,7 +45,7 @@ static About *g_about;
 
 static const char *const k_written = "Originally Written by " AU_AUTHOR ", with help from Claude.\n"
                                      "Windows Port by GenSayer.";
-static const char *const k_url = "github.com/gensayer/aura";
+static const char *const k_url = AU_REPOSITORY;
 
 static bool is_button(HWND h)
 {
