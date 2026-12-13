@@ -44,6 +44,16 @@ uint32_t au_win_memory_total_mb(void)
     return (uint32_t)(m.dwTotalPhys / (1024 * 1024));
 }
 
+/* Whether this x86 program runs on 64-bit Windows (IsWow64Process, XP SP2
+ * and later). */
+static bool on_wow64(void)
+{
+    typedef BOOL(WINAPI * WowFn)(HANDLE, BOOL *);
+    WowFn wow = (WowFn)(void (*)(void))GetProcAddress(GetModuleHandleA("KERNEL32.DLL"), "IsWow64Process");
+    BOOL is64 = FALSE;
+    return wow && wow(GetCurrentProcess(), &is64) && is64;
+}
+
 /* "a Pentium PC", "an x64 PC", "an Alpha machine": what the machine is,
  * for the About box. An x86 program on 64-bit Windows sees an x86
  * processor, so IsWow64Process (XP SP2 and later) is asked; NT gives the
@@ -54,11 +64,8 @@ const char *au_win_machine_name(void)
     memset(&si, 0, sizeof si);
     GetSystemInfo(&si);
     switch (si.wProcessorArchitecture) {
-    case 0: { /* PROCESSOR_ARCHITECTURE_INTEL; also 95's, which leaves it 0 */
-        typedef BOOL(WINAPI * WowFn)(HANDLE, BOOL *);
-        WowFn wow = (WowFn)(void (*)(void))GetProcAddress(GetModuleHandleA("KERNEL32.DLL"), "IsWow64Process");
-        BOOL is64 = FALSE;
-        if (wow && wow(GetCurrentProcess(), &is64) && is64)
+    case 0: /* PROCESSOR_ARCHITECTURE_INTEL; also 95's, which leaves it 0 */
+        if (on_wow64())
             return "an x64 PC";
         if (si.wProcessorLevel >= 6)
             return "an x86 PC";
@@ -69,7 +76,6 @@ const char *au_win_machine_name(void)
         if (si.wProcessorLevel == 3 || si.dwProcessorType == 386)
             return "an Intel 386 PC";
         return "an x86 PC";
-    }
     case 1: return "a MIPS machine";
     case 2: return "an Alpha machine";
     case 3: return "a PowerPC machine";
@@ -99,6 +105,46 @@ static void os_name(char *out, size_t cap)
         const char *name = min >= 90 ? "Windows Me" : min >= 10 ? "Windows 98" : "Windows 95";
         snprintf(out, cap, "%s (%lu.%lu.%lu)", name, maj, min, build);
     }
+}
+
+/* A Windows version and processor as a user agent's platform part, in the
+ * form Windows browsers sent: "Windows 95", "Windows NT 3.51", "Windows NT
+ * 10.0; Win64; x64". A 32-bit x86 system names no processor. */
+static void ua_platform(char *out, size_t cap, const OSVERSIONINFOA *v, unsigned arch, bool wow64)
+{
+    unsigned long maj = v->dwMajorVersion, min = v->dwMinorVersion;
+    const char *cpu = "";
+    switch (arch) {
+    case 0: cpu = wow64 ? "; WOW64" : ""; break;
+    case 1: cpu = "; MIPS"; break;
+    case 2: cpu = "; Alpha"; break;
+    case 3: cpu = "; PPC"; break;
+    case 5: cpu = "; ARM"; break;
+    case 9: cpu = "; Win64; x64"; break;
+    case 12: cpu = "; ARM64"; break;
+    default: break;
+    }
+    if (v->dwPlatformId == VER_PLATFORM_WIN32_NT)
+        snprintf(out, cap, "Windows NT %lu.%lu%s", maj % 100, min % 100, cpu);
+    else
+        snprintf(out, cap, "%s", min >= 90 ? "Windows 98; Win 9x 4.90" : min >= 10 ? "Windows 98" : "Windows 95");
+}
+
+/* Gives the engine this computer's platform part; before the preferences
+ * are read. When Windows does not tell, the build's own part stays. */
+void au_win_set_ua_platform(void)
+{
+    OSVERSIONINFOA v;
+    SYSTEM_INFO si;
+    char part[64];
+    memset(&v, 0, sizeof v);
+    memset(&si, 0, sizeof si);
+    v.dwOSVersionInfoSize = sizeof v;
+    if (!GetVersionExA(&v))
+        return;
+    GetSystemInfo(&si);
+    ua_platform(part, sizeof part, &v, si.wProcessorArchitecture, on_wow64());
+    au_set_ua_platform(part);
 }
 
 static void fmt_time(const SYSTEMTIME *t, char *out, size_t cap)

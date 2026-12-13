@@ -226,6 +226,7 @@ static Started start(const char *url)
     GetVersionExA(&v);
     au_win.nt = v.dwPlatformId == VER_PLATFORM_WIN32_NT;
     au_win.explorer = v.dwMajorVersion >= 4;
+    au_win_set_ua_platform();
     InitCommonControls();
     au_win.ui_font = control_font();
     au_win_chrome_colours();

@@ -371,6 +371,7 @@ void au_win_download_folder(char *out, size_t cap);
 
 /* sysinfo_win.c */
 void au_win_sysinfo(AuSysInfo *s);
+void au_win_set_ua_platform(void); /* the user agent names this Windows; before the preferences are read */
 uint32_t au_win_memory_total_mb(void); /* beyond 2 GB where the system tells */
 const char *au_win_machine_name(void); /* "a Pentium PC", "an x64 PC", for the About box */
 uint32_t au_win_memory_free_kb(void);

@@ -412,12 +412,15 @@ const char *au_prefs_user_agent(const AuPrefs *p)
         return buf;
     }
     /* Another browser on this computer: as that browser sends it from
-     * here. From any Mac they send the frozen macOS part; Safari, which
-     * runs only on Macs, sends it from anywhere. */
+     * here. From any Mac they send the frozen macOS part, and from any
+     * Windows the frozen Windows one; Safari, which runs only on Macs,
+     * sends the Mac's from anywhere. */
     AuUaOs real = real_os();
     bool mac = real == AU_UAOS_MACOS || real == AU_UAOS_MACOS9;
     if (here && (mac || id == AU_IDENTIFY_SAFARI))
         snprintf(part, sizeof part, id == AU_IDENTIFY_FIREFOX ? "Macintosh; Intel Mac OS X 10.15" : AU_UA_FROZEN_MAC);
+    else if (here && real == AU_UAOS_WINDOWS)
+        snprintf(part, sizeof part, AU_UA_FROZEN_WINDOWS);
     else
         platform_part(part, sizeof part, os, cpu, id == AU_IDENTIFY_FIREFOX);
     snprintf(buf, sizeof buf,

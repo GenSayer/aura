@@ -8,9 +8,10 @@
  * for the host build the system it runs on); a number, because CMake
  * splits definitions at semicolons. The values follow what the mainstream
  * browsers send: macOS on any processor is "Intel Mac OS X 10_15_7", the
- * version Chrome and Safari froze; Linux names its processor; Windows of
- * any version is "Windows NT 10.0; Win64; x64", which Chrome sends from
- * every Windows since its user-agent reduction. */
+ * version Chrome and Safari froze; Linux names its processor; Windows is
+ * "Windows NT 10.0; Win64; x64", which Chrome sends from every Windows.
+ * The macOS and Windows ports replace it at start with the real version
+ * (au_set_ua_platform). */
 #ifndef AURA_CORE_UAPLATFORM_H
 #define AURA_CORE_UAPLATFORM_H
 

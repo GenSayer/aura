@@ -51,6 +51,7 @@
  * they froze (Firefox writes 10.15 with a dot); with "This computer" they
  * send it from a Mac, as the real browsers do. */
 #define AU_UA_FROZEN_MAC "Macintosh; Intel Mac OS X 10_15_7"
+#define AU_UA_FROZEN_WINDOWS "Windows NT 10.0; Win64; x64"
 /* The Chrome-shaped default versions up to 0.9 sent, with Aura's token at
  * the end; a saved custom string of this form is "Aura" again. */
 #define AU_CHROME_DEFAULT_SUFFIX " Safari/537.36 Aura/"

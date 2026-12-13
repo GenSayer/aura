@@ -1255,6 +1255,25 @@ static JSValue n_state(JSContext *ctx, JSValueConst this_val, int argc, JSValueC
     return JS_NewUint32(ctx, el ? el->state : 0);
 }
 
+/* navigator.oscpu: on Windows, whose version the port reads at start, the
+ * platform part of the string being sent, without Firefox's "; rv:". */
+static JSValue nav_oscpu(JSContext *ctx, const char *ua)
+{
+#if AU_UA_KIND == AU_UA_KIND_WINDOWS
+    const char *p = ua ? strstr(ua, "(Windows ") : NULL;
+    const char *end = p ? strchr(p, ')') : NULL;
+    if (end) {
+        const char *rv = strstr(p, "; rv:");
+        if (rv && rv < end)
+            end = rv;
+        return JS_NewStringLen(ctx, p + 1, (size_t)(end - p - 1));
+    }
+#else
+    (void)ua;
+#endif
+    return JS_NewString(ctx, AU_NAV_OSCPU);
+}
+
 static JSValue n_settings(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *argv)
 {
     AuJs *js = js_of_ctx(ctx);
@@ -1263,7 +1282,7 @@ static JSValue n_settings(JSContext *ctx, JSValueConst this_val, int argc, JSVal
     JS_SetPropertyStr(ctx, o, "userAgent",
                       JS_NewString(ctx, s->user_agent ? s->user_agent : "Mozilla/5.0 (" AU_UA_PLATFORM ") Aura/1"));
     JS_SetPropertyStr(ctx, o, "platform", JS_NewString(ctx, AU_NAV_PLATFORM));
-    JS_SetPropertyStr(ctx, o, "oscpu", JS_NewString(ctx, AU_NAV_OSCPU));
+    JS_SetPropertyStr(ctx, o, "oscpu", nav_oscpu(ctx, s->user_agent));
     JS_SetPropertyStr(ctx, o, "language", JS_NewString(ctx, s->language ? s->language : "en-US"));
     JS_SetPropertyStr(ctx, o, "dnt", JS_NewBool(ctx, s->do_not_track));
     JS_SetPropertyStr(ctx, o, "gpc", JS_NewBool(ctx, s->global_privacy_control));

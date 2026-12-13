@@ -980,6 +980,16 @@ static void test_prefs(void)
         o.ua_cpu = AU_UACPU_THIS;
         o.identify = AU_IDENTIFY_CHROME;
         CHECK(strstr(au_prefs_user_agent(&o), "(Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36") != NULL);
+        /* an old Windows: Aura tells the truth, another browser sends the
+         * part it sends from every Windows */
+        au_set_ua_platform("Windows NT 3.51");
+        o.identify = AU_IDENTIFY_AURA;
+        CHECK_STR(au_prefs_user_agent(&o), "Mozilla/5.0 (Windows NT 3.51) Aura/" AU_VERSION);
+        o.identify = AU_IDENTIFY_CHROME;
+        CHECK(strstr(au_prefs_user_agent(&o), "(Windows NT 10.0; Win64; x64) AppleWebKit/537.36") != NULL);
+        au_set_ua_platform("Windows NT 4.0; PPC");
+        o.identify = AU_IDENTIFY_FIREFOX;
+        CHECK(strstr(au_prefs_user_agent(&o), "(Windows NT 10.0; Win64; x64; rv:") != NULL);
         au_set_ua_platform(NULL);
         au_prefs_free(&o);
     }

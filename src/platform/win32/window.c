@@ -343,12 +343,10 @@ static RECT chrome_band(AuWin *w)
     return r;
 }
 
-static void layout(AuWin *w)
+/* Lays out what the chrome draws, for the tabs there are now, and gives
+ * the status bar's height. */
+static int layout_chrome(AuWin *w, int width, int height)
 {
-    RECT rc;
-    GetClientRect(w->hwnd, &rc);
-    int width = rc.right, height = rc.bottom;
-    SendMessageA(w->status, WM_SIZE, 0, 0);
     RECT sr;
     GetWindowRect(w->status, &sr);
     int sh = sr.bottom - sr.top;
@@ -359,6 +357,16 @@ static void layout(AuWin *w)
     au_chrome_layout(&w->cl, width, lh > 1 ? lh : 1, tabs_left() ? AU_TABS_LEFT : AU_TABS_TOP,
                      au_win.browser->prefs.tab_column_width, au_bw_tab_count(w->bw), w->tab_scroll);
     w->tab_scroll = w->cl.tab_scroll;
+    return sh;
+}
+
+static void layout(AuWin *w)
+{
+    RECT rc;
+    GetClientRect(w->hwnd, &rc);
+    int width = rc.right, height = rc.bottom;
+    SendMessageA(w->status, WM_SIZE, 0, 0);
+    int sh = layout_chrome(w, width, height);
 
     int parts[2];
     parts[0] = width - 280 > 160 ? width - 280 : 160;
@@ -406,6 +414,21 @@ static void chrome_invalidate_all(AuWin *w)
 {
     RECT band = chrome_band(w);
     InvalidateRect(w->hwnd, &band, FALSE);
+}
+
+/* Lays out the chrome again when tabs were opened or closed since the last
+ * layout. The model changes at once, but apply_changes lays out only after
+ * the messages already waiting, and a WM_PAINT or a click among those must
+ * not use a tab that is gone. The controls do not depend on the tabs, so
+ * they are left for that layout. */
+static void layout_if_stale(AuWin *w)
+{
+    if (w->cl.ntabs == au_bw_tab_count(w->bw))
+        return;
+    RECT rc;
+    GetClientRect(w->hwnd, &rc);
+    layout_chrome(w, rc.right, rc.bottom);
+    chrome_invalidate_all(w);
 }
 
 static void chrome_paint(AuWin *w, HDC dc, const RECT *area)
@@ -553,6 +576,7 @@ static void chrome_mouse(AuWin *w, UINT msg, int x, int y)
 {
     if (au_win.modal)
         return;
+    layout_if_stale(w);
     AuHit h = au_chrome_hit(&w->cl, x, y);
     switch (msg) {
     case WM_MOUSEMOVE:
@@ -909,6 +933,7 @@ static LRESULT CALLBACK frame_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     }
     case WM_PAINT: {
         PAINTSTRUCT ps;
+        layout_if_stale(w);
         HDC dc = BeginPaint(hwnd, &ps);
         chrome_paint(w, dc, &ps.rcPaint);
         EndPaint(hwnd, &ps);

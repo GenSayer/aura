@@ -389,6 +389,11 @@ control.
 - Use `au_win_blit` to paint a surface. Windows 95 and NT 3.51 drew parts
   of a page wrongly when they were handed all of its rows.
 - Use `au_win_fit` on a new window, so that it fits a 640 by 480 screen.
+- Before painting the chrome or testing a click in it, call
+  `layout_if_stale`. The model opens and closes tabs at once, but the
+  window lays out only at the next flush, and messages already waiting
+  come first. Without it a `WM_PAINT` drew a tab that was gone, which
+  crashed on NT 3.51 (2026-12-12).
 
 ## Appearance
 
@@ -435,6 +440,26 @@ older systems count as light.
 | `listwin_win.c` | Bookmarks, History, Downloads, Cookies | `lists.h` |
 | `devwin_win.c` | Page Source, Console, Network, Performance, System Status, Report a Problem | `devwin_model.h` |
 | `about_win.c` | About Aura, laid out as on Mac OS 9 | `credits.h`, `sysinfo.h` |
+
+## The user agent
+
+Aura's own string names the real Windows. `au_win_set_ua_platform`
+(`sysinfo_win.c`) reads the version and processor at start:
+
+| System | Platform part |
+|---|---|
+| Windows 95; 98; Me | `Windows 95`; `Windows 98`; `Windows 98; Win 9x 4.90` |
+| NT on 32-bit x86 | `Windows NT 3.51`, `Windows NT 4.0` and so on |
+| the x86 build on 64-bit Windows | `Windows NT 10.0; WOW64` |
+| the AMD64 and ARM64 builds | `Windows NT 10.0; Win64; x64`, `Windows NT 10.0; ARM64` |
+| NT on RISC | `Windows NT 4.0; Alpha`, `MIPS` or `PPC` |
+
+- Windows 11 says 10.0, as in other browsers.
+- `navigator.oscpu` is the platform part of the string being sent.
+- If a site refuses an old system, choose Chrome or Firefox in
+  Preferences > Network > Identify as. They send `Windows NT 10.0;
+  Win64; x64` from every Windows ([`networking.md`](networking.md), "The
+  user agent").
 
 ## Addresses for other programs
 

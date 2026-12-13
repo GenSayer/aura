@@ -108,12 +108,14 @@ and any combination is allowed:
 - The defaults give the truth: `Mozilla/5.0 (PLATFORM) Aura/VERSION`,
   where PLATFORM is this computer's (`au_ua_platform`, `core.h`). The
   macOS port sets it at start from the real processor and version
-  (`Macintosh; ARM Mac OS X 15_6`). Other ports use their build's part
+  (`Macintosh; ARM Mac OS X 15_6`), and the Windows port from the real
+  version and processor (`Windows NT 3.51`; [`win32.md`](win32.md), "The
+  user agent"). Other ports use their build's part
   (`core/uaplatform.h`), which is already real.
 - Chrome, Safari or Firefox on "This computer" send what that browser
   sends from here. From any Mac that is the frozen `Intel Mac OS X
   10_15_7` part, and Safari, which runs only on Macs, sends it from
-  anywhere. A system or processor chosen in the menus is sent as chosen.
+  anywhere. From any Windows it is `Windows NT 10.0; Win64; x64`. A system or processor chosen in the menus is sent as chosen.
 - Custom sends the User agent field (`network.user_agent`); an empty
   field is Aura's own.
 - The User agent field shows the string being sent, and only Custom
