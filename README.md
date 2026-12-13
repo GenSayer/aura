@@ -1,4 +1,4 @@
-**NOTE: THIS IS AN UNOFFICIAL PORT FOR WINDOWS AND PLEASE NO NOT SEND ANY WINDOWS-RELATED BUGS TO UPSTREAM!** Open an issue here if you're sure it's a Windows-related bug, as upstream doesn't have a Windows port.
+**NOTE: THIS IS AN UNOFFICIAL PORT FOR WINDOWS AND PLEASE DO NOT SEND ANY WINDOWS-RELATED BUGS TO UPSTREAM!** Open an issue here if you're sure it's a Windows-related bug, as upstream doesn't have a Windows port.
 
 # Aura
 
