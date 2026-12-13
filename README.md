@@ -84,7 +84,7 @@ memory and CPU, but there is only so much we can do there.
 
 ## Download
 
-Releases are on the [releases page](https://github.com/matjam/aura/releases).
+Releases are on the [releases page](https://github.com/gensayer/aura/releases).
 For Mac OS 9, each has one self-extracting archive in two forms:
 
 - `Aura-VERSION.hqx`, BinHex text, which survives any transfer. Decode it
