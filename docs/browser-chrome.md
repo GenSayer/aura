@@ -973,8 +973,9 @@ calls take a folder (NULL for the profile folder itself, else
 at most 31 bytes (`read` appending to an `AuBuf` up to a size limit,
 `write` safely, `rename` replacing the target, `remove`, `exists`,
 `make_folder`, `list`), and the clocks (`ms`, `wall_time`,
-`utc_offset`; optional `wall_ms` installs script's clock, optional `us`
-times file work for System Status). Then:
+`utc_offset`; optional `wall_ms` installs script's clock, optional
+`utc_offset_at` gives script's dates the offset of their own day,
+optional `us` times file work for System Status). Then:
 
 1. `app = au_app_new(browser, &port)`, and `unclean = au_app_load(app)`
    when the profile folder exists;

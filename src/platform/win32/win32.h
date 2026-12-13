@@ -155,6 +155,7 @@ typedef struct AuWin {
     AuContextMenu menu;
     bool have_menu;
     char find_text[256];
+    AuScreenGeom geom; /* where the window was when last asked, for while it is minimised */
 } AuWin;
 
 typedef struct AuWin32 {
@@ -325,6 +326,9 @@ uint32_t au_win_ms(void);
 uint32_t au_win_us(void);
 int64_t au_win_wall_time(void);
 int32_t au_win_utc_offset(void);
+/* Seconds east of UTC at a UTC time, by the zone's rule of this year; the
+ * zone is read again at most once a minute. */
+int32_t au_win_utc_offset_at(int64_t utc_ms);
 
 /* entropy_win.c: the system's generator where GetProcAddress finds one
  * (RtlGenRandom, CryptGenRandom), else a pool fed from timing jitter,

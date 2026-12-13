@@ -23,9 +23,10 @@ uint32_t au_app_ms(AuApp *a) { return a->port.ms(a->port.ctx); }
 int64_t au_app_wall_time(AuApp *a) { return a->port.wall_time(a->port.ctx); }
 
 /* Script's Date takes its time and zone from the port's clock, so
- * Date.now() agrees with cookie expiry and certificate checks. Every
- * date, past or future, gets the offset of now (Mac OS 9 has no zone
- * database); it is read at most once a minute. */
+ * Date.now() agrees with cookie expiry and certificate checks. A port
+ * without utc_offset_at gives every date, past or future, the offset of
+ * now (Mac OS 9 has no zone database); it is read at most once a
+ * minute. */
 static int64_t script_wall_ms(void *ctx)
 {
     AuApp *a = ctx;
@@ -35,7 +36,8 @@ static int64_t script_wall_ms(void *ctx)
 static int32_t script_utc_offset(void *ctx, int64_t utc_ms)
 {
     AuApp *a = ctx;
-    (void)utc_ms;
+    if (a->port.utc_offset_at)
+        return a->port.utc_offset_at(a->port.ctx, utc_ms);
     uint32_t now = au_app_ms(a);
     if (!a->offset_read || now - a->offset_read_ms >= 60000u) {
         a->offset = a->port.utc_offset(a->port.ctx);

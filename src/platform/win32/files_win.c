@@ -387,6 +387,12 @@ static int32_t c_offset(void *ctx)
     return au_win_utc_offset();
 }
 
+static int32_t c_offset_at(void *ctx, int64_t utc_ms)
+{
+    (void)ctx;
+    return au_win_utc_offset_at(utc_ms);
+}
+
 static int64_t c_wall_ms(void *ctx)
 {
     FILETIME ft;
@@ -443,6 +449,7 @@ static void fill_port(AuAppPort *out)
     /* Script's Date from the Windows clock and zone: crtdll's localtime
      * knows only the TZ variable. */
     out->wall_ms = c_wall_ms;
+    out->utc_offset_at = c_offset_at;
 }
 
 bool au_win_files_port(const char *root, AuAppPort *out)

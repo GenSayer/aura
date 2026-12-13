@@ -978,6 +978,8 @@ methods (`getHours`, `toString`, `getTimezoneOffset`,
 - Mac OS 9 has no zone database, so every date, past or future, gets
   the offset set now, daylight saving hour included; the offset is read
   again at most once a minute.
+- The Windows application gives each date the offset its zone has then
+  (`AuAppPort.utc_offset_at`; [`win32.md`](win32.md), "Files").
 - Without a clock (the host tools, JSTest) `Date` reads the C library,
   which on Mac OS 9 knows neither the Mac's clock nor its zone.
 - `performance.now()` and timers use the monotonic `AuJsHooks.now_ms`.

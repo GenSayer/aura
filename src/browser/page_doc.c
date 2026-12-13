@@ -838,7 +838,7 @@ static void sink_data(void *ctx, uint32_t id, const void *bytes, size_t len)
     f->off += len;
     au_netlog_data(&f->page->netlog, f->log, len);
     if (f->peek_text && f->peek_len < NET_PEEK_MAX) {
-        size_t n = NET_PEEK_MAX - f->peek_len < len ? NET_PEEK_MAX - f->peek_len : len;
+        size_t room = (size_t)(NET_PEEK_MAX - f->peek_len), n = len < room ? len : room;
         memcpy(f->peek + f->peek_len, bytes, n);
         f->peek_len = (uint8_t)(f->peek_len + n);
     }

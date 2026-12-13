@@ -418,6 +418,77 @@ static int h_screen_bits(void *ctx)
     return bits;
 }
 
+/* MONITORINFO, which the 1996 headers lack. */
+typedef struct MonitorInfo {
+    DWORD size;
+    RECT screen, work;
+    DWORD flags;
+} MonitorInfo;
+typedef HANDLE(WINAPI *MonitorFromWindowFn)(HWND, DWORD);
+typedef BOOL(WINAPI *GetMonitorInfoFn)(HANDLE, MonitorInfo *);
+
+/* The monitor hwnd is on, and the part of it free for windows. Windows
+ * 95 and NT know one screen; NT 3.51 has no taskbar, and no work area to
+ * ask for. */
+static void monitor_of(HWND hwnd, RECT *screen, RECT *work)
+{
+    static MonitorFromWindowFn from;
+    static GetMonitorInfoFn info;
+    static bool looked;
+    if (!looked) {
+        HMODULE user = GetModuleHandleA("user32.dll");
+        from = (MonitorFromWindowFn)(void (*)(void))GetProcAddress(user, "MonitorFromWindow");
+        info = (GetMonitorInfoFn)(void (*)(void))GetProcAddress(user, "GetMonitorInfoA");
+        looked = true;
+    }
+    MonitorInfo m;
+    memset(&m, 0, sizeof m);
+    m.size = sizeof m;
+    if (from && info && info(from(hwnd, 2 /* MONITOR_DEFAULTTONEAREST */), &m)) {
+        *screen = m.screen;
+        *work = m.work;
+        return;
+    }
+    SetRect(screen, 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN));
+    if (!SystemParametersInfoA(0x0030 /* SPI_GETWORKAREA */, 0, work, 0) || IsRectEmpty(work))
+        *work = *screen;
+}
+
+/* Where the window is on its monitor (AuBrowserHost.window_geometry).
+ * The model's surface is the page's child window. */
+static bool h_window_geometry(void *ctx, AuBrowserWindow *bw, AuScreenGeom *g)
+{
+    (void)ctx;
+    AuWin *w = au_win_of(bw);
+    if (!w || w->freed || !w->hwnd || !w->page)
+        return false;
+    if (IsIconic(w->hwnd)) { /* Windows puts it off the screen */
+        *g = w->geom;
+        return g->screen_w > 0;
+    }
+    RECT scr, work, win;
+    POINT page = {0, 0};
+    monitor_of(w->hwnd, &scr, &work);
+    if (!GetWindowRect(w->hwnd, &win) || !ClientToScreen(w->page, &page))
+        return false;
+    if (IsZoomed(w->hwnd)) /* a maximised window's frame hangs over the edges */
+        IntersectRect(&win, &win, &work);
+    g->screen_w = scr.right - scr.left;
+    g->screen_h = scr.bottom - scr.top;
+    g->avail_x = work.left - scr.left;
+    g->avail_y = work.top - scr.top;
+    g->avail_w = work.right - work.left;
+    g->avail_h = work.bottom - work.top;
+    g->win_x = win.left - scr.left;
+    g->win_y = win.top - scr.top;
+    g->win_w = win.right - win.left;
+    g->win_h = win.bottom - win.top;
+    g->page_x = page.x - scr.left;
+    g->page_y = page.y - scr.top;
+    w->geom = *g;
+    return true;
+}
+
 void au_win_browser_host(AuBrowserHost *h)
 {
     memset(h, 0, sizeof *h);
@@ -443,4 +514,5 @@ void au_win_browser_host(AuBrowserHost *h)
     h->script_coro = au_win_fiber_ops();
     h->memory_free_kb = h_memory_free_kb;
     h->screen_bits = h_screen_bits;
+    h->window_geometry = h_window_geometry;
 }

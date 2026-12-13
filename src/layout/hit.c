@@ -476,7 +476,7 @@ static bool hit_foreign(HCtx *H, AuElement **only)
         if (!b || b->kind != LK_BLOCK || b->replaced != LR_SVG)
             break;
         AuMatrix m;
-        float lx, ly;
+        float lx = 0, ly = 0;
         AuElement *fo = foreign_at(H, (LBlock *)b, H->bx, H->by, &m, &lx, &ly);
         if (!fo)
             break;

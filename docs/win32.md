@@ -327,7 +327,7 @@ not POSIX, so the port has its own services in place of
 | entropy | `entropy_win.c` | the system's generator where there is one, mixed with a pool like the Mac OS 9 port's |
 | coroutines | `coro_win.c` | a thread for each worker; fibers for page script, where the system has them |
 | fonts | `fonts_win.c` | reads the font files itself |
-| clocks | `clock_win.c` | `GetTickCount`, `QueryPerformanceCounter` |
+| clocks and the time zone | `clock_win.c` | `GetTickCount`, `QueryPerformanceCounter`; the offset at a date from `GetTimeZoneInformation`'s daylight saving rule, worked out here because Windows 95 has no `SystemTimeToTzSpecificLocalTime` |
 
 ## Profile and assets
 
@@ -388,6 +388,9 @@ control.
   `TrackMouseEvent`.
 - Use `au_win_blit` to paint a surface. Windows 95 and NT 3.51 drew parts
   of a page wrongly when they were handed all of its rows.
+- `h_window_geometry` (`host.c`) tells pages where the window is, on the
+  monitor it is on. A maximised window is cut to the work area, and a
+  minimised one answers with its last place.
 - Use `au_win_fit` on a new window, so that it fits a 640 by 480 screen.
 - Before painting the chrome or testing a click in it, call
   `layout_if_stale`. The model opens and closes tabs at once, but the
@@ -508,12 +511,16 @@ argument by hand, use PowerShell: Git Bash turns it into a path.
 ## Known gaps
 
 - IPv4 only.
+- This year's daylight saving rule is applied to dates of every year.
+- The control socket and the log file (`AURA_CONTROL`, `AURA_LOG`;
+  [`developer-tools.md`](developer-tools.md)) are macOS only.
 - The controls are ANSI: the address field, menus and lists show only
   what the system's code page holds. Tab labels and pages show all of
   Unicode.
 - The chrome and the page are not scaled for high DPI; Windows stretches
   the window.
-- Long scripts block the window on Windows 95, which has no fibers.
+- Long scripts block the window on Windows 95, which has no fibers, and a
+  click's script is stopped there after 10 seconds.
 - The bundled fonts have no Arabic, so it shows as boxes on Windows 95
   and NT 3.51.
 - Pages see `SharedArrayBuffer` without `Atomics`.

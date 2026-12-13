@@ -110,6 +110,12 @@ typedef struct AuAppPort {
      * installs the script clock (js/clock.h) with this and utc_offset,
      * read at most once a minute. */
     int64_t (*wall_ms)(void *ctx);
+    /* Optional. Seconds east of UTC at a UTC time, for script's Date, with
+     * wall_ms: a port that knows the zone's daylight saving rule gives it,
+     * so that a date in July has July's offset in January. Asked for each
+     * date, so it must be quick. Without it every date gets the offset of
+     * now. */
+    int32_t (*utc_offset_at)(void *ctx, int64_t utc_ms);
     /* Optional. Microseconds for timing file work (System Status). */
     uint32_t (*us)(void *ctx);
 } AuAppPort;

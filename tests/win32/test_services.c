@@ -112,6 +112,49 @@ static void test_clocks(void)
     long day = lt.tm_year != ut.tm_year ? (lt.tm_year > ut.tm_year ? 1 : -1) : lt.tm_yday - ut.tm_yday;
     long want = day * 86400 + (lt.tm_hour - ut.tm_hour) * 3600L + (lt.tm_min - ut.tm_min) * 60L;
     CHECK(au_win_utc_offset() == want);
+    CHECK(au_win_utc_offset_at(wms) == want);
+}
+
+/* The offset by date. Expected changes: IANA's tables for 2026. */
+static void test_zones(void)
+{
+    /* Los Angeles: second Sunday of March and first of November, 02:00 */
+    TIME_ZONE_INFORMATION la = {.Bias = 480, .DaylightBias = -60};
+    la.DaylightDate = (SYSTEMTIME){.wMonth = 3, .wDay = 2, .wHour = 2};
+    la.StandardDate = (SYSTEMTIME){.wMonth = 11, .wDay = 1, .wHour = 2};
+    CHECK(zone_offset_at(&la, 1768478400) == -28800); /* 2026-01-15 12:00Z */
+    CHECK(zone_offset_at(&la, 1784116800) == -25200); /* 2026-07-15 12:00Z */
+    CHECK(zone_offset_at(&la, 1772963999) == -28800); /* 2026-03-08 09:59:59Z */
+    CHECK(zone_offset_at(&la, 1772964000) == -25200);
+    CHECK(zone_offset_at(&la, 1793523599) == -25200); /* 2026-11-01 08:59:59Z */
+    CHECK(zone_offset_at(&la, 1793523600) == -28800);
+    CHECK(zone_offset_at(&la, -1) == -28800);
+    /* Paris: the last Sundays of March and October, 01:00Z */
+    TIME_ZONE_INFORMATION paris = {.Bias = -60, .DaylightBias = -60};
+    paris.DaylightDate = (SYSTEMTIME){.wMonth = 3, .wDay = 5, .wHour = 2};
+    paris.StandardDate = (SYSTEMTIME){.wMonth = 10, .wDay = 5, .wHour = 3};
+    CHECK(zone_offset_at(&paris, 1774745999) == 3600); /* 2026-03-29 00:59:59Z */
+    CHECK(zone_offset_at(&paris, 1774746000) == 7200);
+    CHECK(zone_offset_at(&paris, 1792889999) == 7200); /* 2026-10-25 00:59:59Z */
+    CHECK(zone_offset_at(&paris, 1792890000) == 3600);
+    /* Sydney, over New Year: first Sundays of October and April, 16:00Z the day before */
+    TIME_ZONE_INFORMATION sydney = {.Bias = -600, .DaylightBias = -60};
+    sydney.DaylightDate = (SYSTEMTIME){.wMonth = 10, .wDay = 1, .wHour = 2};
+    sydney.StandardDate = (SYSTEMTIME){.wMonth = 4, .wDay = 1, .wHour = 3};
+    CHECK(zone_offset_at(&sydney, 1768478400) == 39600);
+    CHECK(zone_offset_at(&sydney, 1784116800) == 36000);
+    CHECK(zone_offset_at(&sydney, 1775318399) == 39600); /* 2026-04-04 15:59:59Z */
+    CHECK(zone_offset_at(&sydney, 1775318400) == 36000);
+    CHECK(zone_offset_at(&sydney, 1791043199) == 36000); /* 2026-10-03 15:59:59Z */
+    CHECK(zone_offset_at(&sydney, 1791043200) == 39600);
+    /* No daylight time; and the ends of script's dates */
+    TIME_ZONE_INFORMATION india = {.Bias = -330};
+    CHECK(zone_offset_at(&india, 1784116800) == 19800);
+    static const int64_t ends[] = {-8640000000000, 8640000000000};
+    for (int i = 0; i < 2; i++) {
+        int32_t o = zone_offset_at(&la, ends[i]);
+        CHECK(o == -28800 || o == -25200);
+    }
 }
 
 /* ---- Text and paths ---- */
@@ -1016,6 +1059,7 @@ int main(int argc, char **argv)
         return 1;
     }
     test_clocks();
+    test_zones();
     test_text();
     test_files();
     test_entropy();
