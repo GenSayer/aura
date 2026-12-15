@@ -17,8 +17,10 @@
 #   AURA_AMD64    the AMD64 toolchain (default comp/x64)
 #   AURA_ARM64    the ARM64 toolchain (default comp/arm64; the arm and
 #                 ia64 builds take its Windows headers too)
-#   AURA_WIN32_CRT  x86 only: crtdll (default), msvcrt or ucrt; any but
-#                 crtdll names the zip Aura-VERSION-win32-x86-CRT.zip
+#   AURA_WIN32_CRT  the C runtime: on x86 crtdll (default), msvcrt or ucrt;
+#                 on amd64 msvcrt (default) or ucrt; on arm64 ucrt
+#                 (default) or msvcrt. Any but the default names the zip
+#                 Aura-VERSION-win32-ARCH-CRT.zip
 #   AURA_ALPHA_EV4  alpha only: 1 builds for the 21064 with Clang release
 #                 20261215.1 (cmake/winnt-alpha.toolchain.cmake) and names
 #                 the zip Aura-VERSION-win32-alpha-ev4.zip
@@ -37,10 +39,16 @@ case $arch in
     amd64 | ia64 | arm | arm64) tc=cmake/win32-$arch.toolchain.cmake ;;
     *) echo "usage: $0 [x86|amd64|ia64|alpha|mips|ppc|arm|arm64] [OUTDIR]" >&2; exit 2 ;;
 esac
-crt=${AURA_WIN32_CRT:-crtdll}
+case $arch in
+    x86) defcrt=crtdll ;;
+    amd64) defcrt=msvcrt ;;
+    arm64) defcrt=ucrt ;;
+    *) defcrt= ;;
+esac
+crt=${AURA_WIN32_CRT:-$defcrt}
 name=$arch
-if [ "$arch" = x86 ] && [ "$crt" != crtdll ]; then
-    name=x86-$crt
+if [ -n "$defcrt" ] && [ "$crt" != "$defcrt" ]; then
+    name=$arch-$crt
     build=${BUILD_DIR:-build/package-win32-$name}
 fi
 if [ "$arch" = alpha ] && [ "${AURA_ALPHA_EV4:-0}" = 1 ]; then

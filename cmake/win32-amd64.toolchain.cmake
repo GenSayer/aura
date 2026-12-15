@@ -1,7 +1,9 @@
 # The Win32 port for 64-bit Windows on AMD64 (x64) processors, Windows XP
 # x64 Edition and later (docs/win32.md, "To build for AMD64"): MinGW-w64
-# GCC in comp/x64 (x86_64-w64-mingw32), linking msvcrt.dll, which every
-# 64-bit Windows has.
+# GCC in comp/x64 (x86_64-w64-mingw32). AURA_WIN32_CRT picks the C runtime
+# (docs/win32.md, "The C runtime"): msvcrt (the default: msvcrt.dll, which
+# every 64-bit Windows has) or ucrt (Windows 10, or Vista to 8.1 with the
+# Universal C Runtime update).
 #
 # To configure: cmake -S . -B build/win32-amd64 -G "MinGW Makefiles"
 #     -DCMAKE_TOOLCHAIN_FILE=cmake/win32-amd64.toolchain.cmake
@@ -37,6 +39,19 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 # C99 snprintf and printf from libmingwex, as for x86. The headers at
 # XP x64's level: with Vista's, Mbed TLS calls ws2_32's inet_pton, and
 # Aura links Winsock 1 (wsock32).
-set(CMAKE_C_FLAGS_INIT "-march=x86-64 -D__USE_MINGW_ANSI_STDIO=1 -D_WIN32_WINNT=0x0502")
+if(NOT AURA_WIN32_CRT)
+    set(AURA_WIN32_CRT msvcrt)
+endif()
+set(AURA_WIN32_CRT "${AURA_WIN32_CRT}" CACHE STRING "C runtime DLL: msvcrt or ucrt")
+set_property(CACHE AURA_WIN32_CRT PROPERTY STRINGS msvcrt ucrt)
+if(NOT AURA_WIN32_CRT MATCHES "^(msvcrt|ucrt)$")
+    message(FATAL_ERROR "AURA_WIN32_CRT must be msvcrt or ucrt, not ${AURA_WIN32_CRT}")
+endif()
+set(CMAKE_TRY_COMPILE_PLATFORM_VARIABLES AURA_WIN32_CRT)
+set(_aura_crt)
+if(AURA_WIN32_CRT STREQUAL "ucrt")
+    set(_aura_crt " -mcrtdll=ucrt")
+endif()
+set(CMAKE_C_FLAGS_INIT "-march=x86-64 -D__USE_MINGW_ANSI_STDIO=1 -D_WIN32_WINNT=0x0502${_aura_crt}")
 set(CMAKE_EXE_LINKER_FLAGS_INIT
-    "-static-libgcc -Wl,--major-os-version,5 -Wl,--minor-os-version,2 -Wl,--major-subsystem-version,5 -Wl,--minor-subsystem-version,2 -Wl,--dynamicbase -Wl,--high-entropy-va -Wl,--nxcompat")
+    "-static-libgcc${_aura_crt} -Wl,--major-os-version,5 -Wl,--minor-os-version,2 -Wl,--major-subsystem-version,5 -Wl,--minor-subsystem-version,2 -Wl,--dynamicbase -Wl,--high-entropy-va -Wl,--nxcompat")

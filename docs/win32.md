@@ -112,8 +112,19 @@ configure:
   The other two compile alike.
 - The import check leaves out the chosen DLL and checks the rest.
 - Both were only started on Windows 11 and shown a web page (2026-12-14).
-- `tools/package-win32.sh x86` takes `AURA_WIN32_CRT` too, and names the
-  zip `Aura-VERSION-win32-x86-msvcrt.zip` or `...-x86-ucrt.zip`.
+- `tools/package-win32.sh` takes `AURA_WIN32_CRT` too. Any runtime but the
+  default adds its name to the zip's, as in
+  `Aura-VERSION-win32-x86-msvcrt.zip`.
+
+AMD64 and ARM64 take `AURA_WIN32_CRT` as well, with two choices:
+
+| Build | `msvcrt` | `ucrt` |
+|---|---|---|
+| AMD64 | the default; `msvcrt.dll`, in every 64-bit Windows | Windows 10, or Vista to 8.1 with the update |
+| ARM64 | `msvcrt.dll` (`-mcrtdll=msvcrt-os`) | the default; built into Windows 10 and 11 |
+
+The ARM64 toolchain's own `libmsvcrt.a` imports the Universal C Runtime,
+so its `msvcrt` build links `libmsvcrt-os.a` instead.
 
 - `-D__USE_MINGW_ANSI_STDIO=1` takes `snprintf` and its relatives from
   `libmingwex`. The old runtime's `_snprintf` does not terminate a string

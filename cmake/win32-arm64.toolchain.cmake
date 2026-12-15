@@ -1,6 +1,9 @@
 # The Win32 port for Windows 10 and 11 on ARM64 (docs/win32.md, "To build
-# for ARM"): MinGW-w64 GCC in comp/arm64 (aarch64-w64-mingw32), linking
-# msvcrt.dll, which every Windows on ARM has.
+# for ARM"): MinGW-w64 GCC in comp/arm64 (aarch64-w64-mingw32).
+# AURA_WIN32_CRT picks the C runtime (docs/win32.md, "The C runtime"): ucrt
+# (the default, the Universal C Runtime, api-ms-win-crt-*, which Windows 10
+# and 11 have built in; this toolchain's own default) or msvcrt
+# (msvcrt.dll, which every Windows on ARM has too).
 #
 # To configure: cmake -S . -B build/win32-arm64 -G "MinGW Makefiles"
 #     -DCMAKE_TOOLCHAIN_FILE=cmake/win32-arm64.toolchain.cmake
@@ -10,9 +13,7 @@
 # comp/x64/bin/gcc.exe, else cc on the PATH). Unlike the x86 build, the
 # image keeps the linker's ASLR and NX marks, and its OS and subsystem
 # version is 6.2, the lowest Windows on ARM takes; there is no import
-# check (every call Aura makes is in Windows 10). This toolchain's msvcrt
-# import library is the Universal C Runtime (api-ms-win-crt-*), which
-# Windows 10 and 11 have built in.
+# check (every call Aura makes is in Windows 10).
 set(CMAKE_SYSTEM_NAME Windows)
 set(CMAKE_SYSTEM_PROCESSOR aarch64)
 set(CMAKE_SYSTEM_VERSION 10.0)
@@ -41,6 +42,20 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 # The headers at Windows XP's level: with Vista's, Mbed TLS calls ws2_32's
 # inet_pton, and Aura links Winsock 1 (wsock32), as on x86. The headers
 # mark callbacks __stdcall, which means nothing on ARM64: no warning.
-set(CMAKE_C_FLAGS_INIT "-D__USE_MINGW_ANSI_STDIO=1 -D_WIN32_WINNT=0x0501 -ffp-contract=off -Wno-attributes")
+if(NOT AURA_WIN32_CRT)
+    set(AURA_WIN32_CRT ucrt)
+endif()
+set(AURA_WIN32_CRT "${AURA_WIN32_CRT}" CACHE STRING "C runtime DLL: ucrt or msvcrt")
+set_property(CACHE AURA_WIN32_CRT PROPERTY STRINGS ucrt msvcrt)
+if(NOT AURA_WIN32_CRT MATCHES "^(msvcrt|ucrt)$")
+    message(FATAL_ERROR "AURA_WIN32_CRT must be ucrt or msvcrt, not ${AURA_WIN32_CRT}")
+endif()
+set(CMAKE_TRY_COMPILE_PLATFORM_VARIABLES AURA_WIN32_CRT)
+# The toolchain's plain msvcrt library is the UCRT; msvcrt-os is msvcrt.dll.
+set(_aura_crt)
+if(AURA_WIN32_CRT STREQUAL "msvcrt")
+    set(_aura_crt " -mcrtdll=msvcrt-os")
+endif()
+set(CMAKE_C_FLAGS_INIT "-D__USE_MINGW_ANSI_STDIO=1 -D_WIN32_WINNT=0x0501 -ffp-contract=off -Wno-attributes${_aura_crt}")
 set(CMAKE_EXE_LINKER_FLAGS_INIT
-    "-static-libgcc -Wl,--major-os-version,6 -Wl,--minor-os-version,2 -Wl,--major-subsystem-version,6 -Wl,--minor-subsystem-version,2")
+    "-static-libgcc${_aura_crt} -Wl,--major-os-version,6 -Wl,--minor-os-version,2 -Wl,--major-subsystem-version,6 -Wl,--minor-subsystem-version,2")
