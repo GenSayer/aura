@@ -7,11 +7,16 @@ Use an unzip program that keeps long file names.
 The x86 version needs a Pentium and Windows 95, Windows NT 3.51 (Service
 Pack 5) or any later Windows. The AMD64 version needs a 64-bit Windows,
 XP or later, on an AMD or Intel processor. The Alpha, MIPS and PowerPC
-versions need Windows NT 4.0. The ARM version needs Windows RT 8.1 or
+versions need Windows NT 4.0; the Alpha version needs a 21264 processor,
+while one named alpha-ev4 runs on every Alpha. The ARM version needs Windows RT 8.1 or
 Windows 10 on 32-bit ARM; Windows RT runs only signed desktop programs
 unless it has been unlocked, and Windows 11 24H2 and later run no 32-bit
 ARM programs.
-The ARM64 version needs Windows 10 or 11 on ARM64.
+The ARM64 version needs Windows 10 or 11 on ARM64. The IA-64 version needs
+a 64-bit Windows for Itanium: Windows XP 64-Bit Edition, Windows Server
+2003 or Windows Server 2008.
+An x86 version named msvcrt needs Windows 98, NT 4.0 or later; one named
+ucrt needs Windows 10, or Vista to 8.1 with the Universal C Runtime.
 
 Where Windows has a folder for application data, bookmarks, history and
 settings are kept in Aura there; otherwise in Profile, beside Aura.exe.

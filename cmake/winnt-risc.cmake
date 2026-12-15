@@ -68,14 +68,7 @@ set(AURA_NT_CRT "${_aura_root}/src/platform/win32/nt_crt")
 # is hidden and __GNUC__ given, so that the engine, QuickJS-ng and Mbed TLS
 # take the paths they take with GCC; the wrapper windows.h brings _MSC_VER
 # back for the SDK's headers alone. No fused multiply-add: results must not
-# differ from the other ports'. The floor family is kept as plain calls,
-# because this Clang cannot lower the builtins for Alpha.
-set(_aura_nobuiltin)
-foreach(f floor floorf ceil ceilf trunc truncf round roundf rint rintf nearbyint nearbyintf
-          fmin fminf fmax fmaxf fma fmaf log10 log10f log2 log2f log logf exp expf exp2 exp2f pow powf
-          sin sinf cos cosf fmod fmodf)
-    string(APPEND _aura_nobuiltin " -fno-builtin-${f}")
-endforeach()
+# differ from the other ports'.
 set(CMAKE_C_FLAGS_INIT
-    "${AURA_NT_FLAGS} -nostdlibinc -isystem \"${AURA_NT_CRT}/include\" -isystem \"${AURA_NT_INCLUDE}\" -fgnuc-version=4.2.1 -U_MSC_VER -D_WIN32_WINNT=${AURA_NT_WINNT} -ffp-contract=off -fno-stack-protector${_aura_nobuiltin}")
+    "${AURA_NT_FLAGS} -nostdlibinc -isystem \"${AURA_NT_CRT}/include\" -isystem \"${AURA_NT_INCLUDE}\" -fgnuc-version=4.2.1 -U_MSC_VER -D_WIN32_WINNT=${AURA_NT_WINNT} -ffp-contract=off -fno-stack-protector")
 set(CMAKE_USER_MAKE_RULES_OVERRIDE_C "${CMAKE_CURRENT_LIST_DIR}/winnt-risc-rules.cmake")

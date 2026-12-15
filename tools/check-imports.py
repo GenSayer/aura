@@ -3,7 +3,7 @@
 (docs/win32.md, "To check imports").
 
     tools/check-imports.py [--refs DIR[=LABEL]]... [--objdump OBJDUMP]
-                           [--ordinals DLL] EXE
+                           [--ordinals DLL] [--skip PATTERN]... EXE
     tools/check-imports.py --exports DLL > refs/imports/NAME.txt
 
 The first form reads EXE's import table and fails (exit 1) on:
@@ -15,12 +15,16 @@ The first form reads EXE's import table and fails (exit 1) on:
   - with --objdump, an instruction a Pentium (P5) lacks: cmov, fcomi,
     fucomi, MMX, SSE and later, rdtsc, cpuid and the like.
 Every import must be in every --refs folder (one per minimum system).
+--skip leaves out the DLLs whose names (lower case, no .dll) match a
+pattern with * and ?: the C runtime of a build for newer systems
+(AURA_WIN32_CRT msvcrt or ucrt), which NT 3.51 lacks.
 The default is refs/imports, labelled "NT 3.51 SP5".
 
 The second form prints a DLL's named exports in the format of the lists
 in refs/imports: "[ordinal] Name (0xRVA) <0>", with " ->DLL.Name" before
 "<0>" for a forwarder.
 """
+import fnmatch
 import os
 import re
 import struct
@@ -196,19 +200,22 @@ def scan_instructions(objdump, exe):
     return bad
 
 
-def check(exe, refsets, objdump, ordinals=()):
+def check(exe, refsets, objdump, ordinals=(), skip=()):
     pe = PE(exe)
     prog = "check-imports"
     errors = []
     imports = pe.imports()
     if not imports:
         errors.append("no imports found; is this the linked executable?")
-    counts = {}
+    counts, skipped = {}, set()
     for dll, name, ordinal in imports:
         key = dll.lower()
         if key.endswith(".dll"):
             key = key[:-4]
         counts[dll.upper()] = counts.get(dll.upper(), 0) + 1
+        if any(fnmatch.fnmatchcase(key, p) for p in skip):
+            skipped.add(dll.upper()[:-4] if dll.upper().endswith(".DLL") else dll.upper())
+            continue
         what = "%s!%s" % (dll, name if name is not None else "#%d" % ordinal)
         if name is None and key in ordinals:
             for folder, label, refs in refsets:
@@ -241,18 +248,19 @@ def check(exe, refsets, objdump, ordinals=()):
         print("%s: %s: FAILED, %d problem%s (docs/win32.md, \"To check imports\")"
               % (prog, base, len(errors), "" if len(errors) == 1 else "s"), file=sys.stderr)
         return 1
-    print("%s: %s: %d imports (%s), all in %s%s" % (
+    print("%s: %s: %d imports (%s), all in %s%s%s" % (
         prog, base, len(imports), summary, " and ".join(l for _, l, _ in refsets),
+        " but %s, not checked" % ", ".join(sorted(skipped)) if skipped else "",
         "; no instruction a Pentium lacks" if objdump else ""))
     return 0
 
 
 def main(argv):
-    refsets, objdump, exports, ordinals, args = [], None, None, set(), []
+    refsets, objdump, exports, ordinals, skip, args = [], None, None, set(), [], []
     i = 0
     while i < len(argv):
         a = argv[i]
-        if a in ("--refs", "--objdump", "--exports", "--ordinals") and i + 1 < len(argv):
+        if a in ("--refs", "--objdump", "--exports", "--ordinals", "--skip") and i + 1 < len(argv):
             v = argv[i + 1]
             i += 2
             if a == "--refs":
@@ -262,6 +270,8 @@ def main(argv):
                 objdump = v
             elif a == "--ordinals":
                 ordinals.add(v.lower())
+            elif a == "--skip":
+                skip.append(v.lower())
             else:
                 exports = v
         elif a in ("-h", "--help"):
@@ -281,7 +291,7 @@ def main(argv):
         if not refsets:
             refsets = [DEFAULT_REFS]
         loaded = [(folder, label, load_refs(folder)) for folder, label in refsets]
-        return check(args[0], loaded, objdump, ordinals)
+        return check(args[0], loaded, objdump, ordinals, skip)
     except (OSError, ValueError, RuntimeError, struct.error) as e:
         print("check-imports: %s: %s" % (exports or (args[0] if args else "?"), e), file=sys.stderr)
         return 1

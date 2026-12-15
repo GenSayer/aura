@@ -1,4 +1,5 @@
-/* C99 <time.h>; see _nt_crt.h. time_t is 32 bits, as crtdll's. */
+/* C99 <time.h>; see _nt_crt.h. time_t is 32 bits, as crtdll's, and 64 on
+ * 64-bit Windows, as msvcrt.dll's there. */
 #ifndef _INC_TIME
 #define _INC_TIME
 #include <_nt_crt.h>

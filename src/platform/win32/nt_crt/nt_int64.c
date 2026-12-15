@@ -1,7 +1,7 @@
-/* The 64-bit arithmetic Clang calls functions for on MIPS and PowerPC,
- * under the names it expects (its own library of them, compiler-rt, is
- * not built for these systems). Alpha divides 64-bit integers with
- * crtdll's _Ots functions (crtdll-alpha.def).
+/* The 64-bit arithmetic Clang calls functions for on PowerPC, under the
+ * names it expects (its own library of them, compiler-rt, is not built for
+ * these systems). Alpha and MIPS call crtdll's own under Microsoft's names
+ * (crtdll-alpha.def, crtdll-mips.def).
  *
  * Nothing here may use / or % on 64-bit values, or convert between them
  * and floating point: that would call these functions again. */

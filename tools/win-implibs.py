@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 """Make import libraries of Windows DLLs for a processor that has no
-toolchain of its own here (the 32-bit ARM build, docs/win32.md "To build
-for ARM").
+toolchain of its own here (the 32-bit ARM and Itanium builds, docs/win32.md
+"To build for ARM" and "To build for Itanium").
 
 The names a DLL exports are read from another toolchain's MinGW-w64 import
 library of it (llvm-nm lists its __imp_ symbols), written to a .def file
-and turned into an import library for the machine with llvm-dlltool.
-The same names are exported by the DLL on every processor Windows runs on.
+and turned into an import library for the machine with llvm-dlltool, or
+with llvm-lib (--lib) for IA-64, which llvm-dlltool does not know. The
+same names are exported by the DLL on every processor Windows runs on.
 
 With --crt, it also makes msvcrt.lib from src/platform/win32/nt_crt's
 crtdll.def: the same functions from msvcrt.dll, less those nt_crt makes
-itself on ARM, with C's time functions taken from the 32-bit ones
-(_time32 and its family), since nt_crt's time_t is 32 bits.
+itself, with C's time functions taken from the ones of nt_crt's time_t:
+on ARM the 32-bit ones (_time32 and its family); on IA-64 the 64-bit ones
+(_time64), since msvcrt.dll there has no 32-bit ones.
 
 Usage:
   tools/win-implibs.py --nm LLVM-NM --dlltool LLVM-DLLTOOL --machine arm
-      --from DIR --out DIR [--crt crtdll.def] NAME...
+      [--lib LLVM-LIB] --from DIR --out DIR [--crt crtdll.def] NAME...
 """
 
 import argparse
@@ -23,12 +25,21 @@ import os
 import subprocess
 import sys
 
-# What crtdll.def names that msvcrt.dll on ARM lacks or names otherwise.
-CRT_DROP = {"__GetMainArgs", "_assert", "atexit"}
-CRT_ADD = ["__getmainargs", "_onexit", "_wassert"]
-CRT_RENAME = {"time": "_time32", "localtime": "_localtime32",
-              "gmtime": "_gmtime32", "mktime": "_mktime32",
-              "difftime": "_difftime32"}
+# What crtdll.def names that msvcrt.dll lacks or names otherwise, by
+# machine. nt_crt.c makes what is dropped and not added: atexit and
+# _assert on ARM, difftime on IA-64 (the msvcrt.dll of Windows Server 2003
+# for Itanium has no _wassert, but atexit and _assert).
+CRT_DROP = {"__GetMainArgs"}
+CRT_ADD = ["__getmainargs"]
+CRT_DROP_MACHINE = {"arm": {"_assert", "atexit"}, "ia64": {"difftime"}}
+CRT_ADD_MACHINE = {"arm": ["_onexit", "_wassert"]}
+CRT_RENAME = {
+    "arm": {"time": "_time32", "localtime": "_localtime32",
+            "gmtime": "_gmtime32", "mktime": "_mktime32",
+            "difftime": "_difftime32"},
+    "ia64": {"time": "_time64", "localtime": "_localtime64",
+             "gmtime": "_gmtime64", "mktime": "_mktime64"},
+}
 
 
 def exports(nm, lib):
@@ -42,15 +53,20 @@ def exports(nm, lib):
     return sorted(names)
 
 
-def make(dlltool, machine, dll, lines, out):
+def make(tool, machine, dll, lines, out):
     base = os.path.splitext(dll)[0].lower()
     deffile = os.path.join(out, base + ".def")
     with open(deffile, "w", newline="\n") as f:
         f.write("LIBRARY %s\nEXPORTS\n" % dll)
         for line in lines:
             f.write("    %s\n" % line)
-    subprocess.run([dlltool, "-m", machine, "-d", deffile,
-                    "-l", os.path.join(out, base + ".lib")], check=True)
+    lib = os.path.join(out, base + ".lib")
+    if tool[0] == "lib":
+        subprocess.run([tool[1], "/nologo", "/machine:" + machine,
+                        "/def:" + deffile, "/out:" + lib], check=True)
+    else:
+        subprocess.run([tool[1], "-m", machine, "-d", deffile, "-l", lib],
+                       check=True)
 
 
 def main():
@@ -58,17 +74,21 @@ def main():
     ap.add_argument("--nm", required=True)
     ap.add_argument("--dlltool", required=True)
     ap.add_argument("--machine", required=True)
+    ap.add_argument("--lib")
     ap.add_argument("--from", dest="src", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--crt")
     ap.add_argument("names", nargs="*")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    tool = ("lib", a.lib) if a.lib else ("dlltool", a.dlltool)
+    rename = CRT_RENAME.get(a.machine, {})
+    drop = CRT_DROP | CRT_DROP_MACHINE.get(a.machine, set())
     for name in a.names:
         lib = os.path.join(a.src, "lib%s.a" % name)
         if not os.path.exists(lib):
             sys.exit("no %s" % lib)
-        make(a.dlltool, a.machine, name.upper() + ".dll", exports(a.nm, lib),
+        make(tool, a.machine, name.upper() + ".dll", exports(a.nm, lib),
              a.out)
     if a.crt:
         lines = []
@@ -76,16 +96,16 @@ def main():
             body = f.read().split("EXPORTS", 1)[1]
         for line in body.split("\n"):
             w = line.split(";", 1)[0].split()
-            if not w or w[0] in CRT_DROP:
+            if not w or w[0] in drop:
                 continue
             name = w[0]
             rest = " ".join(w[1:])
-            if name in CRT_RENAME:
-                lines.append("%s == %s" % (name, CRT_RENAME[name]))
+            if name in rename:
+                lines.append("%s == %s" % (name, rename[name]))
             else:
                 lines.append((name + " " + rest).strip())
-        lines += CRT_ADD
-        make(a.dlltool, a.machine, "msvcrt.dll", lines, a.out)
+        lines += CRT_ADD + CRT_ADD_MACHINE.get(a.machine, [])
+        make(tool, a.machine, "msvcrt.dll", lines, a.out)
 
 
 if __name__ == "__main__":

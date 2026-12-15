@@ -6,7 +6,8 @@
 #define AU_NT_WINDOWS_H
 #include <_nt_crt.h>
 #ifdef AU_NT_MINGW_HEADERS
-/* The ARM build (cmake/win32-arm.toolchain.cmake): MinGW-w64's headers,
+/* The ARM and IA-64 builds (cmake/win32-arm.toolchain.cmake,
+ * cmake/win32-ia64.toolchain.cmake): MinGW-w64's headers,
  * which take GNU C as it is and need none of what follows. */
 #ifndef STRICT
 #define STRICT

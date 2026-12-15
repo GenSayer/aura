@@ -10,5 +10,6 @@ int _open(const char *path, int flags, ...);
 int _read(int fd, void *buf, unsigned n);
 int _unlink(const char *path);
 int _write(int fd, const void *buf, unsigned n);
-long _get_osfhandle(int fd);
+#include <stdint.h>
+intptr_t _get_osfhandle(int fd);
 #endif

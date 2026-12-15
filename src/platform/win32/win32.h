@@ -53,11 +53,11 @@
 #include "net/transfer.h"
 #include "platform/platform.h"
 
-#ifdef __alpha__
-/* NT on Alpha wants a 32-bit argument sign-extended in its register. Our
- * Clang zero-extends pointers, so the root keys (0x80000000 and up)
- * arrived as other numbers and each call on them failed with
- * ERROR_INVALID_HANDLE. An integer argument is passed right
+#if defined(__alpha__) && defined(AU_NT_ALPHA_OLD_CLANG)
+/* NT on Alpha wants a 32-bit argument sign-extended in its register. The
+ * Clang before release 20261215.1 zero-extends pointers, so the root keys
+ * (0x80000000 and up) arrived as other numbers and each call on them
+ * failed with ERROR_INVALID_HANDLE. An integer argument is passed right
  * (docs/win32.md, "To build for NT on RISC"). */
 static inline LONG au_win_reg_open(LONG k, LPCSTR sub, DWORD opt, REGSAM sam, PHKEY out)
 {

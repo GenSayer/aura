@@ -8,7 +8,11 @@
 #include <stddef.h>
 #ifndef _TIME_T_DEFINED
 #define _TIME_T_DEFINED
+#ifdef _WIN64
+typedef long long time_t; /* msvcrt.dll's on 64-bit Windows (IA-64) */
+#else
 typedef long time_t;
+#endif
 #endif
 #ifndef _WCTYPE_T_DEFINED
 #define _WCTYPE_T_DEFINED

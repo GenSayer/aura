@@ -120,6 +120,7 @@ static void ua_platform(char *out, size_t cap, const OSVERSIONINFOA *v, unsigned
     case 2: cpu = "; Alpha"; break;
     case 3: cpu = "; PPC"; break;
     case 5: cpu = "; ARM"; break;
+    case 6: cpu = "; Win64; IA64"; break;
     case 9: cpu = "; Win64; x64"; break;
     case 12: cpu = "; ARM64"; break;
     default: break;
@@ -174,6 +175,7 @@ void au_win_sysinfo(AuSysInfo *s)
     case 2: cpu = "Alpha"; break;
     case 3: cpu = "PowerPC"; break;
     case 5: cpu = "ARM"; break;
+    case 6: cpu = "Itanium"; break;
     case 9: cpu = "x64"; break;
     case 12: cpu = "ARM64"; break;
     default: cpu = "unknown"; break;

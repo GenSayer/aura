@@ -2,16 +2,21 @@
 # RISC"): import libraries for crtdll.dll, and the C99 functions it lacks.
 set(AURA_NT_MACHINE ${CMAKE_SYSTEM_PROCESSOR})
 set(AURA_NT_DEFS crtdll)
-# ARM (cmake/win32-arm.toolchain.cmake): msvcrt.dll, and import libraries
-# of the system's DLLs made now from the ARM64 toolchain's lists
+# ARM and IA-64 (cmake/win32-arm.toolchain.cmake,
+# cmake/win32-ia64.toolchain.cmake): msvcrt.dll, and import libraries of
+# the system's DLLs made now from the ARM64 toolchain's lists
 # (tools/win-implibs.py), in AURA_NT_LIBDIR, where the link looks.
 if(AURA_NT_CRT_DLL STREQUAL "msvcrt")
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    set(_aura_implib_tool)
+    if(AURA_NT_ARCH STREQUAL "ia64")
+        set(_aura_implib_tool --lib ${AURA_NT_LIB})
+    endif()
     get_filename_component(_aura_mingw_lib "${AURA_NT_INCLUDE}/../lib" ABSOLUTE)
     execute_process(
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/win-implibs.py
             --nm ${AURA_NT_LLVM}/bin/llvm-nm.exe --dlltool ${AURA_NT_LLVM}/bin/llvm-dlltool.exe
-            --machine ${AURA_NT_ARCH} --from ${_aura_mingw_lib} --out ${AURA_NT_LIBDIR}
+            --machine ${AURA_NT_ARCH} ${_aura_implib_tool} --from ${_aura_mingw_lib} --out ${AURA_NT_LIBDIR}
             --crt ${CMAKE_CURRENT_SOURCE_DIR}/crtdll.def
             kernel32 user32 gdi32 advapi32 comctl32 comdlg32 shell32 wsock32
         RESULT_VARIABLE _aura_implibs)
@@ -21,8 +26,8 @@ if(AURA_NT_CRT_DLL STREQUAL "msvcrt")
     set(AURA_NT_DEFS)
     set(AURA_NT_IMPORT_LIBS ${AURA_NT_LIBDIR}/msvcrt.lib)
 endif()
-if(AURA_NT_ARCH STREQUAL "alpha")
-    list(APPEND AURA_NT_DEFS crtdll-alpha)
+if(AURA_NT_ARCH STREQUAL "alpha" OR AURA_NT_ARCH STREQUAL "mips")
+    list(APPEND AURA_NT_DEFS crtdll-${AURA_NT_ARCH})
 endif()
 if(NOT AURA_NT_CRT_DLL STREQUAL "msvcrt")
     set(AURA_NT_IMPORT_LIBS)
@@ -39,8 +44,8 @@ endforeach()
 add_custom_target(aura_nt_import_libs DEPENDS ${AURA_NT_IMPORT_LIBS})
 
 add_library(nt_crt STATIC nt_crt.c nt_math.c nt_int64.c nt_start_con.c nt_start_win.c)
-if(AURA_NT_ARCH STREQUAL "arm")
-    target_sources(nt_crt PRIVATE nt_arm.c)
+if(AURA_NT_ARCH STREQUAL "arm" OR AURA_NT_ARCH STREQUAL "ia64")
+    target_sources(nt_crt PRIVATE nt_${AURA_NT_ARCH}.c)
 endif()
 add_dependencies(nt_crt aura_nt_import_libs)
 # Nothing here may turn into a call to itself.

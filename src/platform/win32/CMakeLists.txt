@@ -95,7 +95,8 @@ target_compile_definitions(Aura PRIVATE
     # The shell's blocks live as long as the program (src/core/core.h, "Zones").
     AU_HEAP_ZONE=1)
 
-# NT on Alpha, MIPS and PowerPC: the C runtime of those builds, linked by
+# NT on Alpha, MIPS and PowerPC, 32-bit ARM and IA-64: the C runtime of
+# those builds, linked by
 # everything through QuickJS-ng's "m".
 if(AURA_NT_RISC)
     add_subdirectory(nt_crt)
@@ -105,22 +106,48 @@ endif()
 # The import check (docs/win32.md, "To check imports"): after each link of
 # the x86 build, fail if Aura.exe imports a function NT 3.51 SP5 lacks
 # (refs/imports) or holds an instruction a Pentium lacks.
+# With another C runtime (AURA_WIN32_CRT), the rest is still checked.
 if(CMAKE_SYSTEM_PROCESSOR STREQUAL "i586")
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    set(_aura_crt_skip)
+    if(AURA_WIN32_CRT STREQUAL "msvcrt")
+        set(_aura_crt_skip --skip msvcrt)
+    elseif(AURA_WIN32_CRT STREQUAL "ucrt")
+        set(_aura_crt_skip --skip ucrtbase --skip api-ms-win-crt-*)
+    endif()
     add_custom_command(TARGET Aura POST_BUILD
         COMMAND Python3::Interpreter ${CMAKE_SOURCE_DIR}/tools/check-imports.py
             --refs "${CMAKE_SOURCE_DIR}/refs/imports=NT 3.51 SP5"
+            ${_aura_crt_skip}
             --objdump ${CMAKE_OBJDUMP} $<TARGET_FILE:Aura>
         VERBATIM)
 endif()
 # The RISC builds, against NT 3.51's lists for the processor. The 1996
 # import libraries name Winsock's functions and InitCommonControls by
 # their fixed ordinals. The ARM build has no lists: NT never ran on it.
-if(AURA_NT_RISC AND NOT AURA_NT_ARCH STREQUAL "arm")
+# IA-64 is checked against the lists of Windows XP 64-Bit Edition Version
+# 2002 SP1, the first Windows for Itanium (refs/imports/ia64).
+if(AURA_NT_ARCH STREQUAL "ia64")
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    add_custom_command(TARGET Aura POST_BUILD
+        COMMAND Python3::Interpreter ${CMAKE_SOURCE_DIR}/tools/check-imports.py
+            --refs "${CMAKE_SOURCE_DIR}/refs/imports/ia64=XP 64-Bit Edition 2002 SP1 (IA-64)"
+            $<TARGET_FILE:Aura>
+        VERBATIM)
+elseif(AURA_NT_RISC AND NOT AURA_NT_ARCH STREQUAL "arm")
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     add_custom_command(TARGET Aura POST_BUILD
         COMMAND Python3::Interpreter ${CMAKE_SOURCE_DIR}/tools/check-imports.py
             --refs "${CMAKE_SOURCE_DIR}/refs/imports/${AURA_NT_ARCH}=NT 3.51 (${AURA_NT_ARCH})"
             --ordinals wsock32 --ordinals comctl32 $<TARGET_FILE:Aura>
+        VERBATIM)
+endif()
+
+# The EV4 Alpha build is checked for byte and word stores that Clang
+# release 20261215.1 can lose (cmake/winnt-alpha.toolchain.cmake).
+if(AURA_NT_ARCH STREQUAL "alpha" AND AURA_NT_ALPHA_EV4)
+    add_custom_command(TARGET Aura POST_BUILD
+        COMMAND Python3::Interpreter ${CMAKE_SOURCE_DIR}/tools/check-alpha-rmw.py
+            --objdump "${AURA_NT_LLVM}/bin/llvm-objdump.exe" $<TARGET_FILE:Aura>
         VERBATIM)
 endif()

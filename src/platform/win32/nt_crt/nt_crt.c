@@ -498,7 +498,15 @@ int gettimeofday(struct timeval *tv, void *zone) {
     return 0;
 }
 
-#ifdef AU_NT_MSVCRT
+#if defined(AU_NT_MSVCRT) && defined(_WIN64)
+/* IA-64: difftime for nt_crt's 64-bit time_t (tools/win-implibs.py). */
+double difftime(time_t a, time_t b)
+{
+    return (double)(a - b);
+}
+#endif
+
+#if defined(AU_NT_MSVCRT) && defined(__arm__)
 /* msvcrt.dll on ARM exports neither atexit nor _assert (the ARM build,
  * docs/win32.md "To build for ARM"). */
 typedef int(__cdecl *AuNtOnexit)(void);

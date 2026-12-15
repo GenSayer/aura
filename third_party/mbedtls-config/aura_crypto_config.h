@@ -108,9 +108,10 @@
 /* Implementation choices. Do not enable
  * MBEDTLS_ECDH_VARIANT_EVEREST_ENABLED: on big-endian PowerPC its X25519
  * gave wrong shared secrets (docs/tls13-feasibility.md). */
-#if defined(_WIN32) && defined(__alpha__)
-/* Windows NT on Alpha: that Clang has neither inline assembly nor a
- * 128-bit type (docs/win32.md, "To build for NT on RISC"). */
+#if defined(_WIN32) && (defined(__alpha__) || defined(__ia64__))
+/* Windows NT on Alpha and IA-64: no assembly for Mbed TLS, and no library
+ * that divides 128-bit integers (docs/win32.md, "To build for NT on RISC",
+ * "To build for Itanium"). */
 #define MBEDTLS_NO_UDBL_DIVISION
 #else
 #define MBEDTLS_HAVE_ASM
