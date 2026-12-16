@@ -2,9 +2,9 @@
 
 # Aura
 
-[![CI](https://github.com/matjam/aura/actions/workflows/ci.yml/badge.svg)](https://github.com/matjam/aura/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/matjam/aura)](https://github.com/matjam/aura/releases)
-[![License: MIT](https://img.shields.io/github/license/matjam/aura)](LICENSE)
+[![CI](https://github.com/gensayer/aura/actions/workflows/ci.yml/badge.svg)](https://github.com/gensayer/aura/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/gensayer/aura)](https://github.com/gensayer/aura/releases)
+[![License: MIT](https://img.shields.io/github/license/gensayer/aura)](LICENSE)
 
 A lightweight web browser for retro computers and legacy operating
 systems, with its engine written from scratch in portable C: HTML parser,
