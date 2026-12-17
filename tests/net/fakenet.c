@@ -109,7 +109,10 @@ static bool srv_start(FakeSock *k)
                                                                  : MBEDTLS_SSL_VERSION_TLS1_2);
     mbedtls_ssl_conf_max_tls_version(&t->conf, s->tls_max == 12 ? MBEDTLS_SSL_VERSION_TLS1_2
                                                                  : MBEDTLS_SSL_VERSION_TLS1_3);
-    if (s->alpn_http11) {
+    if (s->alpn_h2) {
+        static const char *const protos[] = {"h2", "http/1.1", NULL};
+        mbedtls_ssl_conf_alpn_protocols(&t->conf, protos);
+    } else if (s->alpn_http11) {
         static const char *const protos[] = {"http/1.1", NULL};
         mbedtls_ssl_conf_alpn_protocols(&t->conf, protos);
     }
@@ -319,6 +322,10 @@ static size_t request_len(const AuBuf *b)
 /* Takes complete requests and queues responses. */
 static void serve(FakeSock *k)
 {
+    if (k->srv->raw) {
+        k->srv->raw(k->srv->raw_ctx, k, &k->req, &k->resp, &k->close_when_drained);
+        return;
+    }
     for (;;) {
         if (k->tunnel) {
             au_buf_append(&k->srv->tunnel, k->req.data, k->req.len);

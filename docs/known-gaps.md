@@ -497,7 +497,8 @@ failing:
 ## Networking and TLS
 
 - IPv4 only on Mac OS 9.
-- No HTTP/2.
+- HTTP/2 only over TLS (no `h2c` upgrade), without server push or
+  priorities. Not on the v1 branch ([`networking.md`](networking.md#http2)).
 - No proxy auto-configuration.
 - Sites that offer only DHE, or only ciphers other than AES-GCM and
   ChaCha20-Poly1305 (CBC suites), fail with "Secure connection failed".

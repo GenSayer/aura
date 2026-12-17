@@ -58,6 +58,13 @@ typedef struct FakeServer {
      * the first connection). */
     struct FakeTlsServer *tls_state;
     bool alpn_http11; /* the server accepts the ALPN protocol "http/1.1" */
+    bool alpn_h2;     /* the server prefers "h2", then accepts "http/1.1" */
+    /* When set, the server is this function instead of its script: it
+     * gets each connection's received plaintext (in, from which it takes
+     * what it uses) and appends its answer to out. conn tells connections
+     * apart; closed asks for the connection to be closed once out drains. */
+    void (*raw)(void *ctx, const void *conn, AuBuf *in, AuBuf *out, bool *closed);
+    void *raw_ctx;
     /* RSA key exchange (TLS 1.2, no forward secrecy): 1, the server offers
      * only that, as some old servers do; 2, it offers ECDHE first and RSA
      * key exchange too; 0, ECDHE only. */

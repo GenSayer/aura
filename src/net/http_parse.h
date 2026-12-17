@@ -80,5 +80,9 @@ AuHttpParseResult au_http_parser_feed(AuHttpParser *p, const uint8_t *data, size
 AuHttpParseResult au_http_parser_eof(AuHttpParser *p);
 /* True once headers have been reported. */
 bool au_http_parser_have_headers(const AuHttpParser *p);
+/* For a response another framing delivered (HTTP/2, src/net/h2.h): the
+ * caller filled status, headers, framing and content_length; from now on
+ * au_http_parser_have_headers is true. The parser is not fed. */
+void au_http_parser_head_from_elsewhere(AuHttpParser *p);
 
 #endif

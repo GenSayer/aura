@@ -299,6 +299,62 @@ navigation failed, and reaches the page as `AuFetchInfo.cause`.
   and for certificate problems the session exception
   (`show_https_fallback` in `page_doc.c`).
 
+## HTTP/2
+
+To turn HTTP/2 off, set `au_net_config(net)->http2 = false`; every
+HTTPS connection then offers only `http/1.1`. To test HTTP/2 without
+TLS, set `http2_cleartext` (prior knowledge on plain `http:`
+connections, for the tests only: no real server expects it). To see
+which protocol a response came over, `aura-host fetch -v URL` prints
+`ALPN h2`.
+
+An HTTPS connection offers `h2` and `http/1.1` in ALPN
+(`au_tls_offer_h2`, `tls.c`) unless it carries a WebSocket (through
+a proxy too, inside the `CONNECT` tunnel). When the server picks `h2`, the connection gets an
+`AuH2` (`src/net/h2.c`, `h2.h`): a sans-I/O state machine for frames,
+flow control and HPACK. `http.c` keeps the transfer logic it has for
+HTTP/1 (redirects, authentication, the cache, content codings) and
+replaces only the bytes on the wire:
+
+- `build_request` turns the HTTP/1 header lines it builds into an
+  HTTP/2 header list (`au_h2_open`), leaving out the fields HTTP/2
+  forbids (`Host` becomes `:authority`).
+- `recv_step_h2` polls the stream's events (head, data, end, reset)
+  and feeds them to the same `handle_head`, `deliver_body` and
+  `finish` an HTTP/1 response uses.
+- Up to `AU_H2_MAX_STREAMS` (32, or fewer if the server says so)
+  transfers to one origin share the connection (`Conn.h2_users`); a
+  transfer that finds the origin's HTTP/2 handshake still running
+  waits for it instead of opening a second connection.
+- A stream the server refuses (`REFUSED_STREAM`, or past a `GOAWAY`'s
+  last stream) is retried once like a dropped keep-alive request.
+
+The server's bytes are hostile. `h2.c` checks every length, window
+and count before it acts on it:
+
+| Limit | Value | When it is broken |
+|---|---|---|
+| Frame size | 16384 (we never raise it) | connection error |
+| Header block (HEADERS + CONTINUATION) | `AU_HTTP_MAX_HEADER_BYTES` (96 KB) | connection error |
+| Decoded fields | `AU_HTTP_MAX_HEADERS` (160) and 96 KB, 32 bytes each counted as RFC 7541 does | stream error; the block is still decoded so HPACK stays in step |
+| HPACK dynamic table | 4096 bytes, 128 entries | a larger size update is an error |
+| HPACK integer | 4 continuation bytes | connection error |
+| Stream window (what we accept) | 128 KB, refilled as the page reads | stream error |
+| Connection window | 1 MB | connection error |
+| Window updates from the server | up to 2^31-1 | stream or connection error |
+
+Server push is refused (`SETTINGS_ENABLE_PUSH` 0, and a `PUSH_PROMISE`
+is a connection error). Priorities are ignored. A response is checked
+as RFC 9113 section 8 asks: lowercase names, no connection-specific
+fields, one `:status` before the other fields, `content-length`
+matching the body, trailers only at the end.
+
+To test it, `tests/net/test_h2.c` has the RFC 7541 examples, a frame
+script for every connection and stream error above, and the client
+against a scripted HTTP/2 server (`tests/net/fake_h2.c`) that is a
+`FakeServer.raw` handler. `fuzz_h2` mutates server streams
+([`fuzzing.md`](fuzzing.md)).
+
 ## The request trace
 
 Every transfer stamps the start of each phase (`au_http_trace` in

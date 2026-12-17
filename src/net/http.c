@@ -5,6 +5,7 @@
 #include "../browser/credits.h"
 #include "cache.h"
 #include "cookies.h"
+#include "h2.h"
 #include "hsts.h"
 #include "http_parse.h"
 #include "net.h"
@@ -65,6 +66,12 @@ struct Conn {
     bool session_saved;
     uint32_t id;      /* for the request log (au_http_trace) */
     AuNetAddr addr;   /* the address connected to (family 0 before DNS answers) */
+    /* HTTP/2: offered in ALPN (want_h2) and chosen by the server (h2).
+     * Such a connection is shared: owner is NULL once it is ready, and
+     * h2_users counts the transfers with a stream on it. */
+    bool want_h2;
+    AuH2 *h2;
+    int h2_users;
 };
 
 /* T_TUNNEL: a WebSocket connection after its 101 response (raw bytes). */
@@ -133,6 +140,7 @@ struct AuHttpTransfer {
     size_t delivered;     /* decoded bytes */
     AuHttpParser parser;
     bool parser_live;
+    AuH2Stream *h2s;      /* the request's stream on an HTTP/2 connection */
     bool got_bytes;       /* any response byte on this attempt */
     AuDecoder *dec[MAX_DECODERS];
     int ndec;
@@ -244,6 +252,7 @@ AuNet *au_net_new(const AuNetOps *ops)
     c->cookie_policy = AU_COOKIE_POLICY_ALL;
     c->block_third_party_cookies = true;
     c->legacy_tls = true;
+    c->http2 = true;
     c->max_per_host = 6;
     c->max_total = 16;
     c->connect_timeout_ms = 30000;
@@ -533,6 +542,7 @@ static void conn_free(Conn *c)
     if (c->sock)
         net->ops.close(net->ops.ctx, c->sock);
     au_tls_free(c->tls_engine);
+    au_h2_free(c->h2);
     au_buf_free(&c->in);
     au_buf_free(&c->out);
     if (c->proxy_parser_live)
@@ -578,6 +588,9 @@ static void conn_queue(Conn *c, const void *data, size_t n)
 {
     au_buf_append(&c->out, data, n);
 }
+
+/* In use by a transfer: its owner, or streams on an HTTP/2 connection. */
+static bool conn_busy(const Conn *c) { return c->owner || c->h2_users > 0; }
 
 static bool via_proxy(AuNet *net, bool tls, const char **ph, int *pp)
 {
@@ -788,6 +801,8 @@ static void start_tls(Conn *c)
     if (ex && !au_hsts_is_known(net->hsts, c->host, now))
         au_tls_allow_cert(c->tls_engine, ex->sha256);
     au_tls_set_pool(c->tls_engine, &net->pool);
+    if (c->want_h2)
+        au_tls_offer_h2(c->tls_engine);
     if (net->cfg.legacy_tls)
         au_tls_allow_legacy_kex(c->tls_engine);
     c->state = C_TLS;
@@ -938,6 +953,25 @@ static bool conn_io(Conn *c)
     return any;
 }
 
+/* HTTP/2: hands what the connection received to the frame parser, which
+ * sorts it into the streams, then sends its replies. */
+static bool h2_io(Conn *c)
+{
+    bool any = conn_io(c);
+    if (!c->h2 || c->state == C_DEAD)
+        return any;
+    if (conn_pending_in(c)) {
+        size_t used;
+        au_h2_feed(c->h2, (const uint8_t *)c->in.data + c->in_off, conn_pending_in(c), &used, &c->out);
+        c->in_off += used;
+        conn_compact(&c->in, &c->in_off);
+        any = true;
+    }
+    if (c->out.len > c->out_off)
+        any |= conn_io(c);
+    return any;
+}
+
 /* The connection to the cached address failed: the next lookup of the
  * host asks the resolver again (the host may have moved). */
 static void forget_address(Conn *c)
@@ -1001,8 +1035,11 @@ static bool conn_step(Conn *c)
             send_connect(c);
         else if (c->tls)
             start_tls(c);
-        else
+        else {
             c->state = C_READY;
+            if (c->want_h2 && !c->proxy && net->cfg.http2_cleartext)
+                c->h2 = au_h2_new(&c->out);
+        }
         return true;
     }
     case C_PROXY: {
@@ -1063,6 +1100,10 @@ static bool conn_step(Conn *c)
         if (au_tls_state(c->tls_engine) == AU_TLS_OPEN) {
             c->state = C_READY;
             session_keep(c);
+            AuSecurityInfo si;
+            au_tls_security(c->tls_engine, &si);
+            if (c->want_h2 && si.alpn && !strcmp(si.alpn, "h2"))
+                c->h2 = au_h2_new(&c->out);
             return true;
         }
         if (c->eof) {
@@ -1335,7 +1376,32 @@ static void build_request(AuHttpTransfer *t, Conn *c)
         au_buf_puts(&b, "Content-Length: 0\r\n");
     }
     au_buf_puts(&b, "\r\n");
-    conn_queue(c, b.data, b.len);
+    if (c->h2) {
+        /* The same fields as a stream: the request line's parts become
+         * pseudo-fields, Host :authority, and the h2 layer drops what
+         * HTTP/2 forbids (Transfer-Encoding and the like). */
+        AuHeaders fields;
+        au_headers_init(&fields);
+        const char *line = memchr(b.data, '\n', b.len);
+        const char *end = b.data + b.len;
+        while (line && ++line < end && *line != '\r') {
+            const char *eol = memchr(line, '\r', (size_t)(end - line));
+            const char *colon = memchr(line, ':', eol ? (size_t)(eol - line) : 0);
+            if (!eol || !colon)
+                break;
+            const char *v = colon + 1;
+            while (v < eol && *v == ' ')
+                v++;
+            au_headers_addn(&fields, line, (size_t)(colon - line), v, (size_t)(eol - v));
+            line = eol + 1;
+        }
+        hostport(&t->url, &tmp);
+        t->h2s = au_h2_open(c->h2, t->method, t->url.scheme, au_buf_cstr(&tmp), au_buf_cstr(&target), &fields,
+                            t->body == NULL, &c->out);
+        au_headers_free(&fields);
+    } else {
+        conn_queue(c, b.data, b.len);
+    }
     t->trace.connection = c->id;
     t->trace.remote = c->addr;
     t->trace.remote_port = c->proxy ? c->proxy_port : c->port;
@@ -1384,6 +1450,34 @@ static bool pump_body(AuHttpTransfer *t, Conn *c)
     return any;
 }
 
+/* The same over HTTP/2: DATA frames, as far as flow control allows. */
+static bool pump_body_h2(AuHttpTransfer *t, Conn *c)
+{
+    if (t->body_done || !t->h2s)
+        return false;
+    bool any = false;
+    uint8_t buf[8192];
+    while (c->out.len - c->out_off < OUT_LOW) {
+        size_t room = au_h2_send_room(c->h2, t->h2s);
+        if (!room)
+            break;
+        if (room > sizeof buf)
+            room = sizeof buf;
+        long n = t->body->read(t->body->ctx, buf, room);
+        if (n < 0) {
+            fail_later(t, AU_NET_ERR_RESET);
+            return true;
+        }
+        any = true;
+        au_h2_send(c->h2, t->h2s, buf, (size_t)n, n == 0, &c->out);
+        if (n == 0) {
+            t->body_done = true;
+            break;
+        }
+    }
+    return any;
+}
+
 /* ---- Finishing ---- */
 
 static void release_decoders(AuHttpTransfer *t)
@@ -1407,6 +1501,23 @@ static void detach_conn(AuHttpTransfer *t, bool reusable)
     if (!c)
         return;
     t->conn = NULL;
+    if (c->h2) {
+        /* One stream ends; the connection serves the others, and stays
+         * in the pool while it is healthy. */
+        if (t->h2s)
+            au_h2_close(c->h2, t->h2s, &c->out);
+        t->h2s = NULL;
+        if (c->owner == t)
+            c->owner = NULL;
+        else if (c->h2_users > 0)
+            c->h2_users--;
+        if (reusable)
+            c->served++;
+        c->last_ms = now_ms(t->net);
+        if (!conn_busy(c) && (c->state != C_READY || c->eof || au_h2_dead(c->h2) || au_h2_closing(c->h2)))
+            conn_remove(t->net, c);
+        return;
+    }
     c->owner = NULL;
     if (!reusable || c->state != C_READY || c->eof || c->in.len > c->in_off) {
         conn_remove(t->net, c);
@@ -2242,8 +2353,8 @@ static bool hsts_upgrade(AuHttpTransfer *t)
 static Conn *find_idle(AuNet *net, const char *host, uint16_t port, bool tls)
 {
     for (Conn *c = net->conns; c; c = c->next)
-        if (!c->owner && c->state == C_READY && c->port == port && c->tls == tls && !strcmp(c->host, host) &&
-            !c->eof)
+        if (!conn_busy(c) && !c->h2 && c->state == C_READY && c->port == port && c->tls == tls &&
+            !strcmp(c->host, host) && !c->eof)
             return c;
     return NULL;
 }
@@ -2253,7 +2364,7 @@ static bool evict_idle(AuNet *net)
 {
     Conn *victim = NULL;
     for (Conn *c = net->conns; c; c = c->next)
-        if (!c->owner && (!victim || (int32_t)(c->last_ms - victim->last_ms) < 0))
+        if (!conn_busy(c) && (!victim || (int32_t)(c->last_ms - victim->last_ms) < 0))
             victim = c;
     if (!victim)
         return false;
@@ -2269,6 +2380,25 @@ static bool acquire_conn(AuHttpTransfer *t)
     if (tls && !net->roots) {
         fail_later(t, AU_NET_ERR_CERT);
         return true;
+    }
+    bool h2_ok = !t->websocket && (tls ? net->cfg.http2 : net->cfg.http2_cleartext);
+    if (h2_ok) {
+        for (Conn *s = net->conns; s; s = s->next) {
+            if (s->port != port || s->tls != tls || strcmp(s->host, t->url.host) || !s->want_h2)
+                continue;
+            if (s->h2 && s->state == C_READY && !s->eof && !s->owner && au_h2_can_open(s->h2)) {
+                s->h2_users++;
+                t->conn = s;
+                t->reused = true;
+                t->state = T_SEND;
+                return true;
+            }
+            /* One connection still in its handshake may turn out to be
+             * HTTP/2 and serve this request too: wait for it rather than
+             * open another. */
+            if (s->state < C_READY)
+                return false;
+        }
     }
     Conn *c = find_idle(net, t->url.host, port, tls);
     if (c) {
@@ -2289,6 +2419,7 @@ static bool acquire_conn(AuHttpTransfer *t)
         if (tls && !drbg_ready(net))
             return false; /* wait for entropy */
         c = conn_new(net, t->url.host, port, tls);
+        c->want_h2 = h2_ok;
         t->reused = false;
     }
     c->owner = t;
@@ -2593,6 +2724,148 @@ static bool recv_step(AuHttpTransfer *t)
     return any;
 }
 
+/* What the request's HTTP/2 stream received. The response head fills
+ * t->parser's fields, which the rest of the client reads, as an
+ * HTTP/1.1 one would. Returns true on progress. */
+static bool recv_step_h2(AuHttpTransfer *t)
+{
+    Conn *c = t->conn;
+    bool any = false;
+    while (t->conn && t->h2s && !t->cancelled) {
+        if (t->paused && au_http_parser_have_headers(&t->parser) && t->state == T_RECV)
+            break; /* the stream's window stays shut, so the server waits */
+        AuHttpEvent ev;
+        AuH2Event e = au_h2_poll(c->h2, t->h2s, &ev, &c->out);
+        if (e == AU_H2_NONE)
+            break;
+        any = true;
+        t->last_ms = now_ms(t->net);
+        switch (e) {
+        case AU_H2_RESET: {
+            const char *why = au_h2_stream_error(t->h2s);
+            if (au_h2_retryable(t->h2s)) {
+                /* The server did not process it: like a stale keep-alive
+                 * connection, try once more on a fresh one. */
+                t->reused = true;
+                t->got_bytes = false;
+                conn_failed(t, AU_NET_ERR_RESET);
+            } else {
+                conn_failed(t, strstr(why, "large") ? AU_NET_ERR_TOO_LARGE : AU_NET_ERR_PROTOCOL);
+            }
+            return true;
+        }
+        case AU_H2_HEADERS: {
+            t->got_bytes = true;
+            AuHttpParser *p = &t->parser;
+            p->status = au_h2_status(t->h2s);
+            p->version_minor = 1;
+            snprintf(p->reason, sizeof p->reason, "%s", "");
+            au_headers_free(&p->headers);
+            au_headers_copy(&p->headers, au_h2_headers(t->h2s));
+            const char *cl = au_headers_get(&p->headers, "content-length");
+            p->content_length = -1;
+            if (cl) {
+                int64_t n = 0;
+                for (; *cl >= '0' && *cl <= '9' && n < INT64_MAX / 10 - 9; cl++)
+                    n = n * 10 + (*cl - '0');
+                p->content_length = n;
+            }
+            bool bodyless = !strcmp(t->method, "HEAD") || p->status == 204 || p->status == 304;
+            p->framing = bodyless ? AU_BODY_NONE : AU_BODY_CLOSE;
+            p->keep_alive = true;
+            au_http_parser_head_from_elsewhere(p);
+            if (c->tls_engine)
+                record_tls(t, c);
+            if (!handle_head(t)) {
+                if (t->state == T_FAILED)
+                    return true;
+                setup_decoders(t);
+                deliver_response(t);
+                cache_begin(t);
+                t->resp_begun = true;
+                t->state = T_RECV;
+            } else if (t->state == T_DRAIN) {
+                /* A redirect or a challenge: its body is not wanted, and
+                 * the stream ends without costing the connection. */
+                restart(t, true);
+                return true;
+            } else {
+                return true;
+            }
+            break;
+        }
+        case AU_H2_DATA:
+            t->got_bytes = true;
+            if (!deliver_body(t, ev.data, ev.len))
+                return true;
+            break;
+        case AU_H2_END:
+            finish(t, AU_NET_OK);
+            return true;
+        default:
+            break;
+        }
+        if (t->state == T_FAILED || t->state == T_FINISHED || t->cancelled)
+            return true;
+    }
+    if (t->conn && t->h2s && !au_h2_finished(t->h2s) && (c->eof || au_h2_dead(c->h2))) {
+        conn_failed(t, c->eof ? AU_NET_ERR_RESET : AU_NET_ERR_PROTOCOL);
+        return true;
+    }
+    return any;
+}
+
+/* A request on an HTTP/2 connection: open the stream, send the body as
+ * the windows allow, read the response. */
+static bool h2_step(AuHttpTransfer *t, uint32_t now)
+{
+    AuNet *net = t->net;
+    Conn *c = t->conn;
+    bool any = false;
+    if (c->owner == t) {
+        /* The transfer that made the connection lets others share it. */
+        c->owner = NULL;
+        c->h2_users++;
+    }
+    if (!t->head_sent) {
+        if (!t->parser_live) {
+            au_http_parser_init(&t->parser, !strcmp(t->method, "HEAD"));
+            t->parser_live = true;
+        }
+        build_request(t, c);
+        if (!t->h2s) {
+            /* The server lowered its stream limit meanwhile: wait for
+             * another connection or a free stream. */
+            detach_conn(t, true);
+            reset_attempt(t);
+            t->state = T_WAIT_CONN;
+            return true;
+        }
+        t->last_ms = now;
+        any = true;
+    }
+    if (t->state == T_SEND) {
+        any |= pump_body_h2(t, c);
+        if (t->state == T_FAILED)
+            return true;
+        if (t->body_done)
+            t->state = T_RECV;
+    }
+    any |= h2_io(c);
+    if (c->state == C_DEAD)
+        return true;
+    any |= recv_step_h2(t);
+    if (any)
+        t->last_ms = now;
+    if ((t->state == T_SEND || t->state == T_RECV) && t->conn && !t->paused &&
+        elapsed(now, t->last_ms) > net->cfg.idle_timeout_ms) {
+        detach_conn(t, false);
+        fail_later(t, AU_NET_ERR_TIMEOUT);
+        return true;
+    }
+    return any;
+}
+
 /* A WebSocket connection: bytes both ways until either side closes.
  * Paused, nothing is delivered and the connection stops reading once
  * IN_MAX bytes wait, so TCP holds the server back. */
@@ -2708,6 +2981,8 @@ static bool step(AuHttpTransfer *t)
             if (c->state == C_DEAD || c->state != C_READY)
                 return any;
         }
+        if (c->h2)
+            return h2_step(t, now) || any;
         if (!t->head_sent) {
             if (!t->parser_live) {
                 au_http_parser_init(&t->parser, !strcmp(t->method, "HEAD"));
@@ -2773,12 +3048,12 @@ bool au_net_pump(AuNet *net)
     au_tls_tick(now); /* the TLS library's millisecond clock (ticket ages) */
     for (Conn *c = net->conns, *next; c; c = next) {
         next = c->next;
-        if (c->owner)
+        if (conn_busy(c))
             continue;
         if (c->state == C_READY)
-            conn_io(c);
+            h2_io(c);
         if (c->state == C_DEAD || c->eof || elapsed(now, c->last_ms) > net->cfg.keepalive_ms ||
-            c->in.len > c->in_off) {
+            (!c->h2 && c->in.len > c->in_off) || (c->h2 && (au_h2_dead(c->h2) || au_h2_closing(c->h2)))) {
             conn_remove(net, c);
             any = true;
         }
@@ -2813,7 +3088,7 @@ void au_net_close_idle(AuNet *net)
 {
     for (Conn *c = net->conns, *next; c; c = next) {
         next = c->next;
-        if (!c->owner)
+        if (!conn_busy(c))
             conn_remove(net, c);
     }
 }
@@ -2934,7 +3209,7 @@ int au_net_connections(const AuNet *net, AuNetConnInfo *out, int max)
             snprintf(out[n].host, sizeof out[n].host, "%s", c->host);
             out[n].port = c->port;
             out[n].tls = c->tls;
-            out[n].busy = c->owner != NULL;
+            out[n].busy = conn_busy(c);
             out[n].id = c->id;
             out[n].served = c->served;
         }

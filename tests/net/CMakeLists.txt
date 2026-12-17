@@ -1,7 +1,7 @@
 # Network stack tests. All run against the in-process fake transport
 # (fakenet.c); none touches the network. Tests that use the live network
 # are in live/ and run only when AURA_NET_LIVE=1.
-add_library(aura_fakenet STATIC fakenet.c)
+add_library(aura_fakenet STATIC fakenet.c fake_h2.c)
 target_link_libraries(aura_fakenet PUBLIC aura_engine)
 target_include_directories(aura_fakenet PUBLIC ${CMAKE_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR})
 
@@ -9,6 +9,20 @@ add_executable(test_http test_http.c)
 target_link_libraries(test_http aura_fakenet)
 add_test(NAME net_http COMMAND test_http)
 set_tests_properties(net_http PROPERTIES TIMEOUT 120)
+
+add_executable(test_h2 test_h2.c)
+target_link_libraries(test_h2 aura_fakenet)
+add_test(NAME net_h2 COMMAND test_h2)
+set_tests_properties(net_h2 PROPERTIES TIMEOUT 120)
+
+# The HTTP/2 frame layer and HPACK on mutated server bytes, at most 10
+# seconds. For a long run use the sanitizer build:
+#   fuzz_h2 100000000 SEED 600
+add_executable(fuzz_h2 fuzz_h2.c)
+target_link_libraries(fuzz_h2 aura_engine)
+target_include_directories(fuzz_h2 PRIVATE ${CMAKE_SOURCE_DIR}/src)
+add_test(NAME net_h2_fuzz COMMAND fuzz_h2 20000 1 10)
+set_tests_properties(net_h2_fuzz PROPERTIES TIMEOUT 120)
 
 add_executable(test_cookies test_cookies.c)
 target_link_libraries(test_cookies aura_fakenet)

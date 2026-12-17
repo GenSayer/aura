@@ -28,6 +28,8 @@ bool au_http_parser_have_headers(const AuHttpParser *p)
     return p->state != P_HEAD && p->state != P_ERROR;
 }
 
+void au_http_parser_head_from_elsewhere(AuHttpParser *p) { p->state = P_BODY_CLOSE; }
+
 static AuHttpParseResult fail(AuHttpParser *p, const char *why)
 {
     p->state = P_ERROR;

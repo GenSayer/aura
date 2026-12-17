@@ -73,6 +73,13 @@ typedef struct AuNetConfig {
     /* Offer TLS 1.2 with RSA key exchange (no forward secrecy) as the last
      * choice, for old servers that have nothing better (default true). */
     bool legacy_tls;
+    /* Offer HTTP/2 in ALPN on https connections (default true); a server
+     * that takes it serves all of a page's requests to it on one
+     * connection (src/net/h2.h). WebSocket connections never offer it. */
+    bool http2;
+    /* HTTP/2 without TLS, with prior knowledge (RFC 9113 section 3.3), on
+     * http connections that use no proxy: for tests only (default false). */
+    bool http2_cleartext;
     AuNetCookiePolicy cookie_policy;
     bool block_third_party_cookies;
     char *http_proxy_host;  /* "" for none */

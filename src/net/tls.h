@@ -187,6 +187,10 @@ bool au_tls_cipher_is_legacy(const char *cipher);
 /* Intermediates that may complete a chain the server sent short (read
  * when the server's certificates arrive; the pool must outlive t). */
 void au_tls_set_pool(AuTls *t, const AuCertPool *pool);
+/* Offers HTTP/2 ("h2") before "http/1.1" in ALPN; only "http/1.1" is
+ * offered otherwise. Call right after au_tls_new. The protocol chosen is
+ * AuSecurityInfo.alpn. */
+void au_tls_offer_h2(AuTls *t);
 
 /* Ciphertext to send: a pointer and length (0 when none); then report how
  * much the socket took. */

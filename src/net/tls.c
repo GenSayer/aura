@@ -66,7 +66,7 @@ struct AuTls {
     size_t in_len, in_pos, out_len, out_pos, app_len, app_pos, wr_len;
     size_t wr_pending; /* bytes of wr given to the library in a write that must be repeated */
     bool wr_flush;
-    const char *alpn[2];
+    const char *alpn[3];
 };
 
 /* Aura's order: ChaCha20 first (no AES instructions on a G4), then
@@ -595,6 +595,7 @@ AuTls *au_tls_new(const AuRootStore *roots, const char *host, int64_t now, const
     mbedtls_ssl_conf_session_tickets(conf, MBEDTLS_SSL_SESSION_TICKETS_ENABLED);
     t->alpn[0] = "http/1.1";
     t->alpn[1] = NULL;
+    t->alpn[2] = NULL;
     if ((rc = mbedtls_ssl_conf_alpn_protocols(conf, t->alpn)) != 0 || (rc = mbedtls_ssl_setup(&t->ssl, conf)) != 0 ||
         (rc = mbedtls_ssl_set_hostname(&t->ssl, host)) != 0) {
         fail(t, lib_error(rc));
@@ -615,6 +616,15 @@ void au_tls_allow_cert(AuTls *t, const uint8_t sha256[32])
 {
     t->allow = true;
     memcpy(t->allow_sha256, sha256, 32);
+}
+
+void au_tls_offer_h2(AuTls *t)
+{
+    /* The library keeps a pointer to t->alpn and reads it when it writes
+     * the ClientHello, which happens on the first exchange. */
+    t->alpn[0] = "h2";
+    t->alpn[1] = "http/1.1";
+    t->alpn[2] = NULL;
 }
 
 void au_tls_set_pool(AuTls *t, const AuCertPool *pool) { t->pool = pool; }
