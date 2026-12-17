@@ -475,6 +475,21 @@ bool au_cookie_jar_set(AuCookieJar *j, const AuCookieRequest *rq, const char *li
         }
     }
     c.creation = c.last_access = rq->now;
+    /* When storing a Partitioned cookie, drop any older unpartitioned cookie
+     * with the same name, domain, and path so it cannot shadow it. This
+     * runs before find_same, since removing moves the cookies after it.
+     * Script may not remove an HttpOnly cookie this way. */
+    if (c.partitioned) {
+        for (size_t i = 0; i < j->n;) {
+            AuCookie *o = &j->items[i];
+            if (!o->partitioned && !strcmp(o->name, c.name) && !strcmp(o->domain, c.domain) &&
+                !strcmp(o->path, c.path) && o->host_only == c.host_only && !(o->http_only && rq->from_script)) {
+                remove_at(j, i);
+            } else {
+                i++;
+            }
+        }
+    }
     AuCookie *old = find_same(j, &c);
     if (old) {
         if (old->http_only && rq->from_script)
@@ -533,7 +548,11 @@ static int pick_cmp(const AuCookie *a, const AuCookie *b)
     size_t pa = strlen(a->path), pb = strlen(b->path);
     if (pa != pb)
         return pa > pb ? -1 : 1;
-    return a->creation < b->creation ? -1 : a->creation > b->creation ? 1 : 0;
+    /* Partitioned cookies take precedence over unpartitioned ones under the
+     * same top-level site, and newer cookies sort ahead of older duplicates. */
+    if (a->partitioned != b->partitioned)
+        return a->partitioned ? -1 : 1;
+    return a->creation > b->creation ? -1 : a->creation < b->creation ? 1 : 0;
 }
 
 static void collect(AuCookieJar *j, const AuCookieRequest *rq, bool http_api, AuBuf *out)
