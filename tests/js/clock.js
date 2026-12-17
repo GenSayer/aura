@@ -19,8 +19,13 @@ test('performance.timeOrigin is the embedder clock', () => {
 test('performance.timing and performance.navigation have their interfaces', () => {
     assert.ok(performance.timing instanceof PerformanceTiming);
     assert.equal(performance.timing, performance.timing);
-    assert.equal(performance.timing.loadEventEnd, T);
-    assert.equal(performance.timing.toJSON().fetchStart, T);
+    // The document times stay 0 until the document reaches each state,
+    // as in browsers; the network times are fixed offsets, in order.
+    assert.equal(performance.timing.loadEventEnd, 0);
+    assert.equal(performance.timing.toJSON().fetchStart, T + 1);
+    const t = performance.timing;
+    assert.ok(t.navigationStart <= t.fetchStart && t.fetchStart <= t.connectStart && t.connectStart <= t.requestStart &&
+        t.requestStart <= t.responseStart && t.responseStart <= t.responseEnd && t.responseEnd <= t.domLoading);
     assert.ok(performance.navigation instanceof PerformanceNavigation);
     assert.equal(PerformanceNavigation.TYPE_RELOAD, 1);
     assert.equal(performance.navigation.TYPE_BACK_FORWARD, 2);

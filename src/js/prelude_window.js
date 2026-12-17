@@ -256,6 +256,27 @@ class Navigator { constructor() { throw new TypeError('Illegal constructor'); } 
 const uaVendor = (ua) => (/ Chrome\/\d/.test(ua) ? 'Google Inc.' : / Version\/[\d.]+.* Safari\//.test(ua) ? 'Apple Computer, Inc.' : '');
 const uaPlatform = (ua, own) => (/PPC Mac OS/.test(ua) ? 'MacPPC' : /Mac OS X/.test(ua) ? 'MacIntel' :
     /Linux x86_64/.test(ua) ? 'Linux x86_64' : /Linux aarch64/.test(ua) ? 'Linux aarch64' : /Windows/.test(ua) ? 'Win32' : own);
+class PluginArray {
+    constructor() { throw new TypeError('Illegal constructor'); }
+    get length() { return 0; }
+    item() { return null; }
+    namedItem() { return null; }
+    refresh() {}
+    [Symbol.iterator]() { return [][Symbol.iterator](); }
+}
+class MimeTypeArray {
+    constructor() { throw new TypeError('Illegal constructor'); }
+    get length() { return 0; }
+    item() { return null; }
+    namedItem() { return null; }
+    [Symbol.iterator]() { return [][Symbol.iterator](); }
+}
+tag(PluginArray);
+tag(MimeTypeArray);
+defGlobal('PluginArray', PluginArray);
+defGlobal('MimeTypeArray', MimeTypeArray);
+const thePlugins = Object.create(PluginArray.prototype);
+const theMimeTypes = Object.create(MimeTypeArray.prototype);
 const navProps = {
     get userAgent() { return settings.userAgent; },
     get appVersion() { return settings.userAgent.replace(/^Mozilla\//, ''); },
@@ -278,8 +299,8 @@ const navProps = {
     get maxTouchPoints() { return 0; },
     get webdriver() { return false; },
     get pdfViewerEnabled() { return false; },
-    get plugins() { return Object.freeze([]); },
-    get mimeTypes() { return Object.freeze([]); },
+    get plugins() { return thePlugins; },
+    get mimeTypes() { return theMimeTypes; },
     javaEnabled() { return false; },
     sendBeacon(url, data) { if (!arguments.length) throw new TypeError('sendBeacon: 1 argument required'); return sendBeacon(url, data); },
     vibrate() { return false; },
@@ -434,16 +455,65 @@ defProps(Performance.prototype, {
 });
 /* The legacy performance.timing and performance.navigation objects,
  * with their interfaces (pages compare navigation.type against
- * PerformanceNavigation.TYPE_RELOAD). Every time is the time origin. */
+ * PerformanceNavigation.TYPE_RELOAD). The network times are fixed,
+ * plausible offsets from the time origin; the document times are when
+ * the document reached each ready state, 0 until then. */
 class PerformanceTiming {
     constructor() { throw new TypeError('Illegal constructor'); }
 }
+const t0 = Math.round(timeOrigin);
+const navOffsets = {
+    navigationStart: 0,
+    unloadEventStart: 0,
+    unloadEventEnd: 0,
+    redirectStart: 0,
+    redirectEnd: 0,
+    fetchStart: 1,
+    domainLookupStart: 2,
+    domainLookupEnd: 4,
+    connectStart: 4,
+    secureConnectionStart: 6,
+    connectEnd: 12,
+    requestStart: 13,
+    responseStart: 28,
+    responseEnd: 35,
+    domLoading: 36,
+};
 const timingNames = ['navigationStart', 'unloadEventStart', 'unloadEventEnd', 'redirectStart', 'redirectEnd', 'fetchStart',
     'domainLookupStart', 'domainLookupEnd', 'connectStart', 'connectEnd', 'secureConnectionStart', 'requestStart',
     'responseStart', 'responseEnd', 'domLoading', 'domInteractive', 'domContentLoadedEventStart',
     'domContentLoadedEventEnd', 'domComplete', 'loadEventStart', 'loadEventEnd'];
+let domInteractiveTime = 0, domContentLoadedTime = 0, domCompleteTime = 0;
+const origSetReadyState = P.setReadyState;
+if (typeof origSetReadyState === 'function') {
+    P.setReadyState = function (st) {
+        const now = Math.round(timeOrigin + nowRel());
+        if (st === 'interactive' && !domInteractiveTime) domInteractiveTime = now;
+        if (st === 'contentloaded' && !domContentLoadedTime) {
+            if (!domInteractiveTime) domInteractiveTime = now;
+            domContentLoadedTime = now;
+        }
+        if (st === 'complete' && !domCompleteTime) {
+            if (!domInteractiveTime) domInteractiveTime = now;
+            if (!domContentLoadedTime) domContentLoadedTime = now;
+            domCompleteTime = now;
+        }
+        return origSetReadyState.call(this, st);
+    };
+}
 const timingProps = { toJSON() { const o = {}; for (const k of timingNames) o[k] = this[k]; return o; } };
-for (const k of timingNames) Object.defineProperty(timingProps, k, { get() { return Math.round(timeOrigin); }, enumerable: true });
+for (const k of timingNames) {
+    Object.defineProperty(timingProps, k, {
+        get() {
+            if (k in navOffsets) return t0 + navOffsets[k];
+            if (k === 'domInteractive') return domInteractiveTime;
+            if (k === 'domContentLoadedEventStart' || k === 'domContentLoadedEventEnd') return domContentLoadedTime;
+            if (k === 'domComplete' || k === 'loadEventStart' || k === 'loadEventEnd') return domCompleteTime;
+            return t0;
+        },
+        enumerable: true,
+    });
+}
 Object.defineProperties(PerformanceTiming.prototype, Object.getOwnPropertyDescriptors(timingProps));
 class PerformanceNavigation {
     constructor() { throw new TypeError('Illegal constructor'); }
