@@ -1,4 +1,4 @@
-**NOTE: THIS IS AN UNOFFICIAL PORT FOR WINDOWS. PLEASE DO NOT SEND ANY WINDOWS-RELATED BUGS TO UPSTREAM!** Open an issue here if you're sure it's a Windows-related bug, as upstream doesn't have a Windows port. I'm aware some of these README details don't apply to Windows; they'll be updated soon. This branch is likely not going to be upstreamed it was an experiment for a potential http/2 implementation.
+**NOTE: THIS IS AN UNOFFICIAL PORT FOR WINDOWS. PLEASE DO NOT SEND ANY WINDOWS-RELATED BUGS TO UPSTREAM!** Open an issue here if you're sure it's a Windows-related bug, as upstream doesn't have a Windows port. I'm aware some of these README details don't apply to Windows; they'll be updated soon. This branch is likely not going to be upstreamed since it was an experiment for a potential http/2 implementation.
 
 # Aura
 
