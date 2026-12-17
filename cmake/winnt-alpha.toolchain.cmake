@@ -1,7 +1,8 @@
 # Aura for Windows NT 4.0 on alpha (docs/win32.md, "To build for NT on RISC").
 #
-# -mtaso makes 32-bit pointers and objects of machine type 0x184, the only
-# kind NT 3.51 and 4.0 know (without it Clang writes the 64-bit 0x284).
+# NT 3.51 and 4.0 know only 32-bit pointers and objects of machine type
+# 0x184. Release 20261217.1 makes them for an alpha- target; earlier Clangs
+# need -mtaso (without it they write the 64-bit 0x284).
 # msvc12.0 in the target: later ones write unwind tables that NT 4.0
 # cannot read.
 #
@@ -14,8 +15,9 @@
 # AU_NT_ALPHA_OLD_CLANG turns on its other workarounds (nt_crt's stdarg.h,
 # the registry wrappers in win32.h).
 #
-# ON: release 20261215.1 (comp/built-x64-RelWithDebInfo) for the 21064
-# (EV4), so the program runs on every Alpha NT ran on. That release writes
+# ON: the Clang in comp/built-x64-RelWithDebInfo (release 20261217.1;
+# 20261215.1 behaves the same) for the 21064 (EV4), so the program runs on
+# every Alpha NT ran on. That Clang writes
 # each byte or word store as a read-modify-write of its quadword and may
 # move the read of one past the write of the next, losing a store; the
 # three -mllvm options keep them in program order, and the build checks
@@ -26,10 +28,10 @@
 # Alpha with fma, which crtdll lacks.
 set(AURA_NT_ARCH alpha)
 set(AURA_NT_TRIPLE alpha-pc-windows-msvc12.0)
-option(AURA_NT_ALPHA_EV4 "Alpha: build for the 21064 with Clang release 20261215.1" OFF)
+option(AURA_NT_ALPHA_EV4 "Alpha: build for the 21064 with the newer Clang" OFF)
 list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES AURA_NT_ALPHA_EV4 AURA_NT_LLVM)
 if(AURA_NT_ALPHA_EV4)
-    set(AURA_NT_FLAGS "-mtaso -mcpu=ev4 -fno-builtin-fmod -fno-builtin-fmodf")
+    set(AURA_NT_FLAGS "-mcpu=ev4 -fno-builtin-fmod -fno-builtin-fmodf")
     string(APPEND AURA_NT_FLAGS
         " -mllvm -pre-RA-sched=linearize -mllvm -enable-misched=false -mllvm -disable-post-ra")
 else()

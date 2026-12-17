@@ -1,7 +1,9 @@
 /* The 64-bit arithmetic Clang calls functions for on PowerPC, under the
  * names it expects (its own library of them, compiler-rt, is not built for
  * these systems). Alpha and MIPS call crtdll's own under Microsoft's names
- * (crtdll-alpha.def, crtdll-mips.def).
+ * (crtdll-alpha.def, crtdll-mips.def). Clang release 20261217.1 calls
+ * Microsoft's names on PowerPC too, which PowerPC's crtdll does not
+ * export, so they are defined here as well, at the end.
  *
  * Nothing here may use / or % on 64-bit values, or convert between them
  * and floating point: that would call these functions again. */
@@ -183,3 +185,15 @@ int __clzsi2(uint32_t x) {
     }
     return n;
 }
+
+#if defined(__powerpc__) || defined(__PPC__)
+/* Microsoft's names, which Clang release 20261217.1 calls on PowerPC. */
+int64_t __i64div(int64_t a, int64_t b) { return __divdi3(a, b); }
+int64_t __i64rem(int64_t a, int64_t b) { return __moddi3(a, b); }
+uint64_t __u64div(uint64_t a, uint64_t b) { return __udivdi3(a, b); }
+uint64_t __u64rem(uint64_t a, uint64_t b) { return __umoddi3(a, b); }
+double __i64tod(int64_t a) { return __floatdidf(a); }
+double __u64tod(uint64_t a) { return __floatundidf(a); }
+int64_t __dtoi64(double d) { return __fixdfdi(d); }
+uint64_t __dtou64(double d) { return __fixunsdfdi(d); }
+#endif
