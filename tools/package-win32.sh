@@ -4,7 +4,7 @@
 # Usage: tools/package-win32.sh [ARCH] [OUTDIR]     (default: x86 dist/win32)
 #
 # ARCH is x86 (Windows 95, NT 3.51 and later), alpha, mips or ppc (NT 4.0
-# on those processors), axp64 (the unreleased 64-bit Windows on Alpha),
+# on those processors), alpha64 (the unreleased 64-bit Windows on Alpha),
 # amd64 (64-bit Windows XP and later), ia64 (64-bit Windows XP and Server
 # 2003 on Itanium), arm (Windows RT and Windows 10 on 32-bit ARM) or arm64
 # (Windows 10 and 11 on ARM64).
@@ -33,9 +33,9 @@ out=${2:-dist/win32}
 build=${BUILD_DIR:-build/package-win32-$arch}
 case $arch in
     x86) tc=cmake/win32-i586.toolchain.cmake ;;
-    alpha | axp64 | mips | ppc) tc=cmake/winnt-$arch.toolchain.cmake ;;
+    alpha | alpha64 | mips | ppc) tc=cmake/winnt-$arch.toolchain.cmake ;;
     amd64 | ia64 | arm | arm64) tc=cmake/win32-$arch.toolchain.cmake ;;
-    *) echo "usage: $0 [x86|amd64|ia64|alpha|axp64|mips|ppc|arm|arm64] [OUTDIR]" >&2; exit 2 ;;
+    *) echo "usage: $0 [x86|amd64|ia64|alpha|alpha64|mips|ppc|arm|arm64] [OUTDIR]" >&2; exit 2 ;;
 esac
 case $arch in
     x86) defcrt=crtdll ;;

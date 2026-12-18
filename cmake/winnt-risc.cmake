@@ -1,7 +1,7 @@
 # Shared by the toolchain files for Windows NT on Alpha, MIPS and PowerPC
-# (cmake/winnt-{alpha,axp64,mips,ppc}.toolchain.cmake, docs/win32.md, "To build
+# (cmake/winnt-{alpha,alpha64,mips,ppc}.toolchain.cmake, docs/win32.md, "To build
 # for NT on RISC"). Each sets, before including this file:
-#   AURA_NT_ARCH    alpha, axp64, mips or ppc
+#   AURA_NT_ARCH    alpha, alpha64, mips or ppc
 #   AURA_NT_TRIPLE  Clang's target
 #   AURA_NT_FLAGS   extra compiler flags for that processor
 # and may set (the ARM build, cmake/win32-arm.toolchain.cmake, does):

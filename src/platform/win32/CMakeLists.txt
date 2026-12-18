@@ -133,12 +133,12 @@ if(AURA_NT_ARCH STREQUAL "ia64")
             --refs "${CMAKE_SOURCE_DIR}/refs/imports/ia64=XP 64-Bit Edition 2002 SP1 (IA-64)"
             $<TARGET_FILE:Aura>
         VERBATIM)
-elseif(AURA_NT_ARCH STREQUAL "axp64")
-    # 64-bit Alpha, against build 2210's (refs/imports/axp64).
+elseif(AURA_NT_ARCH STREQUAL "alpha64")
+    # 64-bit Alpha, against build 2210's (refs/imports/alpha64).
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     add_custom_command(TARGET Aura POST_BUILD
         COMMAND Python3::Interpreter ${CMAKE_SOURCE_DIR}/tools/check-imports.py
-            --refs "${CMAKE_SOURCE_DIR}/refs/imports/axp64=Windows build 2210 (64-bit Alpha)"
+            --refs "${CMAKE_SOURCE_DIR}/refs/imports/alpha64=Windows build 2210 (64-bit Alpha)"
             --ordinals wsock32 --ordinals comctl32 $<TARGET_FILE:Aura>
         VERBATIM)
 elseif(AURA_NT_RISC AND NOT AURA_NT_ARCH STREQUAL "arm")

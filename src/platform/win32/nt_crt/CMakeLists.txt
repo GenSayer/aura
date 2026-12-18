@@ -2,13 +2,13 @@
 # RISC"): import libraries for crtdll.dll, and the C99 functions it lacks.
 set(AURA_NT_MACHINE ${CMAKE_SYSTEM_PROCESSOR})
 set(AURA_NT_DEFS crtdll)
-# 64-bit Alpha (cmake/winnt-axp64.toolchain.cmake): the SDK's import
+# 64-bit Alpha (cmake/winnt-alpha64.toolchain.cmake): the SDK's import
 # libraries, and msvcrt.dll's made from crtdll.def's list as below.
 # ARM and IA-64 (cmake/win32-arm.toolchain.cmake,
 # cmake/win32-ia64.toolchain.cmake): msvcrt.dll, and import libraries of
 # the system's DLLs made now from the ARM64 toolchain's lists
 # (tools/win-implibs.py), in AURA_NT_LIBDIR, where the link looks.
-if(AURA_NT_ARCH STREQUAL "axp64")
+if(AURA_NT_ARCH STREQUAL "alpha64")
     set(AURA_NT_MACHINE alpha64)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     execute_process(

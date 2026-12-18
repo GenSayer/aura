@@ -1,7 +1,7 @@
 # Aura for Windows NT 4.0 on Alpha (docs/win32.md, "To build for NT on RISC").
 #
 # The 32-bit target (objects of machine type 0x184, the only kind NT 3.51
-# and 4.0 know; 64-bit Windows is cmake/winnt-axp64.toolchain.cmake).
+# and 4.0 know; 64-bit Windows is cmake/winnt-alpha64.toolchain.cmake).
 # msvc12.0 in the target: later ones write unwind tables that NT 4.0
 # cannot read.
 #

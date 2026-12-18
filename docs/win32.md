@@ -195,10 +195,10 @@ To build for the 64-bit Windows that Microsoft made for Alpha (AXP64) and
 never released, run:
 
 ```sh
-cmake -S . -B build/winnt-axp64 -G "MinGW Makefiles" \
+cmake -S . -B build/winnt-alpha64 -G "MinGW Makefiles" \
     -DCMAKE_MAKE_PROGRAM="$(cygpath -am comp/x64/bin/mingw32-make.exe)" \
-    -DCMAKE_TOOLCHAIN_FILE=cmake/winnt-axp64.toolchain.cmake
-cmake --build build/winnt-axp64 -j 8
+    -DCMAKE_TOOLCHAIN_FILE=cmake/winnt-alpha64.toolchain.cmake
+cmake --build build/winnt-alpha64 -j 8
 ```
 
 - The image is PE32+, machine 0x284, version 5.0. The 32-bit Alpha build
@@ -211,7 +211,7 @@ cmake --build build/winnt-axp64 -j 8
   system's own DLLs use, so `tools/check-alpha-rmw.py` does not run.
 - `nt_crt/include/nt_sdk_fill.h` and `windows.h` hold what differs
   between this SDK and the 1996 one.
-- The import check uses the lists of build 2210 (`refs/imports/axp64`).
+- The import check uses the lists of build 2210 (`refs/imports/alpha64`).
 
 ## To build for AMD64
 
@@ -287,19 +287,19 @@ For 32-bit ARM (ARMv7), use `-B build/win32-arm` and
 
 ## To check imports
 
-Each link of an x86, RISC, AXP64 or IA-64 build runs `tools/check-imports.py`,
+Each link of an x86, RISC, alpha64 or IA-64 build runs `tools/check-imports.py`,
 which fails the build and deletes `Aura.exe` when:
 
 - an import is not in the NT 3.51 export list for its DLL (XP 64-Bit
-  Edition's for IA-64, build 2210's for AXP64). Call that function
+  Edition's for IA-64, build 2210's for alpha64). Call that function
   through `GetProcAddress`;
-- an import is by ordinal, except from `wsock32` and `comctl32` on RISC and AXP64,
-  where the SDK's libraries use fixed ordinals;
+- an import is by ordinal, except from `wsock32` and `comctl32` on RISC and
+  alpha64, where the SDK's libraries use fixed ordinals;
 - the image has delay-load imports;
 - the x86 code holds an instruction a Pentium lacks.
 
 The lists are `refs/imports/DLL.txt` for x86 (NT 3.51 SP5),
-`refs/imports/ARCH/DLL.txt` for RISC, `refs/imports/axp64/DLL.txt`
+`refs/imports/ARCH/DLL.txt` for RISC, `refs/imports/alpha64/DLL.txt`
 (Windows build 2210) and `refs/imports/ia64/DLL.txt` (Windows XP 64-Bit
 Edition Version 2002 SP1). Keep only these lists in
 the folder.
@@ -350,7 +350,7 @@ tried by hand, up to 2026-12-18:
 | Windows 95 retail and NT 3.51 SP5, the x86 Release zip with these changes | Hacker News over HTTPS, quitting; on NT 3.51 also a new tab closed with Ctrl+W (QEMU, 2026-12-15) |
 | NT 4.0 SP6 on Alpha (ES40), the build for the 21064 | Hacker News over HTTPS, a new tab, closing it with Ctrl+W, About, the default browser button, quitting, the arithmetic checks below (2026-12-18); ES40 is a 21264, so `tools/check-alpha-rmw.py` vouches for the instructions |
 | NT 4.0 SP2 on PowerPC (QEMU `40p`) and SP1 on MIPS (QEMU `sni-rm300`) | Hacker News and Wikipedia over HTTPS, a new tab, closing it with Ctrl+W, About, quitting, 2,200 checks of 64-bit arithmetic in script (2026-12-18) |
-| 64-bit Windows build 2210 on Alpha (ES40), the AXP64 build | the same (2026-12-18) |
+| 64-bit Windows build 2210 on Alpha (ES40), the alpha64 build | the same (2026-12-18) |
 | Windows XP 64-Bit Edition Version 2002 SP1 (QEMU `itanium-vpc`), the IA-64 Release zip | Wikipedia and Hacker News over HTTPS, a new tab, closing it with Ctrl+W, System Status, the Console, the profile (2026-12-15); with Clang release 20261218.1 also About, quitting and the arithmetic checks (2026-12-18) |
 | Windows Server 2003 SP2 for Itanium (QEMU `itanium2-vpc`), the IA-64 build | the start page, Wikipedia and Hacker News over HTTPS, opening and closing tabs, About, System Status, the Console, the profile; the Release zip, with links and Back (2026-12-14) |
 
@@ -457,7 +457,7 @@ from `tools/fatimg.py`, added as one more `disk0.N` with `format =
 To make the zip, run in Git Bash:
 
 ```sh
-tools/package-win32.sh [x86|amd64|ia64|alpha|axp64|mips|ppc|arm|arm64] [OUTDIR]
+tools/package-win32.sh [x86|amd64|ia64|alpha|alpha64|mips|ppc|arm|arm64] [OUTDIR]
 ```
 
 It makes a Release build and packs `Aura.exe`, the fonts, the root store,
@@ -613,11 +613,11 @@ Aura's own string names the real Windows. `au_win_set_ua_platform`
 | the x86 build on 64-bit Windows | `Windows NT 10.0; WOW64` |
 | the AMD64 and ARM64 builds | `Windows NT 10.0; Win64; x64`, `Windows NT 10.0; ARM64` |
 | the IA-64 build | `Windows NT 5.2; Win64; IA64` |
-| the AXP64 build | `Windows NT 5.0` |
+| the alpha64 build | `Windows NT 5.0` |
 | NT on RISC | `Windows NT 4.0; Alpha`, `MIPS` or `PPC` |
 
 - Windows 11 says 10.0, as in other browsers.
-- The AXP64 build names no processor because Internet Explorer 5.5 in
+- The alpha64 build names no processor because Internet Explorer 5.5 in
   build 2210 names none: it sends `Mozilla/4.0 (compatible; MSIE 5.5;
   Windows NT 5.0)` (2026-12-18).
 - `navigator.oscpu` is the platform part of the string being sent.
