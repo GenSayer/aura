@@ -1,5 +1,8 @@
 Aura @VERSION@ for Windows
 
+This is an unofficial Windows port, not made or endorsed by Aura's author.
+Report problems at github.com/GenSayer/aura.
+
 To install, unpack this folder anywhere and start Aura.exe. Keep the
 assets folder beside it: it holds the fonts and the root certificates.
 Use an unzip program that keeps long file names.

@@ -46,6 +46,7 @@ static About *g_about;
 static const char *const k_written = "Originally Written by " AU_AUTHOR ", with help from Claude.\n"
                                      "Windows Port by GenSayer.";
 static const char *const k_url = AU_REPOSITORY;
+static const char *const k_name = "Aura Win32"; /* not upstream's Aura */
 
 static bool is_button(HWND h)
 {
@@ -100,7 +101,7 @@ static int layout(About *a, HDC dc)
 {
     int x = MARGIN + ICON + GAP, w = WIDTH - x - MARGIN, y = MARGIN;
     set_rect(&a->icon, MARGIN, MARGIN, ICON, ICON);
-    set_rect(&a->name, x, y, w, text_height(dc, a->title, "Aura Win32", w));
+    set_rect(&a->name, x, y, w, text_height(dc, a->title, k_name, w));
     y = a->name.bottom;
     set_rect(&a->ver, x, y, w, text_height(dc, a->small, a->version, w));
     y = a->ver.bottom + 4;
@@ -190,7 +191,7 @@ static void paint(About *a, HDC dc)
     HGDIOBJ old = SelectObject(dc, a->body);
     draw_icon(dc, &a->icon, bg);
     COLORREF ink = GetSysColor(COLOR_BTNTEXT);
-    draw_text(dc, a->title, ink, "Aura", &a->name);
+    draw_text(dc, a->title, ink, k_name, &a->name);
     draw_text(dc, a->small, grey_text(100), a->version, &a->ver);
     draw_text(dc, a->body, ink, AU_TAGLINE, &a->tagline);
     draw_text(dc, a->link, RGB(0x00, 0x33, 0xCC), k_url, &a->url);

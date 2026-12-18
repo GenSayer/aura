@@ -25,12 +25,12 @@ BEGIN
         BLOCK "040904B0"
         BEGIN
             VALUE "CompanyName", "Aura\0"
-            VALUE "FileDescription", "Aura web browser\0"
+            VALUE "FileDescription", "Aura Win32 web browser\0"
             VALUE "FileVersion", "@AURA_VERSION@\0"
             VALUE "InternalName", "Aura\0"
             VALUE "LegalCopyright", "MIT License\0"
             VALUE "OriginalFilename", "Aura.exe\0"
-            VALUE "ProductName", "Aura\0"
+            VALUE "ProductName", "Aura Win32\0"
             VALUE "ProductVersion", "@AURA_VERSION@\0"
         END
     END
