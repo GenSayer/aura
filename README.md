@@ -1,5 +1,7 @@
 **NOTE: THIS IS AN UNOFFICIAL PORT FOR WINDOWS. PLEASE DO NOT SEND ANY WINDOWS-RELATED BUGS TO UPSTREAM!** Open an issue here if you're sure it's a Windows-related bug, as upstream doesn't have a Windows port. I'm aware some of these README details don't apply to Windows; they'll be updated soon. This fork has not been endorsed by upstream and is not affiliated with upstream.
 
+**Windows users:** each section below now ends with an "On Windows" part. The rest of the text is upstream's and describes the other platforms.
+
 # Aura
 
 [![CI](https://github.com/gensayer/aura/actions/workflows/ci.yml/badge.svg)](https://github.com/gensayer/aura/actions/workflows/ci.yml)
@@ -35,6 +37,24 @@ Aura is in early development. It loads web pages over HTTP and HTTPS
 (TLS 1.3 and 1.2), runs JavaScript, keeps cookies, blocks trackers with
 downloaded blocklists, and downloads files. Many sites do not work yet.
 
+### On Windows
+
+The Windows port is one program for Windows 95, NT 3.51 (Service Pack 5)
+and everything later on a Pentium or better. There are also builds for
+other processors:
+
+| Processor | Windows |
+|---|---|
+| AMD64 (x64) | XP x64 Edition and later |
+| ARM64 | Windows 10 and 11 |
+| 32-bit ARM | Windows RT 8.1 (unlocked) and Windows 10 |
+| Itanium | XP 64-Bit Edition, Server 2003 and Server 2008 |
+| Alpha, MIPS, PowerPC | NT 4.0 |
+| 64-bit Alpha (alpha64) | the 64-bit Windows for Alpha that was never released (build 2210) |
+
+It uses Windows' own menus, controls and dialogs. `docs/win32.md`
+describes the port, what has been tested and its known gaps.
+
 ## AI use disclosure
 
 Aura was written almost entirely with AI (Anthropic's Claude), working
@@ -66,6 +86,21 @@ it works and breaks nothing. If you try it on real
 hardware, I would like to hear how it went, good or bad: please open an
 issue. `CONTRIBUTING.md` says what is most useful to report.
 
+### On Windows
+
+The Windows port was also written with Claude, by GenSayer rather than
+Aura's author. Report its problems to this fork, not upstream. What it has
+been run on:
+
+- **Windows 11**, on a real PC. The ARM64 build has been tested too.
+- **Windows 95 and NT 3.51; NT 4.0 on Alpha, MIPS and PowerPC; XP 64-Bit
+  Edition and Server 2003 on Itanium; and 64-bit Windows on Alpha**, in
+  emulators only.
+
+The 32-bit ARM build has never been tested, and the Windows versions
+between these have not been tried. The warnings above about security apply to the
+Windows port too.
+
 ## Performance
 
 This is a browser written to use the modern web on machines that are
@@ -81,6 +116,14 @@ run on machines with 8 GB or more of RAM, not machines with 256 MB.
 
 So your mileage may vary. We do as much as we can to optimize for
 memory and CPU, but there is only so much we can do there.
+
+### On Windows
+
+The same limits apply. Two more are specific to old versions of Windows:
+
+- On Windows 95, a page's long scripts freeze the window until they end.
+- On a 256-colour display, pages and images show in only 16 colours. Use a
+  high-colour or true-colour mode if you can.
 
 ## Download
 
@@ -106,6 +149,27 @@ port.
 For current macOS, every CI run has a universal `Aura-VERSION-macos.zip`.
 It is not notarized: Control-click the application and choose Open the
 first time. `docs/cocoa.md` describes the port.
+
+### On Windows
+
+Each [release of this fork](https://github.com/gensayer/aura/releases) has
+a zip for each processor, named `Aura-VERSION-win32-PROCESSOR.zip`:
+
+| Zip | For |
+|---|---|
+| `x86` | Windows 95, NT 3.51 and later; take this one if you are not sure |
+| `amd64`, `arm64`, `arm`, `ia64` | Windows on those processors |
+| `alpha`, `mips`, `ppc` | Windows NT 4.0 on those processors |
+| `alpha64` | 64-bit Windows on Alpha only; it does not run on NT 4.0 |
+
+A name ending in `msvcrt` or `ucrt` is the same program using another C
+runtime; it adds no features.
+
+To install, unpack the zip anywhere, with a program that keeps long file
+names, and start `Aura.exe`. Keep the `assets` folder beside it. Bookmarks,
+history and settings are kept in an `Aura` folder in your application data
+folder or, where Windows has none, in `Profile` beside `Aura.exe`. To
+remove Aura, delete its folder and that one.
 
 ## Build
 
@@ -137,9 +201,32 @@ Each font's licence is in its folder; `assets/fonts/README.md` lists their
 sources. Pages can also bring their own fonts with `@font-face` (WOFF2,
 WOFF or TrueType, variable fonts included).
 
+### On Windows
+
+Build the Windows port on Windows, in Git Bash, with CMake and the
+compilers in `comp/`: MinGW-w64, and Clang with a Windows SDK for some
+processors. `docs/win32.md` lists them. To build the x86 release zip, run:
+
+```bash
+tools/package-win32.sh x86
+```
+
+For another processor, replace `x86` with `amd64`, `arm64`, `arm`, `ia64`,
+`alpha`, `alpha64`, `mips` or `ppc`. The zip goes in `dist/win32`.
+
+`Aura.exe` needs its `assets` folder, which holds the fonts and the root
+certificates (`assets/net/aura-roots.bin`). Like the Mac version, it draws
+pages with the system's fonts first. Windows needs TCP/IP installed.
+
 ## Licence
 
 Aura's own code is under the MIT licence; see `LICENSE`. QuickJS-ng,
 Mbed TLS (Apache-2.0), the bundled fonts, the root certificates and the Public Suffix
 List keep their own licences: see `third_party/README.md`,
 `assets/fonts/README.md` and Aura's About box.
+
+### On Windows
+
+The Windows port is under the same MIT licence. Each zip has the licences
+of Aura, QuickJS-ng and Mbed TLS in its `Licences` folder, and the fonts'
+licences in `assets/fonts`.

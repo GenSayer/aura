@@ -35,7 +35,7 @@ Further legacy platforms can follow the same plan as a mainstream one.
 | Linux on Wayland | mainstream, for testing | GTK4 | done, with a CI build and `.deb` and AppImage packages ([`gtk.md`](gtk.md)) |
 | Amiga with an accelerated 68k processor | legacy | Intuition, with the system's own gadget classes | planned |
 | Modern macOS (11 or later) | mainstream, for testing | AppKit | in development, with a CI build and a universal zip ([`cocoa.md`](cocoa.md)) |
-| Windows 95 and NT 3.51 and later, on x86; 64-bit Windows on AMD64; NT 4.0 on Alpha, MIPS and PowerPC; 64-bit Windows on Itanium and Alpha; Windows on ARM64 and 32-bit ARM | legacy | Win32 API, common controls | in development: browses on Windows 11, Windows 95, NT 3.51 and NT 4.0 on RISC; the ARM builds are untried here ([`win32.md`](win32.md)) |
+| Windows 95 and NT 3.51 and later, on x86; 64-bit Windows on AMD64; NT 4.0 on Alpha, MIPS and PowerPC; 64-bit Windows on Itanium and Alpha; Windows on ARM64 and 32-bit ARM | legacy | Win32 API, common controls | in development: browses on Windows 11, Windows 95, NT 3.51 and NT 4.0 on RISC; the 32-bit ARM build is untried ([`win32.md`](win32.md)) |
 
 What each planned port will need beyond this document's interfaces:
 

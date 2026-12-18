@@ -700,8 +700,7 @@ argument by hand, use PowerShell: Git Bash turns it into a path.
   the IA-64 build on Server 2008; the AMD64 build before Windows 11; the
   32-bit ARM build;
   NT 3.51 on RISC; Windows 98, Me, 2000, XP, Vista, 7, 8 and 10, and
-  NT 4.0 on x86; the default browser button on Vista and 7. The
-  ARM64 build has not been tried on the development machine.
+  NT 4.0 on x86; the default browser button on Vista and 7.
 - The CI jobs have not run yet.
 
 ## Future work
