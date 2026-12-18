@@ -78,7 +78,7 @@ Aura for its users; keep it short.
 | a new platform port (Linux GTK4), or the line between `src/browser` and `src/platform` | [`docs/porting.md`](docs/porting.md) |
 | the Linux GTK4 port: building, running, testing in a headless compositor, its windows, input, menus, dialogs, main loop | [`docs/gtk.md`](docs/gtk.md) |
 | the modern macOS port (AppKit): building, running, snapshots, its windows, input, menus, dialogs, main loop, packaging | [`docs/cocoa.md`](docs/cocoa.md) |
-| the Windows port (Win32, Windows 95 and NT 3.51 up, NT on RISC, Windows on AMD64, Itanium and ARM): building, the toolchains, the C runtime, its window and icon, the Windows test machines | [`docs/win32.md`](docs/win32.md) |
+| the Windows port (Win32, Windows 95 and NT 3.51 up, NT on RISC, Windows on AMD64, Itanium, 64-bit Alpha and ARM): building, the toolchains, the C runtime, its window and icon, the Windows test machines | [`docs/win32.md`](docs/win32.md) |
 
 | Problem | Read |
 |---|---|

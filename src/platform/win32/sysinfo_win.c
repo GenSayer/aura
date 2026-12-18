@@ -81,6 +81,7 @@ const char *au_win_machine_name(void)
     case 3: return "a PowerPC machine";
     case 5: return "an ARM machine";
     case 6: return "an Itanium machine";
+    case 7: return "a 64-bit Alpha machine";
     case 9: return "an x64 PC";
     case 12: return "an ARM64 machine";
     default: return "a PC";
@@ -109,7 +110,8 @@ static void os_name(char *out, size_t cap)
 
 /* A Windows version and processor as a user agent's platform part, in the
  * form Windows browsers sent: "Windows 95", "Windows NT 3.51", "Windows NT
- * 10.0; Win64; x64". A 32-bit x86 system names no processor. */
+ * 10.0; Win64; x64". A 32-bit x86 system names no processor, nor does
+ * 64-bit Alpha (7): Internet Explorer 5.5 there sends "Windows NT 5.0". */
 static void ua_platform(char *out, size_t cap, const OSVERSIONINFOA *v, unsigned arch, bool wow64)
 {
     unsigned long maj = v->dwMajorVersion, min = v->dwMinorVersion;
@@ -176,6 +178,7 @@ void au_win_sysinfo(AuSysInfo *s)
     case 3: cpu = "PowerPC"; break;
     case 5: cpu = "ARM"; break;
     case 6: cpu = "Itanium"; break;
+    case 7: cpu = "Alpha, 64-bit"; break;
     case 9: cpu = "x64"; break;
     case 12: cpu = "ARM64"; break;
     default: cpu = "unknown"; break;

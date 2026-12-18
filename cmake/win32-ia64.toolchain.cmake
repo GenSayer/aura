@@ -4,7 +4,7 @@
 #
 # As for 32-bit ARM (cmake/win32-arm.toolchain.cmake), this build goes the
 # way of the NT RISC builds (cmake/winnt-risc.cmake): Clang and lld-link
-# from comp/built-x64-RelWithDebInfo, which has an IA-64 back end, the C
+# from comp/built-x64-PGO-ThinLTO, which has an IA-64 back end, the C
 # headers and the C99 functions of src/platform/win32/nt_crt over the
 # system's msvcrt.dll, and MinGW-w64's Windows headers, taken from the ARM64
 # toolchain (AURA_ARM64, default comp/arm64; or AURA_MINGW_INCLUDE). Those

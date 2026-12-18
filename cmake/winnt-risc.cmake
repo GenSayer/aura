@@ -1,7 +1,7 @@
 # Shared by the toolchain files for Windows NT on Alpha, MIPS and PowerPC
-# (cmake/winnt-{alpha,mips,ppc}.toolchain.cmake, docs/win32.md, "To build
+# (cmake/winnt-{alpha,axp64,mips,ppc}.toolchain.cmake, docs/win32.md, "To build
 # for NT on RISC"). Each sets, before including this file:
-#   AURA_NT_ARCH    alpha, mips or ppc
+#   AURA_NT_ARCH    alpha, axp64, mips or ppc
 #   AURA_NT_TRIPLE  Clang's target
 #   AURA_NT_FLAGS   extra compiler flags for that processor
 # and may set (the ARM build, cmake/win32-arm.toolchain.cmake, does):
@@ -12,7 +12,7 @@
 #   AURA_NT_VERSION  OS and subsystem version (default 4.0)
 #   AURA_NT_RELOCATABLE  ON: ASLR and NX marks, no fixed base
 #
-# The compiler is Clang with lld (comp/built-x64-RelWithDebInfo, or
+# The compiler is Clang with lld (comp/built-x64-PGO-ThinLTO, or
 # AURA_NT_LLVM). Windows headers and the system's import libraries are the
 # period SDK's (comp/ALPHA_SDK, comp/MIPS_SDK, comp/PPC_SDK, or
 # AURA_NT_SDK); the C headers and the C99 functions crtdll.dll lacks are
@@ -24,7 +24,7 @@ set(AURA_NT_RISC ON)
 
 get_filename_component(_aura_root "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
 if(NOT AURA_NT_LLVM)
-    set(AURA_NT_LLVM "${_aura_root}/comp/built-x64-RelWithDebInfo")
+    set(AURA_NT_LLVM "${_aura_root}/comp/built-x64-PGO-ThinLTO")
 endif()
 set(AURA_NT_LLVM "${AURA_NT_LLVM}" CACHE PATH "Clang and lld with Alpha, MIPS and PowerPC COFF")
 if(NOT AURA_NT_SDK)

@@ -3,7 +3,7 @@
 #
 # There is no MinGW-w64 toolchain for ARMv7 here, so this build goes the
 # way of the NT RISC builds (cmake/winnt-risc.cmake): Clang and lld-link
-# from comp/built-x64-RelWithDebInfo, the C headers and the C99 functions
+# from comp/built-x64-PGO-ThinLTO, the C headers and the C99 functions
 # of src/platform/win32/nt_crt, over msvcrt.dll instead of crtdll.dll. The
 # Windows headers are MinGW-w64's, which know ARM, taken from the ARM64
 # toolchain (AURA_ARM64, default comp/arm64; or AURA_MINGW_INCLUDE); the

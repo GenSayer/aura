@@ -2,11 +2,26 @@
 # RISC"): import libraries for crtdll.dll, and the C99 functions it lacks.
 set(AURA_NT_MACHINE ${CMAKE_SYSTEM_PROCESSOR})
 set(AURA_NT_DEFS crtdll)
+# 64-bit Alpha (cmake/winnt-axp64.toolchain.cmake): the SDK's import
+# libraries, and msvcrt.dll's made from crtdll.def's list as below.
 # ARM and IA-64 (cmake/win32-arm.toolchain.cmake,
 # cmake/win32-ia64.toolchain.cmake): msvcrt.dll, and import libraries of
 # the system's DLLs made now from the ARM64 toolchain's lists
 # (tools/win-implibs.py), in AURA_NT_LIBDIR, where the link looks.
-if(AURA_NT_CRT_DLL STREQUAL "msvcrt")
+if(AURA_NT_ARCH STREQUAL "axp64")
+    set(AURA_NT_MACHINE alpha64)
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    execute_process(
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/win-implibs.py
+            --machine alpha64 --lib ${AURA_NT_LIB} --out ${CMAKE_CURRENT_BINARY_DIR}
+            --crt ${CMAKE_CURRENT_SOURCE_DIR}/crtdll.def --crt ${CMAKE_CURRENT_SOURCE_DIR}/crtdll-alpha.def
+        RESULT_VARIABLE _aura_implibs)
+    if(NOT _aura_implibs EQUAL 0)
+        message(FATAL_ERROR "tools/win-implibs.py failed")
+    endif()
+    set(AURA_NT_DEFS)
+    set(AURA_NT_IMPORT_LIBS ${CMAKE_CURRENT_BINARY_DIR}/msvcrt.lib)
+elseif(AURA_NT_CRT_DLL STREQUAL "msvcrt")
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     set(_aura_implib_tool)
     if(AURA_NT_ARCH STREQUAL "ia64")

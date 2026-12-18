@@ -9,12 +9,18 @@ bytes at a(base) as a read-modify-write: ldq_u of the quadword holding a
 high quadword and of the low one. Each stq_u writes a whole quadword: its
 own bytes new, the others from its ldq_u snapshot. If another store changed
 one of those others after the snapshot, the stq_u writes the old value
-back. Clang release 20261215.1 schedules code that does this.
+back. Clang release 20261215.1 scheduled code that does this; release
+20261218.1 does not.
 
 This disassembles each file with llvm-objdump, follows each stq_u's value
 back through msk, ins and bis to its ldq_u and the msk's size, and replays
 the stores of straight-line code (cut at every branch and call) for each
-alignment of the base register, 0 to 7, byte by byte.
+alignment of the base address, 0 to 7, byte by byte. Addresses made from
+one register by lda, addq, subq and copies count as one base.
+
+Two bases may still lie in one quadword (two small variables side by side),
+which no replay can tell. So it also reports any other store between an
+ldq_u and the stq_u that writes its quadword back.
 
 It also reports each instruction of the later extensions (byte and word
 memory access, moves between integer and floating-point registers, square
@@ -85,6 +91,20 @@ def check(path, objdump):
     found = 0
     fn = '?'
     regs, events, reads, t = {}, [], {}, 0
+    sym = {}        # register -> (base, offset) of the address it holds
+    last = None     # the last store: (time, base, offset of its first byte, size)
+    count = 0       # stores checked
+
+    def where_is(reg):
+        if reg not in sym:
+            sym[reg] = (f'{reg}@{t}', 0)
+        return sym[reg]
+
+    def number(x):
+        try:
+            return int(x, 0)
+        except ValueError:
+            return None
 
     def report(msg):
         print(f'{path}: {fn}+{msg}')
@@ -93,7 +113,7 @@ def check(path, objdump):
         fm = func_re.match(line)
         if fm:
             found += replay(events, reads, report)
-            regs, events, reads = {}, [], {}
+            regs, events, reads, sym, last = {}, [], {}, {}, None
             fn = fm.group(1)
             continue
         m = insn_re.match(line)
@@ -106,28 +126,50 @@ def check(path, objdump):
             found += 1
         if op in BRANCH:
             found += replay(events, reads, report)
-            regs, events, reads = {}, [], {}
+            regs, events, reads, sym, last = {}, [], {}, {}, None
             continue
         mm = memop_re.match(args)
         if mm:
             reg, off, base = mm.group(1), int(mm.group(2), 0), mm.group(3)
             if off >= 0x8000:
                 off -= 0x10000
+            root, at = where_is(base)
+            off += at
             if op == 'ldq_u':
                 reads[len(reads)] = t
                 regs[reg] = (len(reads) - 1, None, None)
+                sym[reg] = (f'{reg}@{t}', 0)
             elif op == 'stq_u':
                 info = regs.get(reg)
                 if info and info[1]:
-                    events.append(('s', base, off, info[1], info[2], info[0], t, f'0x{addr}'))
+                    first = off - (info[1] - 1 if info[2] == 'h' else 0)
+                    this = (root, first, info[1])
+                    if last and last[0] > reads[info[0]] and last[1:] != this:
+                        report(f'0x{addr}: stq_u writes back a quadword read before another store')
+                        found += 1
+                    events.append(('s', root, off, info[1], info[2], info[0], t, f'0x{addr}'))
+                    last = (t,) + this
+                    count += 1
                 else:
-                    events.append(('p', base, off, 8, t))
+                    events.append(('p', root, off, 8, t))
+                    last = (t, root, off, 8)
             elif op in STORE:
-                events.append(('p', base, off, STORE[op], t))
-            else:
-                regs.pop(reg, None)  # a load or lda/ldah: the register is new
+                events.append(('p', root, off, STORE[op], t))
+                last = (t, root, off, STORE[op])
+            else:  # a load or lda/ldah: the register is new
+                regs.pop(reg, None)
+                sym[reg] = (root, off) if op == 'lda' else (f'{reg}@{t}', 0)
             continue
         ops = [a.strip().lstrip('$') for a in args.split(',')]
+        if ops and ops[-1]:
+            new = (f'{ops[-1]}@{t}', 0)
+            if len(ops) == 3 and op in ('addq', 'subq') and number(ops[1]) is not None and \
+                    not args.split(',')[1].strip().startswith('$'):
+                root, at = where_is(ops[0])
+                new = (root, at + number(ops[1]) * (1 if op == 'addq' else -1))
+            elif op in ('mov', 'bis', 'or') and (len(ops) == 2 or ops[0] == ops[1] or ops[1] == '31'):
+                new = where_is(ops[0])
+            sym[ops[-1]] = new
         if len(ops) == 3:
             ra, rb, rc = ops
             km = re.fullmatch(r'msk([bwlq])([lh])', op)
@@ -141,7 +183,7 @@ def check(path, objdump):
         elif ops and ops[-1]:
             regs.pop(ops[-1], None)
     found += replay(events, reads, report)
-    return found
+    return found, count
 
 
 def main():
@@ -149,11 +191,13 @@ def main():
     ap.add_argument('--objdump', default='llvm-objdump')
     ap.add_argument('files', nargs='+')
     args = ap.parse_args()
-    total = sum(check(f, args.objdump) for f in args.files)
+    results = [check(f, args.objdump) for f in args.files]
+    total = sum(r[0] for r in results)
     if total:
         print(f'check-alpha-rmw: {total} problem(s)', file=sys.stderr)
         return 1
-    print(f'check-alpha-rmw: {", ".join(args.files)}: no lost stores, '
+    print(f'check-alpha-rmw: {", ".join(args.files)}: no lost stores '
+          f'among {sum(r[1] for r in results)} read-modify-writes, '
           f'no instructions the 21064 lacks')
     return 0
 

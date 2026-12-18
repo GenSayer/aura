@@ -1,4 +1,4 @@
-/* The period SDK's <windows.h> (comp/*_SDK/MSTOOLS/include). Its headers
+/* The period SDK's <windows.h> (comp/*_SDK). Its headers
  * ask for Microsoft's compiler by _MSC_VER, which the build otherwise
  * hides so that the engine and third-party code take their GNU C paths
  * (cmake/winnt-risc.cmake). */
@@ -30,6 +30,8 @@
 #define _InterlockedExchange au_sdk_InterlockedExchange
 #define _InterlockedCompareExchange au_sdk_InterlockedCompareExchange
 #define _InterlockedExchangeAdd au_sdk_InterlockedExchangeAdd
+#define _InterlockedExchangePointer au_sdk_InterlockedExchangePointer
+#define _InterlockedCompareExchangePointer au_sdk_InterlockedCompareExchangePointer
 #ifdef AU_NT_TIMEVAL /* sys/time.h came first */
 #define timeval au_sdk_timeval
 #endif
@@ -70,6 +72,8 @@ __declspec(dllimport) int WINAPI __WSAFDIsSet(SOCKET s, fd_set *set);
 #undef _InterlockedExchange
 #undef _InterlockedCompareExchange
 #undef _InterlockedExchangeAdd
+#undef _InterlockedExchangePointer
+#undef _InterlockedCompareExchangePointer
 /* rpcndr.h's names for IDL types. */
 #undef small
 #undef hyper

@@ -8,8 +8,8 @@ behaviour is in [`browser-chrome.md`](browser-chrome.md).
 
 One x86 executable runs on Windows 95, NT 3.51 and everything later.
 There are also builds for 64-bit Windows (AMD64), for 64-bit Windows on
-Itanium (IA-64), for NT 4.0 on Alpha, MIPS and PowerPC, and for Windows
-on ARM.
+Itanium (IA-64) and on Alpha (AXP64), for NT 4.0 on Alpha, MIPS and
+PowerPC, and for Windows on ARM.
 
 ## To build and run
 
@@ -30,8 +30,7 @@ cmake --build build/win32 -j 16
 | run with a throwaway profile | set `AURA_PROFILE` to an empty folder first |
 | run with the bundled fonts only | set `AURA_NO_SYSTEM_FONTS=1` |
 | point it at another assets folder | set `AURA_ASSETS` |
-| build for another processor | "To build for NT on RISC", "To build for AMD64", "To build for Itanium", "To build for ARM" |
-| build Alpha for the 21064 | add `-DAURA_NT_ALPHA_EV4=ON`; for the zip, `AURA_ALPHA_EV4=1 tools/package-win32.sh alpha` ("To build for NT on RISC") |
+| build for another processor | "To build for NT on RISC", "To build for 64-bit Alpha", "To build for AMD64", "To build for Itanium", "To build for ARM" |
 | build x86 with another C runtime | add `-DAURA_WIN32_CRT=msvcrt` or `ucrt` ("The C runtime") |
 | make the zip | `tools/package-win32.sh` ("Packaging") |
 
@@ -54,7 +53,8 @@ The build must finish without warnings, and the tests must still pass
 | Windows 9x | Windows 95 retail (4.00.950) | fibers, most `...W` calls, a random generator, `WM_MOUSEWHEEL` |
 | Windows NT, x86 | NT 3.51 SP5 | Winsock 2, a random generator, the Explorer, `DEFAULT_GUI_FONT` |
 | Processor, x86 | Pentium | `cmov`, `fcomi`, MMX, SSE |
-| NT on RISC | NT 4.0 on Alpha (21264 up; the EV4 build 21064 up), MIPS and PowerPC | as NT 3.51 |
+| NT on RISC | NT 4.0 on Alpha (21064 up), MIPS and PowerPC | as NT 3.51 |
+| 64-bit Windows, Alpha | Windows build 2210 (5.0), never released, on a 21164A | |
 | 64-bit Windows, AMD64 | Windows XP x64 Edition (5.2) | |
 | 64-bit Windows, IA-64 | Windows XP 64-Bit Edition Version 2002 (5.1) | |
 | Windows on ARM | Windows 10 on ARM64; Windows RT 8.1 and Windows 10 on 32-bit ARM | |
@@ -78,9 +78,9 @@ The build must finish without warnings, and the tests must still pass
 | `comp/i586` | MinGW-w64 GCC 16.2.1, `--with-arch=pentium` | `Aura.exe` for x86 |
 | `comp/x64` | MinGW-w64 GCC 16.2.1 | `Aura.exe` for AMD64; the tests; tools run during a build (`jsprelude`) |
 | `comp/arm64` | MinGW-w64 GCC 16.2.1 | `Aura.exe` for ARM64; the Windows headers for 32-bit ARM and IA-64 |
-| `comp/built-x64-RelWithDebInfo` | Clang 24 (release 20261215.1) with Alpha, MIPS, PowerPC and IA-64 COFF, `lld`, `llvm-rc` | `Aura.exe` for MIPS, PowerPC, 32-bit ARM and IA-64 |
-| `comp/oldcomp/built-x64-RelWithDebInfo` | the Clang 24 before it (commit d0aa4d5) | `Aura.exe` for Alpha |
+| `comp/built-x64-PGO-ThinLTO` | Clang 24 (release 20261218.1) with Alpha, MIPS, PowerPC and IA-64 COFF, `lld`, `llvm-rc` | `Aura.exe` for Alpha (32-bit and 64-bit), MIPS, PowerPC, 32-bit ARM and IA-64 |
 | `comp/*_SDK` | Win32 SDK, August 1996 (no compiler) | headers and import libraries for NT on RISC |
+| `comp/AXP64_SDK` | Platform SDK with 64-bit Alpha libraries (`MSSDK/Lib/Win64`) | headers and import libraries for 64-bit Alpha |
 
 The MinGW-w64 builds are from
 <https://github.com/Alex313031/mingw-build/releases>, and the Clang from
@@ -162,38 +162,16 @@ one about the SDK libraries' `.debug$S`.
 
 On Alpha only:
 
-- Alpha has two builds, chosen by `AURA_NT_ALPHA_EV4`, because Clang
-  release 20261215.1 has two Alpha bugs, reported with reproducers from
-  `run/alpha-clang-bugs` (2026-12-15):
-  - For the 21064 (EV4) and 21164 (EV5), which have no byte or word
-    stores, it writes each such store as a read-modify-write of the
-    whole quadword, and its schedulers move the read of one past the
-    write of the next, so neighbouring stores are lost. Built so, Aura
-    copied only half of each DNS answer and could not connect (ES40).
-  - With byte and word stores (21164A and later), it crashes in
-    instruction selection on `nt_crt.c`'s `format` and on Mbed TLS's
-    `ssl_client.c` and `ssl_msg.c`.
-- The default build uses the Clang before that release, commit d0aa4d5,
-  in `comp/oldcomp/built-x64-RelWithDebInfo` (`AURA_NT_LLVM` overrides),
-  for the 21264 (EV6): for earlier models it loops for ever on some
-  floating-point code. It also cannot lower the floor family and the
-  other math builtins for Alpha, so they stay calls (`-fno-builtin-floor`
-  and so on), takes `va_list` for one pointer where NT passes a pair
-  (`nt_crt`'s `stdarg.h` declares the pair), and passes pointer constants
-  of 0x80000000 and up zero-extended, where NT wants them sign-extended
-  (`win32.h` wraps the registry calls on the root keys). The toolchain
-  defines `AU_NT_ALPHA_OLD_CLANG` for these workarounds.
-- `-DAURA_NT_ALPHA_EV4=ON` uses release 20261215.1 for the 21064, so the
-  program runs on every Alpha NT ran on. `-mllvm -pre-RA-sched=linearize
-  -mllvm -enable-misched=false -mllvm -disable-post-ra` keep the
-  read-modify-writes in program order, and after linking
-  `tools/check-alpha-rmw.py` disassembles `Aura.exe` and fails the build
-  on any store that can still be lost, or on an instruction the 21064
-  lacks. The check replays each run of straight-line code for every
-  alignment of its base register. On release 20261215.1's code without
-  the options it finds the lost DNS address in `net_win.c`. With them it
-  finds nothing in Aura's 11,914 `stq_u` (2026-12-15). Drop the options
-  and the check once a Clang orders these stores itself.
+- The build is for the 21064 (EV4), so it runs on every Alpha NT ran on.
+  It needs Clang release 20261218.1 or later.
+- The 21064 and 21164 have no byte or word stores. Clang writes each as a
+  read-modify-write of the whole quadword, and release 20261215.1 moved
+  the read of one past the write of the next, so neighbouring stores were
+  lost: Aura copied half of each DNS answer and could not connect.
+  After linking, `tools/check-alpha-rmw.py` disassembles `Aura.exe` and
+  fails the build on any store that can be lost, or on an instruction the
+  21064 lacks. It found none among 11,883 read-modify-writes (release
+  20261218.1, 2026-12-18).
 - Every thread and fiber must call `nt_fp_init` (`nt_crt`'s `math.h`)
   before it computes. Otherwise the first inexact result ends the program
   (0xC000008F).
@@ -210,6 +188,30 @@ On MIPS, Clang calls the 64-bit helpers of Microsoft's compiler
 the C99 functions and 64-bit division that `crtdll.dll` lacks. To call
 another `crtdll.dll` function, add it to `crtdll.def`, from which
 `llvm-lib` makes the import library.
+
+## To build for 64-bit Alpha
+
+To build for the 64-bit Windows that Microsoft made for Alpha (AXP64) and
+never released, run:
+
+```sh
+cmake -S . -B build/winnt-axp64 -G "MinGW Makefiles" \
+    -DCMAKE_MAKE_PROGRAM="$(cygpath -am comp/x64/bin/mingw32-make.exe)" \
+    -DCMAKE_TOOLCHAIN_FILE=cmake/winnt-axp64.toolchain.cmake
+cmake --build build/winnt-axp64 -j 8
+```
+
+- The image is PE32+, machine 0x284, version 5.0. The 32-bit Alpha build
+  is another machine type (0x184).
+- It is built as NT on RISC is, with `nt_crt` over the system's 64-bit
+  `msvcrt.dll`. `tools/win-implibs.py` makes that import library:
+  `time_t` is 64 bits, so `time` is `_time64`, and `nt_crt` supplies
+  `difftime`. The `_Ots` division helpers come from `msvcrt.dll`.
+- It is for the 21164A (EV56), whose byte and word instructions the
+  system's own DLLs use, so `tools/check-alpha-rmw.py` does not run.
+- `nt_crt/include/nt_sdk_fill.h` and `windows.h` hold what differs
+  between this SDK and the 1996 one.
+- The import check uses the lists of build 2210 (`refs/imports/axp64`).
 
 ## To build for AMD64
 
@@ -240,7 +242,7 @@ cmake --build build/win32-ia64 -j 8
 
 The expected linker warning is `.idata=.rdata: already merged`.
 
-- It is built as 32-bit ARM is: Clang 24 (release 20261215.1 or later),
+- It is built as 32-bit ARM is: Clang 24 (`comp/built-x64-PGO-ThinLTO`),
   `nt_crt` over `msvcrt.dll`, MinGW-w64's headers from the ARM64
   toolchain and import libraries made by `tools/win-implibs.py`, here
   with `llvm-lib`, since `llvm-dlltool` does not know IA-64.
@@ -285,19 +287,21 @@ For 32-bit ARM (ARMv7), use `-B build/win32-arm` and
 
 ## To check imports
 
-Each link of an x86, RISC or IA-64 build runs `tools/check-imports.py`,
+Each link of an x86, RISC, AXP64 or IA-64 build runs `tools/check-imports.py`,
 which fails the build and deletes `Aura.exe` when:
 
 - an import is not in the NT 3.51 export list for its DLL (XP 64-Bit
-  Edition's for IA-64). Call that function through `GetProcAddress`;
-- an import is by ordinal, except from `wsock32` and `comctl32` on RISC,
+  Edition's for IA-64, build 2210's for AXP64). Call that function
+  through `GetProcAddress`;
+- an import is by ordinal, except from `wsock32` and `comctl32` on RISC and AXP64,
   where the SDK's libraries use fixed ordinals;
 - the image has delay-load imports;
 - the x86 code holds an instruction a Pentium lacks.
 
 The lists are `refs/imports/DLL.txt` for x86 (NT 3.51 SP5),
-`refs/imports/ARCH/DLL.txt` for RISC, and `refs/imports/ia64/DLL.txt`
-(Windows XP 64-Bit Edition Version 2002 SP1). Keep only these lists in
+`refs/imports/ARCH/DLL.txt` for RISC, `refs/imports/axp64/DLL.txt`
+(Windows build 2210) and `refs/imports/ia64/DLL.txt` (Windows XP 64-Bit
+Edition Version 2002 SP1). Keep only these lists in
 the folder.
 
 | To | Run |
@@ -335,7 +339,7 @@ ctest --test-dir build/win64-test -j 16 --output-on-failure
   ([`ci-and-releases.md`](ci-and-releases.md)).
 
 Then try the build on the old systems ("Test machines"). What has been
-tried by hand, up to 2026-12-11:
+tried by hand, up to 2026-12-18:
 
 | System | Tried |
 |---|---|
@@ -344,8 +348,10 @@ tried by hand, up to 2026-12-11:
 | Windows 95 retail | the same, but not the Cookies, Page Source, Network, Performance and Report a Problem windows |
 | NT 3.51 SP5 | as Windows 95 |
 | Windows 95 retail and NT 3.51 SP5, the x86 Release zip with these changes | Hacker News over HTTPS, quitting; on NT 3.51 also a new tab closed with Ctrl+W (QEMU, 2026-12-15) |
-| NT 4.0 SP2 on PowerPC, SP1 on MIPS, SP6 on Alpha | browsing over HTTPS; on PowerPC also the drawn chrome and About. Alpha Release zip from the older Clang: Hacker News over HTTPS, quitting (ES40, 2026-12-15); the EV4 zip (`AURA_ALPHA_EV4=1`): the same (ES40, 2026-12-15; ES40 is a 21264, so `tools/check-alpha-rmw.py` vouches for the instructions). MIPS Release zip from release 20261215.1: Hacker News and Wikipedia over HTTPS, a new tab, closing it with Ctrl+W, quitting (QEMU `sni-rm300`, 2026-12-15). PowerPC Release zip from release 20261215.1: the same (QEMU `40p`, 2026-12-15) |
-| Windows XP 64-Bit Edition Version 2002 SP1 (QEMU `itanium-vpc`), the IA-64 Release zip | Wikipedia and Hacker News over HTTPS, a new tab, closing it with Ctrl+W, System Status, the Console, the profile (2026-12-15) |
+| NT 4.0 SP6 on Alpha (ES40), the build for the 21064 | Hacker News over HTTPS, a new tab, closing it with Ctrl+W, About, the default browser button, quitting, the arithmetic checks below (2026-12-18); ES40 is a 21264, so `tools/check-alpha-rmw.py` vouches for the instructions |
+| NT 4.0 SP2 on PowerPC (QEMU `40p`) and SP1 on MIPS (QEMU `sni-rm300`) | Hacker News and Wikipedia over HTTPS, a new tab, closing it with Ctrl+W, About, quitting, 2,200 checks of 64-bit arithmetic in script (2026-12-18) |
+| 64-bit Windows build 2210 on Alpha (ES40), the AXP64 build | the same (2026-12-18) |
+| Windows XP 64-Bit Edition Version 2002 SP1 (QEMU `itanium-vpc`), the IA-64 Release zip | Wikipedia and Hacker News over HTTPS, a new tab, closing it with Ctrl+W, System Status, the Console, the profile (2026-12-15); with Clang release 20261218.1 also About, quitting and the arithmetic checks (2026-12-18) |
 | Windows Server 2003 SP2 for Itanium (QEMU `itanium2-vpc`), the IA-64 build | the start page, Wikipedia and Hacker News over HTTPS, opening and closing tabs, About, System Status, the Console, the profile; the Release zip, with links and Back (2026-12-14) |
 
 ## Test machines
@@ -418,7 +424,8 @@ To test in the MIPS machine, run its `run.cmd` line with `-nic
 user,model=pcnet` in place of the tap card, without `-mcp on`, and with
 qcow2 overlays over its two disks and a copy of `nvram-smp4.bin`. A
 disk image from `tools/fatimg.py` on SCSI id 2 shows as E:. The machine
-logs on by itself and runs in 16 colours, so orange shows as red.
+logs on by itself. Its display has 256 colours, of which Aura gets only
+16, so orange shows as red (the known gaps below).
 
 To test in the PowerPC machine, run its `run.cmd` line with `-netdev
 user,id=n0` in place of the tap, with qcow2 overlays over its two disks
@@ -435,21 +442,28 @@ both get 10.0.2.15 and only one the gateway. Files go in on a FAT image
 from `tools/fatimg.py`, added as one more `disk0.N` with `format =
 "raw"`; NT 4.0 shows it as E:.
 
+64-bit Windows build 2210 runs in ES40 too:
+
+- It finds the FAT image as new hardware and asks about unsigned drivers;
+  answer Yes. The image is E: there.
+- `slirp` does not pass 10.0.2.2 on to the host's 127.0.0.1. Reach a
+  server on the host by the host's own network address, or open files
+  from E: as `file:///e:/...`.
+- Keys reach the guest only after a click inside its screen. Ctrl+F10
+  gives the mouse back.
+
 ## Packaging
 
 To make the zip, run in Git Bash:
 
 ```sh
-tools/package-win32.sh [x86|amd64|ia64|alpha|mips|ppc|arm|arm64] [OUTDIR]
+tools/package-win32.sh [x86|amd64|ia64|alpha|axp64|mips|ppc|arm|arm64] [OUTDIR]
 ```
 
 It makes a Release build and packs `Aura.exe`, the fonts, the root store,
 the licences and `packaging/win32/README.txt` as
 `dist/win32/Aura-VERSION-win32-x86.zip` (8.2 MB for x86). The same commit
 and toolchain give the same bytes.
-
-With `AURA_ALPHA_EV4=1`, `alpha` makes the build for the 21064 as
-`Aura-VERSION-win32-alpha-ev4.zip` (8.2 MB; the EV6 zip is 7.8 MB).
 
 - A Release build looks for its assets only in `$AURA_ASSETS` and beside
   `Aura.exe`, and holds no path of the build machine.
@@ -599,9 +613,13 @@ Aura's own string names the real Windows. `au_win_set_ua_platform`
 | the x86 build on 64-bit Windows | `Windows NT 10.0; WOW64` |
 | the AMD64 and ARM64 builds | `Windows NT 10.0; Win64; x64`, `Windows NT 10.0; ARM64` |
 | the IA-64 build | `Windows NT 5.2; Win64; IA64` |
+| the AXP64 build | `Windows NT 5.0` |
 | NT on RISC | `Windows NT 4.0; Alpha`, `MIPS` or `PPC` |
 
 - Windows 11 says 10.0, as in other browsers.
+- The AXP64 build names no processor because Internet Explorer 5.5 in
+  build 2210 names none: it sends `Mozilla/4.0 (compatible; MSIE 5.5;
+  Windows NT 5.0)` (2026-12-18).
 - `navigator.oscpu` is the platform part of the string being sent.
 - If a site refuses an old system, choose Chrome or Firefox in
   Preferences > Network > Identify as. They send `Windows NT 10.0;
@@ -670,23 +688,23 @@ argument by hand, use PowerShell: Git Bash turns it into a path.
   open web addresses.
 - Develop > Tests > Timing Test and Paint Benchmark only beep, and
   bookmarks cannot be dragged, as on GTK.
+- On a 256-colour display Aura sets no palette and does not dither, so
+  pages and images show in the 16 system colours (NT 4.0 on MIPS,
+  2026-12-18). Page drawing goes through `au_win_blit` (`winutil_win.c`).
 - The start page and System Status speak of the Mac, and the start page
   has no dark style.
 - The entropy pool is a copy of the Mac OS 9 port's, not shared code.
 - The import check has no lists for Windows 95, which lacks some calls
   NT 3.51 has.
-- Not tried: the EV4 Alpha build on a 21064 or 21164 (ES40 emulates a 21264); the IA-64 build on Server 2008;
-  the AMD64 build before Windows 11; the
+- Not tried: the Alpha build on a 21064 or 21164 (ES40 emulates a 21264);
+  the IA-64 build on Server 2008; the AMD64 build before Windows 11; the
   32-bit ARM build;
   NT 3.51 on RISC; Windows 98, Me, 2000, XP, Vista, 7, 8 and 10, and
-  NT 4.0 on x86; the default browser button on Vista, 7 and Alpha. The
+  NT 4.0 on x86; the default browser button on Vista and 7. The
   ARM64 build has not been tried on the development machine.
 - The CI jobs have not run yet.
 
 ## Future work
 
-- Once a Clang fixes the two Alpha bugs of release 20261215.1, build
-  Alpha with it alone: drop the older Clang and its workarounds (the
-  builtin list, `stdarg.h`, the registry wrappers), and the EV4 build's
-  ordering options and check.
+- Give a 256-colour display a palette, and dither to it.
 - Rebasing the port onto a later `main`, if needed.

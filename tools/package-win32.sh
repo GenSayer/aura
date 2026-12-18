@@ -4,9 +4,10 @@
 # Usage: tools/package-win32.sh [ARCH] [OUTDIR]     (default: x86 dist/win32)
 #
 # ARCH is x86 (Windows 95, NT 3.51 and later), alpha, mips or ppc (NT 4.0
-# on those processors), amd64 (64-bit Windows XP and later), ia64 (64-bit
-# Windows XP and Server 2003 on Itanium), arm (Windows RT and Windows 10 on
-# 32-bit ARM) or arm64 (Windows 10 and 11 on ARM64).
+# on those processors), axp64 (the unreleased 64-bit Windows on Alpha),
+# amd64 (64-bit Windows XP and later), ia64 (64-bit Windows XP and Server
+# 2003 on Itanium), arm (Windows RT and Windows 10 on 32-bit ARM) or arm64
+# (Windows 10 and 11 on ARM64).
 # Writes OUTDIR/Aura-VERSION-win32-ARCH.zip: a folder Aura with Aura.exe,
 # its assets (fonts, the root certificates), the licences and a read-me.
 # The same commit and toolchain give the same zip.
@@ -21,9 +22,6 @@
 #                 on amd64 msvcrt (default) or ucrt; on arm64 ucrt
 #                 (default) or msvcrt. Any but the default names the zip
 #                 Aura-VERSION-win32-ARCH-CRT.zip
-#   AURA_ALPHA_EV4  alpha only: 1 builds for the 21064 with Clang release
-#                 20261215.1 (cmake/winnt-alpha.toolchain.cmake) and names
-#                 the zip Aura-VERSION-win32-alpha-ev4.zip
 #   AURA_HOST_CC  compiler for tools run during the build (default
 #                 comp/x64/bin/gcc.exe)
 #   MAKE_PROGRAM  mingw32-make.exe (default comp/x64/bin/mingw32-make.exe)
@@ -35,9 +33,9 @@ out=${2:-dist/win32}
 build=${BUILD_DIR:-build/package-win32-$arch}
 case $arch in
     x86) tc=cmake/win32-i586.toolchain.cmake ;;
-    alpha | mips | ppc) tc=cmake/winnt-$arch.toolchain.cmake ;;
+    alpha | axp64 | mips | ppc) tc=cmake/winnt-$arch.toolchain.cmake ;;
     amd64 | ia64 | arm | arm64) tc=cmake/win32-$arch.toolchain.cmake ;;
-    *) echo "usage: $0 [x86|amd64|ia64|alpha|mips|ppc|arm|arm64] [OUTDIR]" >&2; exit 2 ;;
+    *) echo "usage: $0 [x86|amd64|ia64|alpha|axp64|mips|ppc|arm|arm64] [OUTDIR]" >&2; exit 2 ;;
 esac
 case $arch in
     x86) defcrt=crtdll ;;
@@ -49,10 +47,6 @@ crt=${AURA_WIN32_CRT:-$defcrt}
 name=$arch
 if [ -n "$defcrt" ] && [ "$crt" != "$defcrt" ]; then
     name=$arch-$crt
-    build=${BUILD_DIR:-build/package-win32-$name}
-fi
-if [ "$arch" = alpha ] && [ "${AURA_ALPHA_EV4:-0}" = 1 ]; then
-    name=alpha-ev4
     build=${BUILD_DIR:-build/package-win32-$name}
 fi
 command -v cmake >/dev/null || PATH="/c/Program Files/CMake/bin:$PATH"
@@ -69,7 +63,6 @@ cmake -S . -B "$build" -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release \
     ${AURA_AMD64:+-DAURA_AMD64="$(cygpath -am "$AURA_AMD64")"} \
     ${AURA_ARM64:+-DAURA_ARM64="$(cygpath -am "$AURA_ARM64")"} \
     ${AURA_WIN32_CRT:+-DAURA_WIN32_CRT="$AURA_WIN32_CRT"} \
-    $([ "$name" = alpha-ev4 ] && echo -DAURA_NT_ALPHA_EV4=ON) \
     ${AURA_HOST_CC:+-DAURA_HOST_CC="$(cygpath -am "$AURA_HOST_CC")"} >/dev/null
 cmake --build "$build" -j "${JOBS:-8}" --target Aura
 

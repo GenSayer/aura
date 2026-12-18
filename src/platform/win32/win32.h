@@ -53,31 +53,6 @@
 #include "net/transfer.h"
 #include "platform/platform.h"
 
-#if defined(__alpha__) && defined(AU_NT_ALPHA_OLD_CLANG)
-/* NT on Alpha wants a 32-bit argument sign-extended in its register. The
- * Clang before release 20261215.1 zero-extends pointers, so the root keys
- * (0x80000000 and up) arrived as other numbers and each call on them
- * failed with ERROR_INVALID_HANDLE. An integer argument is passed right
- * (docs/win32.md, "To build for NT on RISC"). */
-static inline LONG au_win_reg_open(LONG k, LPCSTR sub, DWORD opt, REGSAM sam, PHKEY out)
-{
-    return ((LONG(WINAPI *)(LONG, LPCSTR, DWORD, REGSAM, PHKEY))(void (*)(void))RegOpenKeyExA)(k, sub, opt, sam, out);
-}
-static inline LONG au_win_reg_create(LONG k, LPCSTR sub, DWORD res, LPSTR cls, DWORD opt, REGSAM sam,
-                                     LPSECURITY_ATTRIBUTES sa, PHKEY out, LPDWORD disp)
-{
-    return ((LONG(WINAPI *)(LONG, LPCSTR, DWORD, LPSTR, DWORD, REGSAM, LPSECURITY_ATTRIBUTES, PHKEY,
-                            LPDWORD))(void (*)(void))RegCreateKeyExA)(k, sub, res, cls, opt, sam, sa, out, disp);
-}
-static inline LONG au_win_reg_delete(LONG k, LPCSTR sub)
-{
-    return ((LONG(WINAPI *)(LONG, LPCSTR))(void (*)(void))RegDeleteKeyA)(k, sub);
-}
-#define RegOpenKeyExA(k, ...) au_win_reg_open((LONG)(k), __VA_ARGS__)
-#define RegCreateKeyExA(k, ...) au_win_reg_create((LONG)(k), __VA_ARGS__)
-#define RegDeleteKeyA(k, sub) au_win_reg_delete((LONG)(k), sub)
-#endif
-
 /* Window messages of the port. */
 enum {
     AU_WM_SOCKET = WM_USER + 1, /* WSAAsyncSelect: a socket is ready */

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Make import libraries of Windows DLLs for a processor that has no
 toolchain of its own here (the 32-bit ARM and Itanium builds, docs/win32.md
-"To build for ARM" and "To build for Itanium").
+"To build for ARM" and "To build for Itanium"). The 64-bit Alpha build has
+the SDK's and uses only --crt.
 
 The names a DLL exports are read from another toolchain's MinGW-w64 import
 library of it (llvm-nm lists its __imp_ symbols), written to a .def file
@@ -12,12 +13,14 @@ same names are exported by the DLL on every processor Windows runs on.
 With --crt, it also makes msvcrt.lib from src/platform/win32/nt_crt's
 crtdll.def: the same functions from msvcrt.dll, less those nt_crt makes
 itself, with C's time functions taken from the ones of nt_crt's time_t:
-on ARM the 32-bit ones (_time32 and its family); on IA-64 the 64-bit ones
-(_time64), since msvcrt.dll there has no 32-bit ones.
+on ARM the 32-bit ones (_time32 and its family); on IA-64 and 64-bit Alpha
+the 64-bit ones (_time64), since msvcrt.dll there has no 32-bit ones.
 
 Usage:
   tools/win-implibs.py --nm LLVM-NM --dlltool LLVM-DLLTOOL --machine arm
-      [--lib LLVM-LIB] --from DIR --out DIR [--crt crtdll.def] NAME...
+      [--lib LLVM-LIB] --from DIR --out DIR [--crt crtdll.def]... NAME...
+  tools/win-implibs.py --machine alpha64 --lib LLVM-LIB --out DIR
+      --crt crtdll.def --crt crtdll-alpha.def
 """
 
 import argparse
@@ -31,7 +34,8 @@ import sys
 # for Itanium has no _wassert, but atexit and _assert).
 CRT_DROP = {"__GetMainArgs"}
 CRT_ADD = ["__getmainargs"]
-CRT_DROP_MACHINE = {"arm": {"_assert", "atexit"}, "ia64": {"difftime"}}
+CRT_DROP_MACHINE = {"arm": {"_assert", "atexit"}, "ia64": {"difftime"},
+                    "alpha64": {"difftime"}}
 CRT_ADD_MACHINE = {"arm": ["_onexit", "_wassert"]}
 CRT_RENAME = {
     "arm": {"time": "_time32", "localtime": "_localtime32",
@@ -40,6 +44,7 @@ CRT_RENAME = {
     "ia64": {"time": "_time64", "localtime": "_localtime64",
              "gmtime": "_gmtime64", "mktime": "_mktime64"},
 }
+CRT_RENAME["alpha64"] = CRT_RENAME["ia64"]
 
 
 def exports(nm, lib):
@@ -71,13 +76,13 @@ def make(tool, machine, dll, lines, out):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--nm", required=True)
-    ap.add_argument("--dlltool", required=True)
+    ap.add_argument("--nm")
+    ap.add_argument("--dlltool")
     ap.add_argument("--machine", required=True)
     ap.add_argument("--lib")
-    ap.add_argument("--from", dest="src", required=True)
+    ap.add_argument("--from", dest="src")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--crt")
+    ap.add_argument("--crt", action="append")
     ap.add_argument("names", nargs="*")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -92,8 +97,10 @@ def main():
              a.out)
     if a.crt:
         lines = []
-        with open(a.crt) as f:
-            body = f.read().split("EXPORTS", 1)[1]
+        body = ""
+        for path in a.crt:
+            with open(path) as f:
+                body += f.read().split("EXPORTS", 1)[1] + "\n"
         for line in body.split("\n"):
             w = line.split(";", 1)[0].split()
             if not w or w[0] in drop:
