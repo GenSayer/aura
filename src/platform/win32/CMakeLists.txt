@@ -43,6 +43,7 @@ add_executable(Aura WIN32
     external_win.c
     sysinfo_win.c
     winutil_win.c
+    dither_win.c
     prefswin_win.c
     listwin_win.c
     devwin_win.c

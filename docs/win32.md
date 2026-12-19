@@ -424,8 +424,8 @@ To test in the MIPS machine, run its `run.cmd` line with `-nic
 user,model=pcnet` in place of the tap card, without `-mcp on`, and with
 qcow2 overlays over its two disks and a copy of `nvram-smp4.bin`. A
 disk image from `tools/fatimg.py` on SCSI id 2 shows as E:. The machine
-logs on by itself. Its display has 256 colours, of which Aura gets only
-16, so orange shows as red (the known gaps below).
+logs on by itself. Its display has 256 colours, so use it to test those
+("A 256-colour display").
 
 To test in the PowerPC machine, run its `run.cmd` line with `-netdev
 user,id=n0` in place of the tap, with qcow2 overlays over its two disks
@@ -554,6 +554,43 @@ control.
   window lays out only at the next flush, and messages already waiting
   come first. Without it a `WM_PAINT` drew a tab that was gone, which
   crashed on NT 3.51 (2026-12-12).
+
+## A 256-colour display
+
+Windows draws a 32-bit image on a 256-colour display in its own 20
+colours, without dithering, unless the program selects a palette. So
+`au_win_blit` selects one and draws the image as indices into it. Deeper
+displays, and those of 16 colours, take the 32-bit image as before.
+
+- The palette (`dither_win.c`) is the system's 20 colours, the 6 x 6 x 6
+  cube of web colours, and 31 greys for the edges of text. A colour within
+  3 steps of one of these is drawn solid, so the chrome's face matches the
+  native controls'.
+- Any other colour gets a 4 x 4 pattern of palette colours that averages
+  to it. The pattern depends only on the pixel's place in the window, so a
+  part painted again matches what is around it. Mac OS 9's `kDitherCopy`
+  spreads the error from pixel to pixel instead.
+- Pass every message of a new top-level window that uses `au_win_blit` to
+  `au_win_palette_message`, and return `TRUE` for `WM_QUERYNEWPALETTE`.
+  The window in front gets the palette's colours; one behind another
+  program gets the nearest there are, and is painted again.
+- `AuBrowserHost.screen_bits` says 16 on such a display. At 8, the image
+  cache would dither to its own 256 colours, and drawing would dither
+  that again.
+- To test the palette and the patterns, run `ctest -R win32_dither`. To
+  see them, use the MIPS machine ("Test machines").
+
+Dithering took 5 ns a pixel on Hacker News and 6 ns on a Wikipedia
+article, 800 x 600 (the x64 host, 2026-12-18).
+
+Tried in QEMU on 2026-12-18, each with Hacker News, a Wikipedia article,
+History, and another program taking the palette and giving it back:
+
+| System | The other program | Also |
+|---|---|---|
+| NT 4.0 on MIPS | Internet Explorer | scrolling, the Console, About |
+| Windows 95 retail | Paint, with `Clouds.bmp` | quitting |
+| NT 3.51 SP5 | Paintbrush, with `winnt256.bmp` | scrolling, closing a tab, quitting |
 
 ## Appearance
 
@@ -688,9 +725,9 @@ argument by hand, use PowerShell: Git Bash turns it into a path.
   open web addresses.
 - Develop > Tests > Timing Test and Paint Benchmark only beep, and
   bookmarks cannot be dragged, as on GTK.
-- On a 256-colour display Aura sets no palette and does not dither, so
-  pages and images show in the 16 system colours (NT 4.0 on MIPS,
-  2026-12-18). Page drawing goes through `au_win_blit` (`winutil_win.c`).
+- On a 256-colour display, what Aura draws with GDI itself still uses the
+  system's colours: the icon in About and the dark look's controls. On
+  one of 16 colours nothing is dithered.
 - The start page and System Status speak of the Mac, and the start page
   has no dark style.
 - The entropy pool is a copy of the Mac OS 9 port's, not shared code.
@@ -705,5 +742,4 @@ argument by hand, use PowerShell: Git Bash turns it into a path.
 
 ## Future work
 
-- Give a 256-colour display a palette, and dither to it.
 - Rebasing the port onto a later `main`, if needed.

@@ -110,8 +110,9 @@ The cache (`cache.h`) holds one document's images by URL.
   colour cube. Both compact formats are dithered with a 4 x 4 ordered
   matrix (`au_surface_convert` in `src/paint/surface.c`). "Same as the
   screen", the default, follows the main screen's depth
-  (`AuBrowserHost.screen_bits`; only the Mac OS 9 shell gives it), so
-  it drops nothing the screen would show. Animations, SVG and images
+  (`AuBrowserHost.screen_bits`; the Mac OS 9 and Windows shells give it,
+  and Windows says 16 for 256 colours, [win32.md](win32.md)), so it
+  drops nothing the screen would show. Animations, SVG and images
   with transparency stay in 32 bits. The budget counts the compact
   size, so more images stay decoded.
 - `au_draw_image` reads compact rows as it draws (`au_surface_row`).

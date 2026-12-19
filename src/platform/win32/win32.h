@@ -17,6 +17,7 @@
  *     main.c          start, the message loop and tick, quit, session restore
  *     window.c        a browser window: buttons, address field, tabs, page, status
  *     appearance_win.c  the Appearance preference: the system's setting, the dark look
+ *     dither_win.c    the palette and the dither of a 256-colour display
  *     input.c         keys, the mouse and the wheel on the page
  *     menus.c         the menu bar and accelerators from the command table,
  *                     the command host, editing, contextual menus
@@ -201,6 +202,10 @@ int au_win_text_height(HWND hwnd, const char *ansi, int width); /* wrapped to wi
 /* Draws area of a width by height image of 32-bit pixels, rows from the
  * top, at its own place in dc. */
 void au_win_blit(HDC dc, const void *bits, int width, int height, const RECT *area);
+/* For every message of a top-level window that draws with au_win_blit: on
+ * a 256-colour display it keeps the palette when the display, the colours
+ * or the window in front change. */
+void au_win_palette_message(HWND hwnd, UINT msg, WPARAM wp);
 
 /* input.c */
 LRESULT au_win_page_input(AuWin *w, UINT msg, WPARAM wp, LPARAM lp, bool *handled);

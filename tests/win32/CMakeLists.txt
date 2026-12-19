@@ -3,6 +3,12 @@
 # Only the host build on Windows has them (docs/win32.md, "To test").
 # The second run hides the calls Windows 95 and NT 3.51 lack, so their
 # replacements run too. Sockets use the loopback address only.
+# The dither of 256-colour displays is plain C and runs everywhere.
+add_executable(test_win32_dither test_dither.c ${CMAKE_SOURCE_DIR}/src/platform/win32/dither_win.c)
+target_link_libraries(test_win32_dither aura_engine)
+target_include_directories(test_win32_dither PRIVATE ${CMAKE_SOURCE_DIR}/src/platform/win32)
+add_test(NAME win32_dither COMMAND test_win32_dither)
+
 if(WIN32)
     add_executable(test_win32_services test_services.c)
     target_link_libraries(test_win32_services aura_posix aura_engine m advapi32 shell32)

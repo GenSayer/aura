@@ -415,7 +415,10 @@ static int h_screen_bits(void *ctx)
     int bits = dc ? GetDeviceCaps(dc, BITSPIXEL) * GetDeviceCaps(dc, PLANES) : 32;
     if (dc)
         ReleaseDC(NULL, dc);
-    return bits;
+    /* 256 colours: images are dithered as they are drawn (au_win_blit), to
+     * other colours than the image cache's 256. Dithering them twice would
+     * show, so the cache keeps 16 bits. */
+    return bits == 8 ? 16 : bits;
 }
 
 void au_win_browser_host(AuBrowserHost *h)

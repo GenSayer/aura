@@ -9,6 +9,8 @@
  * the port's font instead. */
 #include "windows_win.h"
 
+#include "dither_win.h"
+
 #include <commdlg.h>
 #include <shlobj.h>
 #include <stdio.h>
@@ -60,12 +62,135 @@ int au_win_text_height(HWND hwnd, const char *ansi, int width)
     return r.bottom;
 }
 
+/* ---- A 256-colour display ----
+ * Windows would draw a 32-bit image there in its own 20 colours alone, so
+ * Aura selects a palette of its own and gives Windows indices into it
+ * (dither_win.h). Both are made at the first drawing. */
+
+static HPALETTE palette;
+static AuDither *dither;
+
+static void palette_free(void)
+{
+    if (palette)
+        DeleteObject(palette);
+    palette = NULL;
+    au_dither_free(dither);
+    dither = NULL;
+}
+
+/* False: not such a display, or Windows refused. */
+static bool palette_ready(HDC dc)
+{
+    if (!(GetDeviceCaps(dc, RASTERCAPS) & RC_PALETTE) || GetDeviceCaps(dc, SIZEPALETTE) != 256)
+        return false;
+    if (palette)
+        return true;
+    const int n = AU_DITHER_STATIC;
+    PALETTEENTRY own[2 * AU_DITHER_STATIC];
+    if (GetSystemPaletteEntries(dc, 0, (UINT)n, own) != (UINT)n ||
+        GetSystemPaletteEntries(dc, (UINT)(256 - n), (UINT)n, own + n) != (UINT)n)
+        return false;
+    uint8_t rgb[2 * AU_DITHER_STATIC][3];
+    for (int i = 0; i < 2 * n; i++) {
+        rgb[i][0] = own[i].peRed;
+        rgb[i][1] = own[i].peGreen;
+        rgb[i][2] = own[i].peBlue;
+    }
+    dither = au_dither_new(rgb);
+    struct {
+        WORD version, count;
+        PALETTEENTRY e[256];
+    } lp;
+    lp.version = 0x300;
+    lp.count = 256;
+    for (int i = 0; i < 256; i++) {
+        const uint8_t *c = au_dither_colour(dither, i);
+        lp.e[i].peRed = c[0];
+        lp.e[i].peGreen = c[1];
+        lp.e[i].peBlue = c[2];
+        /* Places of their own, in this order, so that Windows need not
+         * translate the indices. */
+        lp.e[i].peFlags = i < n || i >= 256 - n ? 0 : PC_NOCOLLAPSE;
+    }
+    palette = CreatePalette((const LOGPALETTE *)(const void *)&lp);
+    if (!palette)
+        palette_free();
+    return palette != NULL;
+}
+
+void au_win_palette_message(HWND hwnd, UINT msg, WPARAM wp)
+{
+    switch (msg) {
+    case WM_SYSCOLORCHANGE: /* some of the system's 20 follow its scheme */
+    case WM_DISPLAYCHANGE:
+        palette_free();
+        RedrawWindow(hwnd, NULL, NULL, RDW_INVALIDATE | RDW_ALLCHILDREN);
+        return;
+    case WM_PALETTECHANGED:
+        if ((HWND)wp == hwnd || IsChild(hwnd, (HWND)wp))
+            return; /* this window's own doing */
+        break;
+    case WM_QUERYNEWPALETTE: break;
+    default: return;
+    }
+    /* Painting realizes the palette: in front it gets its colours, and
+     * behind another window the nearest there are. */
+    HDC dc = GetDC(hwnd);
+    if (!dc)
+        return;
+    bool ready = palette_ready(dc);
+    if (ready) {
+        HPALETTE old = SelectPalette(dc, palette, FALSE);
+        RealizePalette(dc);
+        SelectPalette(dc, old, TRUE);
+    }
+    ReleaseDC(hwnd, dc);
+    if (ready)
+        RedrawWindow(hwnd, NULL, NULL, RDW_INVALIDATE | RDW_ALLCHILDREN);
+}
+
+static void blit_dithered(HDC dc, const uint32_t *px, int stride, int w, int h, int x, int y)
+{
+    enum { BAND = 32 };
+    struct {
+        BITMAPINFOHEADER h;
+        WORD index[256];
+    } bmi;
+    memset(&bmi.h, 0, sizeof bmi.h);
+    bmi.h.biSize = sizeof bmi.h;
+    bmi.h.biWidth = w;
+    bmi.h.biPlanes = 1;
+    bmi.h.biBitCount = 8;
+    bmi.h.biCompression = BI_RGB;
+    for (int i = 0; i < 256; i++)
+        bmi.index[i] = (WORD)i;
+    size_t row = ((size_t)w + 3) & ~(size_t)3;
+    uint8_t *out = au_alloc(row * BAND);
+    HPALETTE old = SelectPalette(dc, palette, FALSE);
+    RealizePalette(dc);
+    for (int at = 0; at < h; at += BAND) {
+        int n = h - at < BAND ? h - at : BAND;
+        for (int j = 0; j < n; j++)
+            au_dither_row(dither, px + (size_t)(at + j) * (size_t)stride, w, x, y + at + j, out + (size_t)j * row);
+        bmi.h.biHeight = -n; /* top-down */
+        SetDIBitsToDevice(dc, x, y + at, (DWORD)w, (DWORD)n, 0, 0, 0, (UINT)n, out, (const BITMAPINFO *)(const void *)&bmi,
+                          DIB_PAL_COLORS);
+    }
+    SelectPalette(dc, old, TRUE);
+    au_free(out);
+}
+
 void au_win_blit(HDC dc, const void *bits, int width, int height, const RECT *area)
 {
     int x0 = area->left > 0 ? area->left : 0, y0 = area->top > 0 ? area->top : 0;
     int x1 = area->right < width ? area->right : width, y1 = area->bottom < height ? area->bottom : height;
     if (x1 <= x0 || y1 <= y0)
         return;
+    if (palette_ready(dc)) {
+        blit_dithered(dc, (const uint32_t *)bits + (size_t)y0 * (size_t)width + x0, width, x1 - x0, y1 - y0, x0, y0);
+        return;
+    }
     /* A DIB of just the rows to draw. Naming rows of the whole top-down
      * image by SetDIBitsToDevice's source y does not work: Windows 95
      * and NT 3.51 count them from the other end than later systems. */
@@ -201,7 +326,9 @@ static LRESULT CALLBACK tool_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         msg = AU_WM_MOUSEWHEEL;
         wp = MAKEWPARAM(0, (WORD)wp);
     }
+    au_win_palette_message(hwnd, msg, wp);
     switch (msg) {
+    case WM_QUERYNEWPALETTE: return TRUE;
     case WM_ACTIVATE:
         if (LOWORD(wp) == WA_INACTIVE) {
             HWND f = GetFocus();

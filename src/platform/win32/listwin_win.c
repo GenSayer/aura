@@ -223,15 +223,12 @@ static void draw_site_icon(HDC dc, const AuSurface *icon, int x, int y, COLORREF
             int b = ((int)(c & 255) * a + GetBValue(bg) * (255 - a)) / 255;
             px[j * ICON + i] = (uint32_t)r << 16 | (uint32_t)g << 8 | (uint32_t)b;
         }
-    BITMAPINFO bmi;
-    memset(&bmi, 0, sizeof bmi);
-    bmi.bmiHeader.biSize = sizeof bmi.bmiHeader;
-    bmi.bmiHeader.biWidth = ICON;
-    bmi.bmiHeader.biHeight = -ICON;
-    bmi.bmiHeader.biPlanes = 1;
-    bmi.bmiHeader.biBitCount = 32;
-    bmi.bmiHeader.biCompression = BI_RGB;
-    SetDIBitsToDevice(dc, x, y, ICON, ICON, 0, 0, 0, ICON, px, &bmi, DIB_RGB_COLORS);
+    POINT org;
+    SetViewportOrgEx(dc, x, y, &org); /* au_win_blit draws at the image's own place */
+    OffsetViewportOrgEx(dc, org.x, org.y, NULL);
+    RECT all = {0, 0, ICON, ICON};
+    au_win_blit(dc, px, ICON, ICON, &all);
+    SetViewportOrgEx(dc, org.x, org.y, NULL);
 }
 
 static void poly_glyph(HDC dc, const POINT *pts, int n, int x, int y, COLORREF fill, COLORREF edge)

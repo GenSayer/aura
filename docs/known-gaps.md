@@ -217,7 +217,6 @@ What version 1 leaves out on purpose is in [`v1-scope.md`](v1-scope.md).
 - Colour management (gamma, ICC profiles and colour spaces are
   ignored).
 - border-image in layout.
-- At 256 colours images band; nothing dithers them.
 
 ## SVG
 

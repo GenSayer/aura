@@ -908,6 +908,7 @@ static LRESULT CALLBACK frame_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     }
     if (!w || w->freed)
         return DefWindowProcA(hwnd, msg, wp, lp);
+    au_win_palette_message(hwnd, msg, wp);
     LRESULT menu_result;
     if (au_win_dark_menu(hwnd, msg, wp, lp, &menu_result))
         return menu_result;
@@ -969,6 +970,7 @@ static LRESULT CALLBACK frame_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             return TRUE;
         }
         break;
+    case WM_QUERYNEWPALETTE: return TRUE;
     case WM_SYSCOLORCHANGE:
         au_win_chrome_colours();
         for (AuWin *o = au_win.wins; o; o = o->next)
