@@ -126,7 +126,7 @@ static void place(DevWin *dw)
 
 static AuColor sys_color(int index)
 {
-    COLORREF c = GetSysColor(index);
+    COLORREF c = au_win_sys_colour(index);
     return AU_RGB(GetRValue(c), GetGValue(c), GetBValue(c));
 }
 
@@ -138,7 +138,8 @@ static void rect(AuCanvas *c, int x, int y, int w, int h, AuColor color)
 
 /* Text in the monospace face, its end kept in view when it is wider than
  * room; returns the x after it. */
-static float draw_tail(AuCanvas *c, DevWin *dw, float x, float base, float room, const char *text, size_t len)
+static float draw_tail(AuCanvas *c, DevWin *dw, float x, float base, float room, const char *text, size_t len,
+                       AuColor ink)
 {
     AuTextView *tv = &dw->m.tv;
     while (len && au_text_width_list(tv->font, tv->size, text, len) > room) {
@@ -149,14 +150,14 @@ static float draw_tail(AuCanvas *c, DevWin *dw, float x, float base, float room,
         text += adv;
         len -= adv;
     }
-    return x + au_draw_text_list(c, tv->font, tv->size, x, base, text, len, AU_RGB(0, 0, 0));
+    return x + au_draw_text_list(c, tv->font, tv->size, x, base, text, len, ink);
 }
 
 static void paint_band(DevWin *dw, AuCanvas *c, const AuDevWinAreas *a, AuFontFace *small, bool active)
 {
     AuDevWin *m = &dw->m;
     int W = a->all.right, th = a->band.bottom;
-    AuColor ink = sys_color(COLOR_BTNTEXT);
+    AuColor ink = sys_color(COLOR_BTNTEXT), field_ink = au_win.dark_ui ? ink : AU_RGB(0, 0, 0);
     rect(c, 0, 0, W, th, sys_color(COLOR_BTNFACE));
     rect(c, 0, th - 1, W, 1, sys_color(COLOR_BTNSHADOW));
     if (a->has_filter) {
@@ -165,13 +166,14 @@ static void paint_band(DevWin *dw, AuCanvas *c, const AuDevWinAreas *a, AuFontFa
         const AuDevRect *f = &a->filter;
         int fw = f->right - f->left, fh = f->bottom - f->top;
         bool focus = m->filter_focus && active;
-        rect(c, f->left, f->top, fw, fh, focus ? AU_RGB(0, 0, 0) : sys_color(COLOR_BTNSHADOW));
-        rect(c, f->left + 1, f->top + 1, fw - 2, fh - 2, AU_RGB(255, 255, 255));
+        rect(c, f->left, f->top, fw, fh, focus ? field_ink : sys_color(COLOR_BTNSHADOW));
+        rect(c, f->left + 1, f->top + 1, fw - 2, fh - 2,
+             au_win.dark_ui ? sys_color(COLOR_WINDOW) : AU_RGB(255, 255, 255));
         if (m->tv.font) {
             float x = draw_tail(c, dw, (float)f->left + 4, (float)f->top + 12, (float)(fw - 10),
-                                au_buf_cstr(&m->filter), m->filter.len);
+                                au_buf_cstr(&m->filter), m->filter.len, field_ink);
             if (focus)
-                rect(c, (int)x + 1, f->top + 3, 1, fh - 6, AU_RGB(0, 0, 0));
+                rect(c, (int)x + 1, f->top + 3, 1, fh - 6, field_ink);
         }
     } else if (small) {
         /* Report a Problem: what the text is, and what to do with it. */
@@ -217,7 +219,8 @@ static void paint_model(DevWin *dw, AuCanvas *c)
         if (m->tv.font) {
             float base = (float)a.input.top + 13;
             float x = au_draw_text_list(c, m->tv.font, m->tv.size, 5, base, "> ", 2, AU_RGB(0, 51, 170));
-            x = draw_tail(c, dw, 5 + x, base, (float)(W - 40), au_buf_cstr(&m->input), m->input.len);
+            x = draw_tail(c, dw, 5 + x, base, (float)(W - 40), au_buf_cstr(&m->input), m->input.len,
+                          AU_RGB(0, 0, 0));
             if (active && !m->filter_focus)
                 rect(c, (int)x + 1, a.input.top + 3, 1, AU_DEVWIN_INPUT_H - 6, AU_RGB(0, 0, 0));
         }

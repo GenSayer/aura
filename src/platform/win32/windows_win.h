@@ -72,6 +72,9 @@ char *au_win_ask_text(HWND owner, const char *title, const char *prompt, const c
 /* One of n radio buttons (current checked, -1 for none): the index
  * chosen, or -1 when cancelled. */
 int au_win_choose(HWND owner, const char *title, const char *const *items, int n, int current);
+/* MessageBox with MB_OK or MB_OKCANCEL and an icon, for the dark look,
+ * which the system's has not. text is UTF-8. */
+int au_win_message(HWND owner, const char *text, UINT type);
 /* Shows text (lines of "Label: value") until it is dismissed. */
 void au_win_show_text(HWND owner, const char *title, const char *text);
 /* Asks for a folder; its path (UTF-8, au_free), or NULL. */

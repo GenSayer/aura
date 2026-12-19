@@ -603,7 +603,8 @@ older systems count as light.
 |---|---|
 | tabs, toolbar, address field, status bar | every Windows |
 | title bar, menu bar, page scroll bars | Windows 10 1809 and later |
-| open menus, dialogs, secondary windows | none |
+| open menus, dialogs, secondary windows | Windows 10 1809 and later |
+| the text area of the developer windows | none: `src/browser` paints it |
 
 - `au_win_appearance_sync` runs at start and in each tick. It compares
   `au_win.dark` with the wanted look, so Preferences, its Cancel and a
@@ -614,6 +615,27 @@ older systems count as light.
 - The status bar paints itself when dark, as the common control takes no
   text colour. The menu bar is drawn from messages Windows does not
   document; where they do not come, it stays light.
+
+`darkui_win.c` does the menus, dialogs and secondary windows. Its calls
+are looked up at run time and `au_win.dark_ui` is set only on Windows 10
+1809 and later, so older systems keep their own colours and controls.
+
+- To add a control, make it with `au_win_control`, which gives it the
+  look. To add a window, use `au_win_tool_create`. For a system dialog,
+  call `au_win_dark_dialog` once its window exists.
+- To paint in a secondary window, take colours from `au_win_sys_colour`
+  and `au_win_sys_brush`, not `GetSysColor`.
+- To ask or tell the user something, use `au_win_ask` or
+  `au_win_notice`. When dark they show Aura's own dialog
+  (`au_win_message`), as `MessageBox` has no dark look.
+- The check boxes' words, tabs, group boxes and list headings are drawn
+  here, as Windows has no complete dark style for them.
+- Dark menus and file dialogs come from `uxtheme.dll` calls without
+  names (133, 135 and 136), which Microsoft does not document. If a later
+  Windows drops them, those parts turn light and the rest stays dark.
+- Checked in both looks on Windows 11 (x86 and AMD64 builds), and
+  unchanged on Windows 95 and NT 3.51 (2026-12-19). Not yet run on
+  Windows 10.
 
 ## Input and menus
 

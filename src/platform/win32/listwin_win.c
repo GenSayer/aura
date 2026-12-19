@@ -204,7 +204,7 @@ static RECT box_rect(const AuListItem *it, int left, int top, int bottom)
 static void fill(HDC dc, int x0, int y0, int x1, int y1, int color)
 {
     RECT r = {x0, y0, x1, y1};
-    FillRect(dc, &r, GetSysColorBrush(color));
+    FillRect(dc, &r, au_win_sys_brush(color));
 }
 
 /* A 16 x 16 site icon over the row's background bg, drawn as a 32-bit
@@ -254,7 +254,7 @@ static void draw_row_icon(HDC dc, const AuListItem *it, int x, int y, COLORREF b
 {
     static const POINT page[] = {{3, 1}, {10, 1}, {13, 4}, {13, 14}, {3, 14}};
     static const POINT folder[] = {{1, 3}, {6, 3}, {8, 5}, {14, 5}, {14, 13}, {1, 13}};
-    COLORREF edge = GetSysColor(COLOR_BTNSHADOW);
+    COLORREF edge = au_win_sys_colour(COLOR_BTNSHADOW);
     switch (it->icon) {
     case AU_LIST_ICON_PAGE: {
         const AuSurface *s = it->icon_host && au_win.browser && au_win.browser->favicons
@@ -285,7 +285,7 @@ static void draw_row_icon(HDC dc, const AuListItem *it, int x, int y, COLORREF b
         HBRUSH br = CreateSolidBrush(RGB(200, 210, 230));
         FillRect(dc, &r, br);
         DeleteObject(br);
-        FrameRect(dc, &r, GetSysColorBrush(COLOR_BTNSHADOW));
+        FrameRect(dc, &r, au_win_sys_brush(COLOR_BTNSHADOW));
         break;
     }
     default: break;
@@ -303,9 +303,9 @@ static void draw_row(ListWin *lw, const DRAWITEMSTRUCT *di)
     bool sel = (di->itemState & ODS_SELECTED) != 0, active = GetFocus() == lw->view;
     int bg = sel ? (active ? COLOR_HIGHLIGHT : COLOR_BTNFACE) : COLOR_WINDOW;
     int fg = sel ? (active ? COLOR_HIGHLIGHTTEXT : COLOR_BTNTEXT) : COLOR_WINDOWTEXT;
-    FillRect(dc, &r, GetSysColorBrush(bg));
+    FillRect(dc, &r, au_win_sys_brush(bg));
     SetBkMode(dc, TRANSPARENT);
-    SetTextColor(dc, GetSysColor(fg));
+    SetTextColor(dc, au_win_sys_colour(fg));
     int x = r.left;
     for (int c = 0; c < lw->ncols; c++) {
         int w = (int)SendMessageA(lw->view, LVM_GETCOLUMNWIDTH, (WPARAM)c, 0);
@@ -317,8 +317,8 @@ static void draw_row(ListWin *lw, const DRAWITEMSTRUCT *di)
                 RECT b = box_rect(it, r.left, r.top, r.bottom);
                 int mx = (b.left + b.right) / 2, my = (b.top + b.bottom) / 2;
                 if (b.right < x) {
-                    FillRect(dc, &b, GetSysColorBrush(COLOR_WINDOW));
-                    FrameRect(dc, &b, GetSysColorBrush(COLOR_BTNSHADOW));
+                    FillRect(dc, &b, au_win_sys_brush(COLOR_WINDOW));
+                    FrameRect(dc, &b, au_win_sys_brush(COLOR_BTNSHADOW));
                     fill(dc, b.left + 2, my, b.right - 2, my + 1, COLOR_WINDOWTEXT);
                     if (!it->expanded)
                         fill(dc, mx, b.top + 2, mx + 1, b.bottom - 2, COLOR_WINDOWTEXT);
@@ -326,7 +326,7 @@ static void draw_row(ListWin *lw, const DRAWITEMSTRUCT *di)
                 cell.left = b.right + 5;
             }
             if (it->icon != AU_LIST_ICON_NONE && cell.right - cell.left > ICON + 8) {
-                draw_row_icon(dc, it, cell.left, (r.top + r.bottom - ICON) / 2, GetSysColor(bg));
+                draw_row_icon(dc, it, cell.left, (r.top + r.bottom - ICON) / 2, au_win_sys_colour(bg));
                 cell.left += ICON + 5;
             }
             /* A day's heading runs across the row: its other columns are
@@ -336,7 +336,7 @@ static void draw_row(ListWin *lw, const DRAWITEMSTRUCT *di)
         }
         if (show_bar(lw, it, c) && cell.right - cell.left > 70) {
             RECT b = {cell.left, r.top + 3, cell.left + 60, r.bottom - 3};
-            FrameRect(dc, &b, GetSysColorBrush(COLOR_BTNSHADOW));
+            FrameRect(dc, &b, au_win_sys_brush(COLOR_BTNSHADOW));
             fill(dc, b.left + 1, b.top + 1, b.right - 1, b.bottom - 1, COLOR_WINDOW);
             int p = it->progress > 1000 ? 1000 : it->progress;
             fill(dc, b.left + 1, b.top + 1, b.left + 1 + (b.right - b.left - 2) * p / 1000, b.bottom - 1,

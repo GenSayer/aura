@@ -5,13 +5,13 @@
  * browser windows follow the same choice: the painted chrome, the address
  * field and the status bar on every Windows, the title bar, the menu bar
  * and the page's scroll bars where Windows can draw them dark (Windows 10
- * 1809 and later). Open menus, dialogs and secondary windows keep the
- * system's colours. With high contrast on, the windows keep the user's scheme.
+ * 1809 and later). darkui_win.c does open menus, dialogs and secondary
+ * windows there. With high contrast on, the windows keep the user's scheme.
  *
  * The tick compares what is shown with what is wanted, so a change in
  * Preferences, its Cancel and a change in Windows all take the same way
  * and no control is touched from a notification. */
-#include "win32.h"
+#include "windows_win.h"
 
 #include <commctrl.h>
 #include <string.h>
@@ -330,8 +330,20 @@ void au_win_appearance_sync(bool system_changed)
             return;
     }
     au_win.dark = dark;
+    bool had_ui = au_win.dark_ui;
+    au_win_dark_ui_set(dark);
     au_win_chrome_colours();
     for (AuWin *w = au_win.wins; w; w = w->next)
         if (!w->freed)
             show(w);
+    if (au_win.dark_ui == had_ui)
+        return;
+    for (AuTool *t = au_win_tools(); t; t = t->next) {
+        au_win_dark_window(t->hwnd);
+        SendMessageA(t->hwnd, WM_SYSCOLORCHANGE, 0, 0); /* what it has painted is stale */
+    }
+    if (au_win.dark_ui)
+        au_win_dark_dialog(au_win.find_dlg);
+    else
+        au_win_dark_window(au_win.find_dlg);
 }

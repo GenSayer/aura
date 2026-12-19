@@ -154,6 +154,7 @@ typedef struct AuWin32 {
     int modal;     /* message boxes and dialogs the model waits for */
     bool quitting, started, kicked, in_tick;
     bool dark;     /* the windows have the dark look (appearance_win.c) */
+    bool dark_ui;  /* menus, dialogs and secondary windows too (darkui_win.c) */
     bool settings_changed; /* WM_SETTINGCHANGE came: the next tick reads them */
     bool show_downloads; /* a download started: show its window at the next flush */
     bool explorer; /* Windows 95 or NT 4 and later: the Explorer and its folder dialog */
@@ -193,6 +194,19 @@ HBRUSH au_win_face_brush(void); /* for what the chrome does not cover */
 /* The frame's messages that draw its menu bar. False: not handled. */
 bool au_win_dark_menu(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp, LRESULT *result);
 HBRUSH au_win_field_colours(HDC dc); /* WM_CTLCOLOREDIT; NULL: the system's */
+
+/* darkui_win.c: the dark look of menus, dialogs and secondary windows, on
+ * Windows 10 1809 and later. Elsewhere au_win.dark_ui stays false, the
+ * colours are GetSysColor's and the rest does nothing. */
+void au_win_dark_ui_set(bool dark); /* from au_win_appearance_sync */
+COLORREF au_win_sys_colour(int index); /* for GetSysColor, outside pages and the chrome */
+HBRUSH au_win_sys_brush(int index); /* not to be deleted */
+void au_win_dark_control(HWND h);   /* a control just made, or after a change */
+void au_win_dark_window(HWND top);  /* a top-level window and all in it */
+void au_win_dark_dialog(HWND dialog); /* one of the system's, just opened */
+/* For a window that holds controls. False: not handled. */
+bool au_win_dark_message(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp, LRESULT *result);
+bool au_win_dark_erase(HWND hwnd, HDC dc); /* WM_ERASEBKGND */
 
 /* winutil_win.c (the rest of it is in windows_win.h) */
 void au_win_fit(HWND hwnd); /* moves and shrinks a window into the screen less the taskbar */

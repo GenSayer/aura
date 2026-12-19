@@ -27,6 +27,7 @@ add_executable(Aura WIN32
     main.c
     window.c
     appearance_win.c
+    darkui_win.c
     input.c
     menus.c
     host.c

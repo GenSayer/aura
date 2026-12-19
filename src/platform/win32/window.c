@@ -838,6 +838,7 @@ void au_win_find(AuWin *w)
     find_fr.wFindWhatLen = sizeof w->find_text;
     find_fr.Flags = FR_DOWN | FR_HIDEWHOLEWORD;
     au_win.find_dlg = FindTextA(&find_fr);
+    au_win_dark_dialog(au_win.find_dlg);
 }
 
 static void on_find_message(AuWin *w, FINDREPLACEA *fr)

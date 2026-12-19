@@ -290,6 +290,7 @@ HWND au_win_control(HWND parent, const char *cls, const char *text, DWORD style,
     au_free(a);
     if (h && au_win.ui_font)
         SendMessageA(h, WM_SETFONT, (WPARAM)au_win.ui_font, FALSE);
+    au_win_dark_control(h);
     return h;
 }
 
@@ -327,6 +328,9 @@ static LRESULT CALLBACK tool_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         wp = MAKEWPARAM(0, (WORD)wp);
     }
     au_win_palette_message(hwnd, msg, wp);
+    LRESULT dark;
+    if (au_win_dark_message(hwnd, msg, wp, lp, &dark))
+        return dark;
     switch (msg) {
     case WM_QUERYNEWPALETTE: return TRUE;
     case WM_ACTIVATE:
@@ -371,11 +375,18 @@ static LRESULT CALLBACK tool_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         if (done)
             return r;
     }
+    if (msg == WM_ERASEBKGND && au_win_dark_erase(hwnd, (HDC)wp))
+        return 1;
     return DefWindowProcA(hwnd, msg, wp, lp);
 }
 
 static LRESULT CALLBACK pane_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 {
+    LRESULT dark;
+    if (au_win_dark_message(hwnd, msg, wp, lp, &dark))
+        return dark;
+    if (msg == WM_ERASEBKGND && au_win_dark_erase(hwnd, (HDC)wp))
+        return 1;
     switch (msg) {
     case WM_COMMAND:
     case AU_WM_MOUSEWHEEL:
@@ -389,8 +400,10 @@ static LRESULT CALLBACK pane_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 
 HWND au_win_pane(HWND parent, DWORD style)
 {
-    return CreateWindowA(PANE_CLASS, "", WS_CHILD | WS_CLIPCHILDREN | style, 0, 0, 10, 10, parent, NULL, au_win.inst,
-                         NULL);
+    HWND h = CreateWindowA(PANE_CLASS, "", WS_CHILD | WS_CLIPCHILDREN | style, 0, 0, 10, 10, parent, NULL,
+                           au_win.inst, NULL);
+    au_win_dark_control(h); /* its scroll bar */
+    return h;
 }
 
 bool au_win_tool_create(AuTool *t, const char *title, DWORD style, int x, int y, int width, int height)
@@ -403,6 +416,7 @@ bool au_win_tool_create(AuTool *t, const char *title, DWORD style, int x, int y,
     au_free(a);
     if (!t->hwnd)
         return false;
+    au_win_dark_window(t->hwnd);
     /* CW_USEDEFAULT cascades off small screens, and a place saved on a
      * larger screen, or on one since unplugged, may be off this one. A
      * place on a second screen that is there is kept. */
@@ -477,6 +491,11 @@ static LRESULT CALLBACK dialog_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     }
     if (d && msg == DM_GETDEFID)
         return MAKELONG(IDOK, DC_HASDEFID);
+    LRESULT dark;
+    if (au_win_dark_message(hwnd, msg, wp, lp, &dark))
+        return dark;
+    if (msg == WM_ERASEBKGND && au_win_dark_erase(hwnd, (HDC)wp))
+        return 1;
     if (msg == WM_CTLCOLORSTATIC || msg == WM_CTLCOLORBTN)
         return label_color((HDC)wp);
     return DefWindowProcA(hwnd, msg, wp, lp);
@@ -539,6 +558,7 @@ static bool dialog_open(Dialog *d, HWND owner, const char *title)
     if (!d->hwnd)
         return false;
     SetWindowLongPtrA(d->hwnd, GWLP_USERDATA, (LONG_PTR)d);
+    au_win_dark_window(d->hwnd);
     return true;
 }
 
@@ -673,6 +693,47 @@ int au_win_choose(HWND owner, const char *title, const char *const *items, int n
     return out;
 }
 
+int au_win_message(HWND owner, const char *text, UINT type)
+{
+    enum { ICON = 32, MARGIN = 14, WIDEST = 380 };
+    Dialog d;
+    char *a = au_win_to_ansi(text);
+    bool cancel = (type & 0xF) == MB_OKCANCEL;
+    if (!dialog_open(&d, owner, "Aura")) {
+        int r = MessageBoxA(owner, a, "Aura", type);
+        au_free(a);
+        return r;
+    }
+    /* As wide as the longest line, up to WIDEST, where lines wrap. */
+    int w = 150;
+    for (char *line = a; line;) {
+        char *end = strchr(line, '\n');
+        if (end)
+            *end = 0;
+        int lw = au_win_text_width(d.hwnd, line) + 4;
+        w = lw > w ? lw : w;
+        if (end)
+            *end = '\n';
+        line = end ? end + 1 : NULL;
+    }
+    w = w > WIDEST ? WIDEST : w;
+    int x = MARGIN + ICON + MARGIN, h = au_win_text_height(d.hwnd, a, w), room = h > ICON ? h : ICON;
+    au_free(a);
+    HWND icon = au_win_control(d.hwnd, "STATIC", NULL, SS_ICON, 0, -1);
+    SendMessageA(icon, STM_SETICON,
+                 (WPARAM)LoadIconA(NULL, (type & 0xF0) == MB_ICONQUESTION ? IDI_QUESTION : IDI_ASTERISK), 0);
+    SetWindowPos(icon, NULL, MARGIN, MARGIN, 0, 0, SWP_NOSIZE | SWP_NOZORDER);
+    HWND label = au_win_control(d.hwnd, "STATIC", text, SS_LEFT, 0, -1);
+    MoveWindow(label, x, MARGIN + (room - h) / 2, w, h, FALSE);
+    dialog_finish(&d, owner, x + w + MARGIN, MARGIN + room + MARGIN, cancel);
+    MessageBeep(type & 0xF0);
+    run_dialog(&d, GetDlgItem(d.hwnd, IDOK));
+    /* With OK alone, every way out is OK, as in the system's. */
+    int r = d.ok || !cancel ? IDOK : IDCANCEL;
+    dialog_close(&d, owner);
+    return r;
+}
+
 static char *with_crlf(const char *utf8)
 {
     AuBuf b;
@@ -706,6 +767,16 @@ void au_win_show_text(HWND owner, const char *title, const char *text)
 
 /* ---- System dialogs ---- */
 
+/* SHBrowseForFolder's, once its dialog is made. */
+static int CALLBACK folder_made(HWND hwnd, UINT msg, LPARAM lp, LPARAM data)
+{
+    (void)lp;
+    (void)data;
+    if (msg == BFFM_INITIALIZED)
+        au_win_dark_dialog(hwnd);
+    return 0;
+}
+
 char *au_win_choose_folder(HWND owner, const char *title, const char *current)
 {
     char path[MAX_PATH] = "";
@@ -724,6 +795,8 @@ char *au_win_choose_folder(HWND owner, const char *title, const char *current)
         bi.pszDisplayName = display;
         bi.lpszTitle = ta;
         bi.ulFlags = BIF_RETURNONLYFSDIRS;
+        if (au_win.dark_ui)
+            bi.lpfn = folder_made;
         LPITEMIDLIST id = SHBrowseForFolderA(&bi);
         if (id) {
             ok = SHGetPathFromIDListA(id, path);

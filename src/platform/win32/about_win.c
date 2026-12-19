@@ -172,7 +172,7 @@ static void draw_icon(HDC dc, const RECT *r, COLORREF bg)
 static COLORREF grey_text(int level)
 {
     /* level 0 to 255 of the way from the text colour to the face colour. */
-    COLORREF t = GetSysColor(COLOR_BTNTEXT), f = GetSysColor(COLOR_BTNFACE);
+    COLORREF t = au_win_sys_colour(COLOR_BTNTEXT), f = au_win_sys_colour(COLOR_BTNFACE);
     int r = GetRValue(t) + (GetRValue(f) - GetRValue(t)) * level / 255;
     int g = GetGValue(t) + (GetGValue(f) - GetGValue(t)) * level / 255;
     int b = GetBValue(t) + (GetBValue(f) - GetBValue(t)) * level / 255;
@@ -181,7 +181,7 @@ static COLORREF grey_text(int level)
 
 static void paint(About *a, HDC dc)
 {
-    COLORREF bg = GetSysColor(COLOR_BTNFACE);
+    COLORREF bg = au_win_sys_colour(COLOR_BTNFACE);
     RECT all;
     GetClientRect(a->t.hwnd, &all);
     HBRUSH b = CreateSolidBrush(bg);
@@ -190,15 +190,15 @@ static void paint(About *a, HDC dc)
     SetBkMode(dc, TRANSPARENT);
     HGDIOBJ old = SelectObject(dc, a->body);
     draw_icon(dc, &a->icon, bg);
-    COLORREF ink = GetSysColor(COLOR_BTNTEXT);
+    COLORREF ink = au_win_sys_colour(COLOR_BTNTEXT);
     draw_text(dc, a->title, ink, k_name, &a->name);
     draw_text(dc, a->small, grey_text(100), a->version, &a->ver);
     draw_text(dc, a->body, ink, AU_TAGLINE, &a->tagline);
-    draw_text(dc, a->link, RGB(0x00, 0x33, 0xCC), k_url, &a->url);
-    b = CreateSolidBrush(GetSysColor(COLOR_BTNSHADOW));
+    draw_text(dc, a->link, (au_win.dark_ui ? RGB(110, 168, 254) : RGB(0x00, 0x33, 0xCC)), k_url, &a->url);
+    b = CreateSolidBrush(au_win_sys_colour(COLOR_BTNSHADOW));
     FillRect(dc, &a->rule, b);
     DeleteObject(b);
-    b = CreateSolidBrush(GetSysColor(COLOR_BTNHIGHLIGHT));
+    b = CreateSolidBrush(au_win_sys_colour(COLOR_BTNHIGHLIGHT));
     RECT hi = a->rule;
     OffsetRect(&hi, 0, 1);
     FillRect(dc, &hi, b);

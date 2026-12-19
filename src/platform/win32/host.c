@@ -47,6 +47,11 @@ static int message_box(HWND parent, const char *message, const char *detail, UIN
         au_buf_append(&b, "\n\n", 2);
         au_buf_append(&b, detail, strlen(detail));
     }
+    if (au_win.dark_ui && !au_win.modal) {
+        int r = au_win_message(parent, au_buf_cstr(&b), type);
+        au_buf_free(&b);
+        return r;
+    }
     char *text = au_win_to_ansi(au_buf_cstr(&b));
     au_buf_free(&b);
     au_win_modal_begin();
