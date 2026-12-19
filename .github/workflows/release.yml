@@ -6,12 +6,10 @@
 # version.txt, CHANGELOG.md and .release-please-manifest.json. Merging
 # that pull request is the release: on that push release-please tags the
 # commit vVERSION and creates the GitHub release, and the jobs below build
-# the Mac OS 9 archive, the Linux packages and the Windows zip from the
+# the Mac OS 9 archive, the Linux packages and the Windows zips from the
 # same commit and attach Aura-VERSION.hqx, Aura-VERSION.sea.bin,
 # aura_VERSION_amd64.deb, Aura-VERSION-x86_64.AppImage and
-# Aura-VERSION-win32-x86.zip to it. The Windows build is skipped, and the
-# release made without it, while the repository variable AURA_I586_URL is
-# not set (build-win32.yml).
+# the nine Aura-VERSION-win32-NAME.zip of build-win32.yml to it.
 #
 # The build runs here, not in a workflow started by the tag: a tag made
 # with GITHUB_TOKEN starts no workflow. release-please needs the
@@ -66,18 +64,14 @@ jobs:
     uses: ./.github/workflows/build-linux.yml
 
   build-win32:
-    name: Windows (x86)
+    name: Windows
     needs: release-please
-    if: needs.release-please.outputs.release_created == 'true' && vars.AURA_I586_URL != ''
+    if: needs.release-please.outputs.release_created == 'true'
     uses: ./.github/workflows/build-win32.yml
 
   upload:
     name: Attach the packages
     needs: [release-please, build, build-linux, build-win32]
-    # A skipped Windows build does not stop the others; a failed one does.
-    if: >-
-      !cancelled() && needs.build.result == 'success' && needs.build-linux.result == 'success' &&
-      (needs.build-win32.result == 'success' || needs.build-win32.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -95,8 +89,8 @@ jobs:
           WIN32_VERSION: ${{ needs.build-win32.outputs.version }}
         run: |
           if [ "$TAG" != "v$VERSION" ] || [ "$TAG" != "v$LINUX_VERSION" ] ||
-            [ "$TAG" != "v${WIN32_VERSION:-$VERSION}" ]; then
-            echo "The tag is $TAG, but the builds are versions $VERSION, $LINUX_VERSION and ${WIN32_VERSION:-(no Windows build)}." >&2
+            [ "$TAG" != "v$WIN32_VERSION" ]; then
+            echo "The tag is $TAG, but the builds are versions $VERSION, $LINUX_VERSION and $WIN32_VERSION." >&2
             exit 1
           fi
           ls -l artifacts
@@ -105,11 +99,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release-please.outputs.tag_name }}
           VERSION: ${{ needs.build.outputs.version }}
-          WIN32: ${{ needs.build-win32.result }}
         run: |
-          set -- "artifacts/Aura-$VERSION.hqx" "artifacts/Aura-$VERSION.sea.bin" \
-            "artifacts/aura_${VERSION}_amd64.deb" "artifacts/Aura-$VERSION-x86_64.AppImage"
-          if [ "$WIN32" = success ]; then
-            set -- "$@" "artifacts/Aura-$VERSION-win32-x86.zip"
-          fi
-          gh release upload "$TAG" "$@" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            "artifacts/Aura-$VERSION.hqx" "artifacts/Aura-$VERSION.sea.bin" \
+            "artifacts/aura_${VERSION}_amd64.deb" "artifacts/Aura-$VERSION-x86_64.AppImage" \
+            "artifacts/Aura-$VERSION"-win32-*.zip

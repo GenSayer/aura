@@ -18,6 +18,8 @@
 #   AURA_AMD64    the AMD64 toolchain (default comp/x64)
 #   AURA_ARM64    the ARM64 toolchain (default comp/arm64; the arm and
 #                 ia64 builds take its Windows headers too)
+#   AURA_NT_LLVM  the Clang of the alpha, alpha64, mips, ppc, arm and ia64
+#                 builds (default comp/built-x64-PGO-ThinLTO)
 #   AURA_WIN32_CRT  the C runtime: on x86 crtdll (default), msvcrt or ucrt;
 #                 on amd64 msvcrt (default) or ucrt; on arm64 ucrt
 #                 (default) or msvcrt. Any but the default names the zip
@@ -62,6 +64,7 @@ cmake -S . -B "$build" -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release \
     ${AURA_I586:+-DAURA_I586="$(cygpath -am "$AURA_I586")"} \
     ${AURA_AMD64:+-DAURA_AMD64="$(cygpath -am "$AURA_AMD64")"} \
     ${AURA_ARM64:+-DAURA_ARM64="$(cygpath -am "$AURA_ARM64")"} \
+    ${AURA_NT_LLVM:+-DAURA_NT_LLVM="$(cygpath -am "$AURA_NT_LLVM")"} \
     ${AURA_WIN32_CRT:+-DAURA_WIN32_CRT="$AURA_WIN32_CRT"} \
     ${AURA_HOST_CC:+-DAURA_HOST_CC="$(cygpath -am "$AURA_HOST_CC")"} >/dev/null
 cmake --build "$build" -j "${JOBS:-8}" --target Aura

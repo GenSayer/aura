@@ -84,7 +84,23 @@ The build must finish without warnings, and the tests must still pass
 
 The MinGW-w64 builds are from
 <https://github.com/Alex313031/mingw-build/releases>, and the Clang from
-<https://github.com/sjljeh/llvm-project/releases>.
+<https://github.com/sjljeh/llvm-project/releases>. To fetch the newest
+MinGW-w64 and the Clang of the table into `comp/`, run this; it stops when
+one of those folders is there already:
+
+```sh
+tools/win-toolchains.py i586 x64 arm64 clang
+```
+
+- It checks each download against its SHA-256, and keeps only the part of
+  Clang the builds use (7.9 GB unpacked otherwise). It
+  needs 7-Zip for Clang.
+- To take another MinGW-w64, set `AURA_MINGW_RELEASE` to its tag.
+- To take another Clang, which is experimental, try its builds on the old
+  systems first, then change `CLANG_TAG`, `CLANG_FILE` and `CLANG_SHA256`
+  in the script and the table above.
+- The SDKs are Microsoft's: do not put them in the repository, a release
+  or CI.
 
 - Do not build the x86 release with another MinGW-w64: the usual i686
   runtimes hold `cmov` and `fcomi`, which need a Pentium Pro.
@@ -467,11 +483,10 @@ and toolchain give the same bytes.
 
 - A Release build looks for its assets only in `$AURA_ASSETS` and beside
   `Aura.exe`, and holds no path of the build machine.
-- CI makes the x86 zip ([`ci-and-releases.md`](ci-and-releases.md)) once
-  two repository variables are set: `AURA_I586_URL`, the address of a zip
-  of `comp/i586` with `bin/` at its top, and `AURA_I586_SHA256`. The
-  toolchain is GPL software, so whoever hosts that zip must offer its
-  source too.
+- CI makes the nine zips that need no Microsoft SDK, x86, AMD64 and ARM64
+  with each C runtime, 32-bit ARM and IA-64
+  ([`ci-and-releases.md`](ci-and-releases.md), "The Windows compilers").
+  Make those for Alpha, MIPS, PowerPC and 64-bit Alpha by hand.
 
 ## Files
 
