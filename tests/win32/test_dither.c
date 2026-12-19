@@ -63,6 +63,12 @@ int main(void)
     for (int i = 0; i < 216; i++)
         CHECK(exact(d, (uint32_t)(i / 36 * 51) << 16 | (uint32_t)(i / 6 % 6 * 51) << 8 | (uint32_t)(i % 6 * 51)));
 
+    /* The 31 greys, 8.5 apart, are all there. */
+    for (int i = 0; i <= 30; i++) {
+        uint32_t v = (uint32_t)(i * 17 + 1) / 2;
+        CHECK(exact(d, v << 16 | v << 8 | v));
+    }
+
     /* Any other colour averages to itself. */
     int worst = 0;
     for (int r = 0; r < 256; r += 5)

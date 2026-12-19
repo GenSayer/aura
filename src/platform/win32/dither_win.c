@@ -7,7 +7,7 @@
 
 enum {
     LEVELS = 6, /* of the cube, 51 apart */
-    GREYS = 31, /* 8.5 apart: every fifth is also in the cube */
+    GREYS = 31, /* 8.5 apart: every sixth is also in the cube */
     CELLS = 16, /* the pattern's pixels */
     CACHE = 2048
 };
@@ -49,8 +49,8 @@ AuDither *au_dither_new(const uint8_t system[2 * AU_DITHER_STATIC][3])
         d->cube[i] = (uint8_t)next++;
     }
     for (int i = 0; i < GREYS; i++) {
-        if (i % 5 == 0) {
-            d->grey[i] = d->cube[i / 5 * 43];
+        if (i % 6 == 0) {
+            d->grey[i] = d->cube[i / 6 * 43];
             continue;
         }
         memset(d->rgb[next], (i * 17 + 1) / 2, 3);
