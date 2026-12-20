@@ -77,10 +77,10 @@ The build must finish without warnings, and the tests must still pass
 |---|---|---|
 | `comp/i586` | MinGW-w64 GCC 16.2.1, `--with-arch=pentium` | `Aura.exe` for x86 |
 | `comp/x64` | MinGW-w64 GCC 16.2.1 | `Aura.exe` for AMD64; the tests; tools run during a build (`jsprelude`) |
-| `comp/arm64` | MinGW-w64 GCC 16.2.1 | `Aura.exe` for ARM64; the Windows headers for 32-bit ARM and IA-64 |
+| `comp/arm64` | MinGW-w64 GCC 16.2.1 | `Aura.exe` for ARM64; the Windows headers for 32-bit ARM, IA-64 and the builds without an SDK |
 | `comp/built-x64-PGO-ThinLTO` | Clang 24 (release 20261218.1) with Alpha, MIPS, PowerPC and IA-64 COFF, `lld`, `llvm-rc` | `Aura.exe` for Alpha (32-bit and 64-bit), MIPS, PowerPC, 32-bit ARM and IA-64 |
-| `comp/*_SDK` | Win32 SDK, August 1996 (no compiler) | headers and import libraries for NT on RISC |
-| `comp/AXP64_SDK` | Platform SDK with 64-bit Alpha libraries (`MSSDK/Lib/Win64`) | headers and import libraries for 64-bit Alpha |
+| `comp/*_SDK` | Win32 SDK, August 1996 (no compiler) | headers and import libraries for NT on RISC, unless built without an SDK |
+| `comp/AXP64_SDK` | Platform SDK with 64-bit Alpha libraries (`MSSDK/Lib/Win64`) | the same for 64-bit Alpha |
 
 The MinGW-w64 builds are from
 <https://github.com/Alex313031/mingw-build/releases>, and the Clang from
@@ -197,6 +197,28 @@ On Alpha only:
 On MIPS, Clang calls the 64-bit helpers of Microsoft's compiler
 (`__ll_div`, `__d_to_ll` and the like), which `crtdll.dll` exports
 (`crtdll-mips.def`).
+
+### To build without an SDK
+
+To build for Alpha, MIPS, PowerPC or 64-bit Alpha without a Microsoft SDK,
+as CI does, add `-DAURA_NT_NO_SDK=ON` when you configure, or set
+`AURA_NT_NO_SDK=ON` for `tools/package-win32.sh`.
+
+- The headers are MinGW-w64's, from the ARM64 toolchain. Its `winnt.h`
+  refuses these processors: the build uses a copy without that line, and
+  `nt_crt/include/nt_risc.h` supplies the types it then lacks.
+- `tools/win-implibs.py` makes the import libraries from the lists in
+  `refs/imports`.
+- 64-bit Alpha packs the structures of `commdlg.h` and `shellapi.h`, which
+  MinGW-w64 does on 32-bit Windows only. The headers of those names in
+  `nt_crt/include` pack them. When you use another structure of the
+  system's, compare its size with the SDK's.
+- The programs import the same functions as those built with the SDKs, and
+  the structures and constants the port uses agree (2026-12-19). All
+  four have run: MIPS on NT 4.0 SP1 and PowerPC on NT 4.0 SP2 (QEMU), Alpha
+  on NT 4.0 SP6 and the 64-bit Alpha one on build 2210 (ES40). On each:
+  Hacker News over HTTPS, tabs, Find, the Open and Save dialogs, a mail
+  address handed to Windows, quitting, arithmetic in script (2026-12-19).
 
 ### The C runtime on RISC
 
@@ -419,8 +441,9 @@ window can show "Not Responding" while a tab is laid out again.
   setting.
 - The XP machine has a PS/2 mouse, not a tablet, so a QMP click lands
   where the pointer already is. Drive it with the keyboard.
-- Nothing is installed in XP to unpack a zip. Serve the folder unpacked
-  and fetch it file by file with a VBScript.
+- Nothing is installed in XP to unpack a zip. Put the folder unpacked on a
+  disk from `tools/fatimg.py` and add it as one more `-drive format=raw`:
+  XP shows it as E:.
 
 - Server 2003 Enterprise mounts no new disk, so a disk from
   `tools/fatimg.py` is "not ready" even after `diskpart` gives it a
@@ -483,10 +506,10 @@ and toolchain give the same bytes.
 
 - A Release build looks for its assets only in `$AURA_ASSETS` and beside
   `Aura.exe`, and holds no path of the build machine.
-- CI makes the nine zips that need no Microsoft SDK, x86, AMD64 and ARM64
-  with each C runtime, 32-bit ARM and IA-64
-  ([`ci-and-releases.md`](ci-and-releases.md), "The Windows compilers").
-  Make those for Alpha, MIPS, PowerPC and 64-bit Alpha by hand.
+- CI makes thirteen zips: x86, AMD64 and ARM64 with each C runtime, and
+  every other processor ([`ci-and-releases.md`](ci-and-releases.md), "The
+  Windows compilers"). It uses no Microsoft SDK ("To build without an
+  SDK").
 
 ## Files
 
@@ -775,7 +798,6 @@ argument by hand, use PowerShell: Git Bash turns it into a path.
   32-bit ARM build;
   NT 3.51 on RISC; Windows 98, Me, 2000, XP, Vista, 7, 8 and 10, and
   NT 4.0 on x86; the default browser button on Vista and 7.
-- The CI jobs have not run yet.
 
 ## Future work
 

@@ -26,7 +26,7 @@ VERSION").
   entry as its notes, builds the archive and the Linux packages from that
   commit and attaches `Aura-VERSION.hqx`, `Aura-VERSION.sea.bin`,
   `aura_VERSION_amd64.deb` and `Aura-VERSION-x86_64.AppImage`, and
-  the nine `Aura-VERSION-win32-NAME.zip` of the `win32` job below.
+  the thirteen `Aura-VERSION-win32-NAME.zip` of the `win32` job below.
 - Do not push a tag or edit `AU_VERSION` by hand.
 - To force a version, add `"release-as": "X.Y.Z"` to the package in
   `release-please-config.json` and remove it after that release.
@@ -80,7 +80,7 @@ repos/OWNER/REPO/commits/TAG -q .sha`) and change both.
 | `sanitize` | runs the tests on Ubuntu under Clang's AddressSanitizer and UBSan (with `float-cast-overflow` named, as in [`building.md`](building.md)), with leak detection off |
 | `toolchain` | builds Retro68 when the cache has none |
 | `linux` | runs `tools/package-linux.sh` on Ubuntu (`build-linux.yml`, a reusable workflow) and uploads `aura_VERSION_amd64.deb` and `Aura-VERSION-x86_64.AppImage` as artifacts named `Aura-VERSION-SHORTHASH-deb` and `Aura-VERSION-SHORTHASH-appimage`; see [`gtk.md`](gtk.md), "Packaging" |
-| `win32` | runs `tools/package-win32.sh` on Windows (`build-win32.yml`, a reusable workflow), one job for each of `x86`, `x86-msvcrt`, `x86-ucrt`, `amd64`, `amd64-ucrt`, `arm64`, `arm64-msvcrt`, `arm` and `ia64`, and uploads each `Aura-VERSION-win32-NAME.zip` as the artifact `Aura-VERSION-SHORTHASH-win32-NAME`; see "The Windows compilers" below |
+| `win32` | runs `tools/package-win32.sh` on Windows (`build-win32.yml`, a reusable workflow), one job for each of `x86`, `x86-msvcrt`, `x86-ucrt`, `amd64`, `amd64-ucrt`, `arm64`, `arm64-msvcrt`, `arm`, `ia64`, `alpha`, `alpha64`, `mips` and `ppc`, and uploads each `Aura-VERSION-win32-NAME.zip` as the artifact `Aura-VERSION-SHORTHASH-win32-NAME`; see "The Windows compilers" below |
 | `cocoa` | runs `tools/package-macos.sh` on macOS and uploads the universal `Aura-VERSION-macos.zip` as an artifact named `Aura-VERSION-SHORTHASH-macos`; see [`cocoa.md`](cocoa.md), "Packaging". It is not attached to releases yet |
 | `ppc` | runs `./build.sh ppc` and uploads the two archives as artifacts named `Aura-VERSION-SHORTHASH-hqx` and `Aura-VERSION-SHORTHASH-sea-bin` |
 
@@ -111,8 +111,9 @@ CI takes the newest MinGW-w64 and a fixed Clang, which is experimental.
 - The `toolchains` job caches the part of Clang the builds use under
   `win32-clang-`, the release's tag and the hash of that script.
   MinGW-w64 is fetched afresh by each job.
-- No job uses a Microsoft SDK, so the zips for Alpha, MIPS, PowerPC and
-  64-bit Alpha are not built here.
+- No job uses a Microsoft SDK. The zips for Alpha, MIPS, PowerPC and
+  64-bit Alpha are built without one ([`win32.md`](win32.md), "To build
+  without an SDK").
 - CI runs the tests but no zip. Try a zip on the old systems before it
   is published ([`win32.md`](win32.md), "Test machines").
 

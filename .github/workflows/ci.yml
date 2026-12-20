@@ -8,8 +8,8 @@
 #   sanitize  the tests under AddressSanitizer and UBSan (Ubuntu, Clang)
 #   linux     the GTK4 port, a .deb and an AppImage (build-linux.yml),
 #             uploaded as artifacts
-#   win32     the Windows port's nine zips that need no Microsoft SDK
-#             (build-win32.yml), uploaded as artifacts
+#   win32     the Windows port's thirteen zips (build-win32.yml), uploaded
+#             as artifacts
 #   ppc       the Mac OS 9 application and the self-extracting archive
 #             (build-ppc.yml), uploaded as artifacts
 #   gtk       the Linux GTK4 application (-DAURA_PLATFORM=gtk) builds

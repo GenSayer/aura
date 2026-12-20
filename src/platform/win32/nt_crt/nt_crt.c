@@ -12,6 +12,14 @@
 #include <sys/stat.h>
 #include <sys/time.h>
 
+#ifdef _M_ALPHA64
+/* The system's structures are packed: include/commdlg.h and shellapi.h. */
+typedef char AuNtPacked[sizeof(OPENFILENAMEA) == 140 && sizeof(FINDREPLACEA) == 68 &&
+                                sizeof(SHELLEXECUTEINFOA) == 104
+                            ? 1
+                            : -1];
+#endif
+
 /* The compiler names it in every object that uses floating point. */
 int _fltused = 0x9875;
 

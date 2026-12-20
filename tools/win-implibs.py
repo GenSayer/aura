@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Make import libraries of Windows DLLs for a processor that has no
 toolchain of its own here (the 32-bit ARM and Itanium builds, docs/win32.md
-"To build for ARM" and "To build for Itanium"). The 64-bit Alpha build has
-the SDK's and uses only --crt.
+"To build for ARM" and "To build for Itanium"), or without its SDK (NT on
+Alpha, MIPS and PowerPC and 64-bit Alpha, "To build without an SDK"). With
+the SDK, the 64-bit Alpha build uses only --crt.
 
 The names a DLL exports are read from another toolchain's MinGW-w64 import
 library of it (llvm-nm lists its __imp_ symbols), written to a .def file
 and turned into an import library for the machine with llvm-dlltool, or
 with llvm-lib (--lib) for IA-64, which llvm-dlltool does not know. The
 same names are exported by the DLL on every processor Windows runs on.
+With --refs they are read from the lists in refs/imports instead, which
+name what the oldest system for the processor has.
 
 With --crt, it also makes msvcrt.lib from src/platform/win32/nt_crt's
 crtdll.def: the same functions from msvcrt.dll, less those nt_crt makes
@@ -19,12 +22,15 @@ the 64-bit ones (_time64), since msvcrt.dll there has no 32-bit ones.
 Usage:
   tools/win-implibs.py --nm LLVM-NM --dlltool LLVM-DLLTOOL --machine arm
       [--lib LLVM-LIB] --from DIR --out DIR [--crt crtdll.def]... NAME...
+  tools/win-implibs.py --machine MACHINE --lib LLVM-LIB --refs DIR
+      --out DIR NAME...
   tools/win-implibs.py --machine alpha64 --lib LLVM-LIB --out DIR
       --crt crtdll.def --crt crtdll-alpha.def
 """
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 
@@ -58,6 +64,14 @@ def exports(nm, lib):
     return sorted(names)
 
 
+def listed(path):
+    """The C names in one of refs/imports' lists (tools/check-imports.py
+    describes them)."""
+    with open(path, encoding="latin-1") as f:
+        found = (re.match(r"\[\d+\] ([A-Za-z_]\w*) \(", line) for line in f)
+        return sorted({m.group(1) for m in found if m})
+
+
 def make(tool, machine, dll, lines, out):
     base = os.path.splitext(dll)[0].lower()
     deffile = os.path.join(out, base + ".def")
@@ -81,6 +95,7 @@ def main():
     ap.add_argument("--machine", required=True)
     ap.add_argument("--lib")
     ap.add_argument("--from", dest="src")
+    ap.add_argument("--refs")
     ap.add_argument("--out", required=True)
     ap.add_argument("--crt", action="append")
     ap.add_argument("names", nargs="*")
@@ -90,6 +105,10 @@ def main():
     rename = CRT_RENAME.get(a.machine, {})
     drop = CRT_DROP | CRT_DROP_MACHINE.get(a.machine, set())
     for name in a.names:
+        if a.refs:
+            make(tool, a.machine, name.upper() + ".dll",
+                 listed(os.path.join(a.refs, name + ".txt")), a.out)
+            continue
         lib = os.path.join(a.src, "lib%s.a" % name)
         if not os.path.exists(lib):
             sys.exit("no %s" % lib)

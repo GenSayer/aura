@@ -13,8 +13,8 @@
 # https://github.com/Alex313031/mingw-build/releases.
 #
 # No job uses a Microsoft SDK, and none may: they are not ours to pass on.
-# So NT on Alpha, MIPS and PowerPC and 64-bit Alpha, whose headers and
-# import libraries come from one, are not built here.
+# The zips for Alpha, MIPS, PowerPC and 64-bit Alpha are built without one
+# (AURA_NT_NO_SDK; docs/win32.md, "To build without an SDK").
 #
 # Actions are pinned to a commit; the comment names the release.
 name: Windows build
@@ -96,7 +96,7 @@ jobs:
         # name: what follows "win32-" in the zip's name. crt: empty for the
         # processor's default C runtime. mingw: the MinGW-w64 folders the
         # build reads; x64 has the compiler for build tools, and arm64 the
-        # Windows headers of the arm and ia64 builds.
+        # Windows headers of the Clang builds.
         include:
           - { name: x86, arch: x86, mingw: x64 i586 }
           - { name: x86-msvcrt, arch: x86, crt: msvcrt, mingw: x64 i586 }
@@ -107,6 +107,10 @@ jobs:
           - { name: arm64-msvcrt, arch: arm64, crt: msvcrt, mingw: x64 arm64 }
           - { name: arm, arch: arm, mingw: x64 arm64, clang: true }
           - { name: ia64, arch: ia64, mingw: x64 arm64, clang: true }
+          - { name: alpha, arch: alpha, mingw: x64 arm64, clang: true }
+          - { name: alpha64, arch: alpha64, mingw: x64 arm64, clang: true }
+          - { name: mips, arch: mips, mingw: x64 arm64, clang: true }
+          - { name: ppc, arch: ppc, mingw: x64 arm64, clang: true }
     outputs:
       # The same from every job.
       version: ${{ steps.names.outputs.version }}
@@ -131,6 +135,7 @@ jobs:
         env:
           ARCH: ${{ matrix.arch }}
           AURA_WIN32_CRT: ${{ matrix.crt }}
+          AURA_NT_NO_SDK: "ON"
           JOBS: "4"
         run: tools/package-win32.sh "$ARCH" dist/win32
       - name: Name the artifact

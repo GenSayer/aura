@@ -2,6 +2,28 @@
 # RISC"): import libraries for crtdll.dll, and the C99 functions it lacks.
 set(AURA_NT_MACHINE ${CMAKE_SYSTEM_PROCESSOR})
 set(AURA_NT_DEFS crtdll)
+# Without an SDK (AURA_NT_NO_SDK, cmake/winnt-risc.cmake): import libraries
+# of the system's DLLs made from the export lists in refs/imports, and a
+# copy of MinGW-w64's winnt.h without the line that refuses processors it
+# does not know; nt_risc.h supplies what it then lacks.
+if(AURA_NT_NO_SDK)
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    execute_process(
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/win-implibs.py
+            --machine ${AURA_NT_ARCH} --lib ${AURA_NT_LIB} --out ${AURA_NT_LIBDIR}
+            --refs ${CMAKE_SOURCE_DIR}/refs/imports/${AURA_NT_ARCH}
+            kernel32 user32 gdi32 advapi32 comctl32 comdlg32 shell32 wsock32
+        RESULT_VARIABLE _aura_implibs)
+    if(NOT _aura_implibs EQUAL 0)
+        message(FATAL_ERROR "tools/win-implibs.py failed")
+    endif()
+    file(READ "${AURA_NT_INCLUDE}/winnt.h" _aura_winnt)
+    string(REPLACE "#error No supported target architecture." "" _aura_winnt_ours "${_aura_winnt}")
+    if(_aura_winnt_ours STREQUAL _aura_winnt)
+        message(FATAL_ERROR "${AURA_NT_INCLUDE}/winnt.h is not as expected: see AURA_NT_NO_SDK in ${CMAKE_CURRENT_LIST_FILE}")
+    endif()
+    file(CONFIGURE OUTPUT "${AURA_NT_HEADERS}/winnt.h" CONTENT "@_aura_winnt_ours@" @ONLY)
+endif()
 # 64-bit Alpha (cmake/winnt-alpha64.toolchain.cmake): the SDK's import
 # libraries, and msvcrt.dll's made from crtdll.def's list as below.
 # ARM and IA-64 (cmake/win32-arm.toolchain.cmake,

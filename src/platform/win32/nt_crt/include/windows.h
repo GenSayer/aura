@@ -7,12 +7,20 @@
 #include <_nt_crt.h>
 #ifdef AU_NT_MINGW_HEADERS
 /* The ARM and IA-64 builds (cmake/win32-arm.toolchain.cmake,
- * cmake/win32-ia64.toolchain.cmake): MinGW-w64's headers,
+ * cmake/win32-ia64.toolchain.cmake) and those without an SDK
+ * (AURA_NT_NO_SDK, cmake/winnt-risc.cmake): MinGW-w64's headers,
  * which take GNU C as it is and need none of what follows. */
 #ifndef STRICT
 #define STRICT
 #endif
 #include_next <windows.h>
+#ifdef AU_NT_RISC_H
+/* As the period SDKs have it: without raw input, which came with XP. */
+#undef QS_ALLINPUT
+#define QS_ALLINPUT (QS_INPUT | QS_POSTMESSAGE | QS_TIMER | QS_PAINT | QS_HOTKEY | QS_SENDMESSAGE)
+#undef QS_INPUT
+#define QS_INPUT (QS_MOUSE | QS_KEY)
+#endif
 #else
 /* Handles and window procedures with types of their own, as MinGW-w64's
  * headers have by default. */

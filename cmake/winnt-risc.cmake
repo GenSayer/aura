@@ -12,6 +12,12 @@
 #   AURA_NT_VERSION  OS and subsystem version (default 4.0)
 #   AURA_NT_RELOCATABLE  ON: ASLR and NX marks, no fixed base
 #
+# With -DAURA_NT_NO_SDK=ON the Alpha, MIPS and PowerPC builds and the
+# 64-bit Alpha one use no SDK (docs/win32.md, "To build without an SDK"):
+# MinGW-w64's headers, from the ARM64 toolchain (AURA_ARM64, default
+# comp/arm64; or AURA_MINGW_INCLUDE), and import libraries made from
+# refs/imports.
+#
 # The compiler is Clang with lld (comp/built-x64-PGO-ThinLTO, or
 # AURA_NT_LLVM). Windows headers and the system's import libraries are the
 # period SDK's (comp/ALPHA_SDK, comp/MIPS_SDK, comp/PPC_SDK, or
@@ -27,6 +33,19 @@ if(NOT AURA_NT_LLVM)
     set(AURA_NT_LLVM "${_aura_root}/comp/built-x64-PGO-ThinLTO")
 endif()
 set(AURA_NT_LLVM "${AURA_NT_LLVM}" CACHE PATH "Clang and lld with Alpha, MIPS and PowerPC COFF")
+if(AURA_NT_NO_SDK)
+    if(NOT AURA_ARM64)
+        set(AURA_ARM64 "${_aura_root}/comp/arm64")
+    endif()
+    if(NOT AURA_MINGW_INCLUDE)
+        set(AURA_MINGW_INCLUDE "${AURA_ARM64}/aarch64-w64-mingw32/include")
+    endif()
+    set(AURA_NT_INCLUDE "${AURA_MINGW_INCLUDE}")
+    # Both are filled by src/platform/win32/nt_crt/CMakeLists.txt.
+    set(AURA_NT_LIBDIR "${CMAKE_BINARY_DIR}/${AURA_NT_ARCH}-implibs")
+    set(AURA_NT_HEADERS "${CMAKE_BINARY_DIR}/${AURA_NT_ARCH}-headers")
+    set(AURA_NT_SDK "${AURA_NT_LIBDIR}")
+endif()
 if(NOT AURA_NT_SDK)
     string(TOUPPER ${AURA_NT_ARCH} _aura_up)
     set(AURA_NT_SDK "${_aura_root}/comp/${_aura_up}_SDK/MSTOOLS")
@@ -52,7 +71,7 @@ if(NOT AURA_HOST_CC AND EXISTS "${_aura_root}/comp/x64/bin/gcc.exe")
 endif()
 # CMake configures small test projects with this file: hand them the
 # folders too, and only compile them (there is no C library to link yet).
-set(CMAKE_TRY_COMPILE_PLATFORM_VARIABLES AURA_NT_LLVM AURA_NT_SDK AURA_NT_INCLUDE AURA_NT_LIBDIR AURA_NT_WINNT)
+set(CMAKE_TRY_COMPILE_PLATFORM_VARIABLES AURA_NT_LLVM AURA_NT_SDK AURA_NT_INCLUDE AURA_NT_LIBDIR AURA_NT_WINNT AURA_NT_NO_SDK)
 set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
 
 set(CMAKE_C_COMPILER "${AURA_NT_LLVM}/bin/clang.exe")
@@ -69,6 +88,10 @@ set(AURA_NT_CRT "${_aura_root}/src/platform/win32/nt_crt")
 # take the paths they take with GCC; the wrapper windows.h brings _MSC_VER
 # back for the SDK's headers alone. No fused multiply-add: results must not
 # differ from the other ports'.
+set(_aura_nt_headers)
+if(AURA_NT_NO_SDK)
+    set(_aura_nt_headers "-DAU_NT_MINGW_HEADERS -include nt_risc.h -isystem \"${AURA_NT_HEADERS}\"")
+endif()
 set(CMAKE_C_FLAGS_INIT
-    "${AURA_NT_FLAGS} -nostdlibinc -isystem \"${AURA_NT_CRT}/include\" -isystem \"${AURA_NT_INCLUDE}\" -fgnuc-version=4.2.1 -U_MSC_VER -D_WIN32_WINNT=${AURA_NT_WINNT} -ffp-contract=off -fno-stack-protector")
+    "${AURA_NT_FLAGS} -nostdlibinc -isystem \"${AURA_NT_CRT}/include\" ${_aura_nt_headers} -isystem \"${AURA_NT_INCLUDE}\" -fgnuc-version=4.2.1 -U_MSC_VER -D_WIN32_WINNT=${AURA_NT_WINNT} -ffp-contract=off -fno-stack-protector")
 set(CMAKE_USER_MAKE_RULES_OVERRIDE_C "${CMAKE_CURRENT_LIST_DIR}/winnt-risc-rules.cmake")

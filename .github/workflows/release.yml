@@ -9,7 +9,7 @@
 # the Mac OS 9 archive, the Linux packages and the Windows zips from the
 # same commit and attach Aura-VERSION.hqx, Aura-VERSION.sea.bin,
 # aura_VERSION_amd64.deb, Aura-VERSION-x86_64.AppImage and
-# the nine Aura-VERSION-win32-NAME.zip of build-win32.yml to it.
+# the thirteen Aura-VERSION-win32-NAME.zip of build-win32.yml to it.
 #
 # The build runs here, not in a workflow started by the tag: a tag made
 # with GITHUB_TOKEN starts no workflow. release-please needs the

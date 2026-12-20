@@ -3,7 +3,7 @@
 #
 # As for NT on RISC (cmake/winnt-risc.cmake), with the Platform SDK that
 # knows the processor (comp/AXP64_SDK, or AURA_NT_SDK), and nt_crt over the
-# system's 64-bit msvcrt.dll.
+# system's 64-bit msvcrt.dll. -DAURA_NT_NO_SDK=ON does without the SDK.
 #
 # For the 21164A (EV56), which has byte and word loads and stores: the
 # system's own DLLs use them. fmod stays a call, as in
@@ -14,7 +14,7 @@ set(AURA_NT_FLAGS "-mcpu=ev56 -fno-builtin-fmod -fno-builtin-fmodf")
 set(AURA_NT_CRT_DLL msvcrt)
 set(AURA_NT_WINNT 0x0500)
 set(AURA_NT_VERSION 5.0)
-if(NOT AURA_NT_SDK)
+if(NOT AURA_NT_SDK AND NOT AURA_NT_NO_SDK)
     get_filename_component(AURA_NT_SDK "${CMAKE_CURRENT_LIST_DIR}/../comp/AXP64_SDK/MSSDK" ABSOLUTE)
 endif()
 set(AURA_NT_LIBDIR "${AURA_NT_SDK}/Lib/Win64")
