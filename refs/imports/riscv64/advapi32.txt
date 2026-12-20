@@ -1,0 +1,791 @@
+[1] I_ScGetCurrentGroupStateW (0x253d6) <0>
+[2] A_SHAFinal (0x621ff) ->ntdll.A_SHAFinal <0>
+[3] A_SHAInit (0x62210) ->ntdll.A_SHAInit <0>
+[4] A_SHAUpdate (0x62220) ->ntdll.A_SHAUpdate <0>
+[5] AbortSystemShutdownA (0xc6a0) <0>
+[6] AbortSystemShutdownW (0xc716) <0>
+[7] AccessCheck (0x62232) ->kernelbase.AccessCheck <0>
+[8] AccessCheckAndAuditAlarmA (0x10998) <0>
+[9] AccessCheckAndAuditAlarmW (0x62249) ->kernelbase.AccessCheckAndAuditAlarmW <0>
+[10] AccessCheckByType (0x6226e) ->kernelbase.AccessCheckByType <0>
+[11] AccessCheckByTypeAndAuditAlarmA (0x1139c) <0>
+[12] AccessCheckByTypeAndAuditAlarmW (0x11306) <0>
+[13] AccessCheckByTypeResultList (0x6228b) ->kernelbase.AccessCheckByTypeResultList <0>
+[14] AccessCheckByTypeResultListAndAuditAlarmA (0x11270) <0>
+[15] AccessCheckByTypeResultListAndAuditAlarmByHandleA (0x1113e) <0>
+[16] AccessCheckByTypeResultListAndAuditAlarmByHandleW (0x110a2) <0>
+[17] AccessCheckByTypeResultListAndAuditAlarmW (0x111da) <0>
+[18] AddAccessAllowedAce (0x622b2) ->kernelbase.AddAccessAllowedAce <0>
+[19] AddAccessAllowedAceEx (0x622d1) ->kernelbase.AddAccessAllowedAceEx <0>
+[20] AddAccessAllowedObjectAce (0x622f2) ->kernelbase.AddAccessAllowedObjectAce <0>
+[21] AddAccessDeniedAce (0x62317) ->kernelbase.AddAccessDeniedAce <0>
+[22] AddAccessDeniedAceEx (0x62335) ->kernelbase.AddAccessDeniedAceEx <0>
+[23] AddAccessDeniedObjectAce (0x62355) ->kernelbase.AddAccessDeniedObjectAce <0>
+[24] AddAce (0x62379) ->kernelbase.AddAce <0>
+[25] AddAuditAccessAce (0x6238b) ->kernelbase.AddAuditAccessAce <0>
+[26] AddAuditAccessAceEx (0x623a8) ->kernelbase.AddAuditAccessAceEx <0>
+[27] AddAuditAccessObjectAce (0x623c7) ->kernelbase.AddAuditAccessObjectAce <0>
+[28] AddConditionalAce (0x366fe) <0>
+[29] AddMandatoryAce (0x623ea) ->kernelbase.AddMandatoryAce <0>
+[30] AddUsersToEncryptedFile (0x1fb0) <0>
+[31] AdjustTokenGroups (0x62405) ->kernelbase.AdjustTokenGroups <0>
+[32] AdjustTokenPrivileges (0x62422) ->kernelbase.AdjustTokenPrivileges <0>
+[33] AllocateAndInitializeSid (0x62443) ->kernelbase.AllocateAndInitializeSid <0>
+[34] AllocateLocallyUniqueId (0x62467) ->kernelbase.AllocateLocallyUniqueId <0>
+[35] AreAllAccessesGranted (0x6248a) ->kernelbase.AreAllAccessesGranted <0>
+[36] AreAnyAccessesGranted (0x624ab) ->kernelbase.AreAnyAccessesGranted <0>
+[37] AuditComputeEffectivePolicyBySid (0x624cc) ->sechost.AuditComputeEffectivePolicyBySid <0>
+[38] AuditEnumerateCategories (0x624f5) ->sechost.AuditEnumerateCategories <0>
+[39] AuditEnumeratePerUserPolicy (0x62516) ->sechost.AuditEnumeratePerUserPolicy <0>
+[40] AuditEnumerateSubCategories (0x6253a) ->sechost.AuditEnumerateSubCategories <0>
+[41] AuditFree (0x6255e) ->sechost.AuditFree <0>
+[42] AuditLookupCategoryNameW (0x62570) ->sechost.AuditLookupCategoryNameW <0>
+[43] AuditLookupSubCategoryNameW (0x62591) ->sechost.AuditLookupSubCategoryNameW <0>
+[44] AuditQueryGlobalSaclW (0x625b5) ->sechost.AuditQueryGlobalSaclW <0>
+[45] AuditQueryPerUserPolicy (0x625d3) ->sechost.AuditQueryPerUserPolicy <0>
+[46] AuditQuerySecurity (0x625f3) ->sechost.AuditQuerySecurity <0>
+[47] AuditQuerySystemPolicy (0x6260e) ->sechost.AuditQuerySystemPolicy <0>
+[48] AuditSetGlobalSaclW (0x6262d) ->sechost.AuditSetGlobalSaclW <0>
+[49] AuditSetPerUserPolicy (0x62649) ->sechost.AuditSetPerUserPolicy <0>
+[50] AuditSetSecurity (0x62667) ->sechost.AuditSetSecurity <0>
+[51] AuditSetSystemPolicy (0x62680) ->sechost.AuditSetSystemPolicy <0>
+[52] BackupEventLogA (0x1eb7c) <0>
+[53] BackupEventLogW (0x1ec54) <0>
+[54] BuildExplicitAccessWithNameA (0x354a8) <0>
+[55] BuildExplicitAccessWithNameW (0x35560) <0>
+[56] BuildImpersonateExplicitAccessWithNameA (0x1e530) <0>
+[57] BuildImpersonateExplicitAccessWithNameW (0x1e57a) <0>
+[58] BuildImpersonateTrusteeA (0x1e4f0) <0>
+[59] BuildImpersonateTrusteeW (0x1e510) <0>
+[60] BuildSecurityDescriptorA (0x1dfe8) <0>
+[61] BuildSecurityDescriptorW (0x1d9d2) <0>
+[62] BuildTrusteeWithNameA (0x35b26) <0>
+[63] BuildTrusteeWithNameW (0x35bb8) <0>
+[64] BuildTrusteeWithObjectsAndNameA (0x35636) <0>
+[65] BuildTrusteeWithObjectsAndNameW (0x35730) <0>
+[66] BuildTrusteeWithObjectsAndSidA (0x3582a) <0>
+[67] BuildTrusteeWithObjectsAndSidW (0x3592e) <0>
+[68] BuildTrusteeWithSidA (0x35a32) <0>
+[69] BuildTrusteeWithSidW (0x35aac) <0>
+[70] CancelOverlappedAccess (0x94000) <0>
+[71] ChangeServiceConfig2A (0x21484) <0>
+[72] ChangeServiceConfig2W (0x216ac) <0>
+[73] ChangeServiceConfigA (0x218d4) <0>
+[74] ChangeServiceConfigW (0x21f26) <0>
+[75] CheckTokenMembership (0x6269d) ->kernelbase.CheckTokenMembership <0>
+[76] ClearEventLogA (0x1ee94) <0>
+[77] ClearEventLogW (0x1ef6a) <0>
+[78] CloseCodeAuthzLevel (0x9406a) <0>
+[79] CloseEncryptedFileRaw (0x2fbac) <0>
+[80] CloseEventLog (0x1f144) <0>
+[81] CloseServiceHandle (0x222c0) <0>
+[82] CloseThreadWaitChainSession (0xd8a8) <0>
+[83] CloseTrace (0x34b4) <0>
+[84] CommandLineFromMsiDescriptor (0x7720) <0>
+[85] ComputeAccessTokenFromCodeAuthzLevel (0x940d4) <0>
+[86] ControlService (0x2244a) <0>
+[87] ControlServiceExA (0x225d6) <0>
+[88] ControlServiceExW (0x227d6) <0>
+[89] ControlTraceA (0x47acc) <0>
+[90] ControlTraceW (0x47798) <0>
+[91] ConvertAccessToSecurityDescriptorA (0x9413e) <0>
+[92] ConvertAccessToSecurityDescriptorW (0x941a8) <0>
+[93] ConvertSDToStringSDRootDomainA (0x94212) <0>
+[94] ConvertSDToStringSDRootDomainW (0x9427c) <0>
+[95] ConvertSecurityDescriptorToAccessA (0x942e6) <0>
+[96] ConvertSecurityDescriptorToAccessNamedA (0x94350) <0>
+[97] ConvertSecurityDescriptorToAccessNamedW (0x943ba) <0>
+[98] ConvertSecurityDescriptorToAccessW (0x94424) <0>
+[99] ConvertSecurityDescriptorToStringSecurityDescriptorA (0x36108) <0>
+[100] ConvertSecurityDescriptorToStringSecurityDescriptorW (0x626bd) ->sechost.ConvertSecurityDescriptorToStringSecurityDescriptorW <0>
+[101] ConvertSidToStringSidA (0x36298) <0>
+[102] ConvertSidToStringSidW (0x626fa) ->sechost.ConvertSidToStringSidW <0>
+[103] ConvertStringSDToSDDomainA (0x9448e) <0>
+[104] ConvertStringSDToSDDomainW (0x944f8) <0>
+[105] ConvertStringSDToSDRootDomainA (0x94562) <0>
+[106] ConvertStringSDToSDRootDomainW (0x945cc) <0>
+[107] ConvertStringSecurityDescriptorToSecurityDescriptorA (0x3603c) <0>
+[108] ConvertStringSecurityDescriptorToSecurityDescriptorW (0x62719) ->sechost.ConvertStringSecurityDescriptorToSecurityDescriptorW <0>
+[109] ConvertStringSidToSidA (0x361ba) <0>
+[110] ConvertStringSidToSidW (0x62756) ->sechost.ConvertStringSidToSidW <0>
+[111] ConvertToAutoInheritPrivateObjectSecurity (0x62775) ->kernelbase.ConvertToAutoInheritPrivateObjectSecurity <0>
+[112] CopySid (0x627aa) ->kernelbase.CopySid <0>
+[113] CreateCodeAuthzLevel (0x94636) <0>
+[114] CreatePrivateObjectSecurity (0x627bd) ->kernelbase.CreatePrivateObjectSecurity <0>
+[115] CreatePrivateObjectSecurityEx (0x627e4) ->kernelbase.CreatePrivateObjectSecurityEx <0>
+[116] CreatePrivateObjectSecurityWithMultipleInheritance (0x6280d) ->kernelbase.CreatePrivateObjectSecurityWithMultipleInheritance <0>
+[117] CreateProcessAsUserA (0x4bc0) <0>
+[118] CreateProcessAsUserW (0x555a) <0>
+[119] CreateProcessWithLogonW (0xbb30) <0>
+[120] CreateProcessWithTokenW (0xbf64) <0>
+[121] CreateRestrictedToken (0x6284b) ->kernelbase.CreateRestrictedToken <0>
+[122] CreateServiceA (0x229d6) <0>
+[123] CreateServiceW (0x22e5e) <0>
+[124] CreateTraceInstanceId (0x6286c) ->ntdll.EtwCreateTraceInstanceId <0>
+[125] CreateWellKnownSid (0x6288b) ->kernelbase.CreateWellKnownSid <0>
+[126] CredDeleteA (0x2bbfc) <0>
+[127] CredDeleteW (0x2bd20) <0>
+[128] CredEnumerateA (0x2c0be) <0>
+[129] CredEnumerateW (0x2c2ce) <0>
+[130] CredFindBestCredentialA (0x16374) <0>
+[131] CredFindBestCredentialW (0x16162) <0>
+[132] CredFree (0x2c898) <0>
+[133] CredGetSessionTypes (0x2e7ce) <0>
+[134] CredGetTargetInfoA (0x16518) <0>
+[135] CredGetTargetInfoW (0x164c8) <0>
+[136] CredIsMarshaledCredentialA (0x2f796) <0>
+[137] CredIsProtectedA (0x160ec) <0>
+[138] CredIsProtectedW (0x15d08) <0>
+[139] CredIsMarshaledCredentialW (0x2f588) <0>
+[140] CredMarshalCredentialA (0x2e868) <0>
+[141] CredMarshalCredentialW (0x2e950) <0>
+[142] CredProfileLoaded (0x946a0) <0>
+[143] CredReadA (0x2cb9e) <0>
+[144] CredReadDomainCredentialsA (0x2d596) <0>
+[145] CredReadDomainCredentialsW (0x2da80) <0>
+[146] CredProtectA (0x15da2) <0>
+[147] CredProtectW (0x157a8) <0>
+[148] CredReadW (0x2cd0c) <0>
+[149] CredRenameA (0x1658e) <0>
+[150] CredRenameW (0x16568) <0>
+[151] CredUnmarshalCredentialA (0x2edc2) <0>
+[152] CredUnmarshalCredentialW (0x2eeae) <0>
+[153] CredUnprotectA (0x15fd2) <0>
+[154] CredUnprotectW (0x15a74) <0>
+[155] CredWriteA (0x2db26) <0>
+[156] CredWriteDomainCredentialsA (0x16650) <0>
+[157] CredWriteDomainCredentialsW (0x165b4) <0>
+[158] CredWriteW (0x2deb2) <0>
+[159] CredpConvertCredential (0x9470a) <0>
+[160] CredpConvertTargetInfo (0x94774) <0>
+[161] CredpDecodeCredential (0x947de) <0>
+[162] CredpEncodeCredential (0x94848) <0>
+[163] CryptAcquireContextA (0x30d04) <0>
+[164] CryptAcquireContextW (0x2fc0a) <0>
+[165] CryptContextAddRef (0x30efe) <0>
+[166] CryptCreateHash (0x31138) <0>
+[167] CryptDecrypt (0x312d6) <0>
+[168] CryptDeriveKey (0x3142c) <0>
+[169] CryptDestroyHash (0x31560) <0>
+[170] CryptDestroyKey (0x31630) <0>
+[171] CryptDuplicateHash (0x31700) <0>
+[172] CryptDuplicateKey (0x31858) <0>
+[173] CryptEncrypt (0x319b0) <0>
+[174] CryptEnumProviderTypesA (0x320de) <0>
+[175] CryptEnumProviderTypesW (0x31e6e) <0>
+[176] CryptEnumProvidersA (0x31d2c) <0>
+[177] CryptEnumProvidersW (0x31ae6) <0>
+[178] CryptExportKey (0x32220) <0>
+[179] CryptGenKey (0x3234c) <0>
+[180] CryptGenRandom (0x310a2) <0>
+[181] CryptGetDefaultProviderA (0x325a0) <0>
+[182] CryptGetDefaultProviderW (0x3245c) <0>
+[183] CryptGetHashParam (0x326ea) <0>
+[184] CryptGetKeyParam (0x327ce) <0>
+[185] CryptGetProvParam (0x328b2) <0>
+[186] CryptGetUserKey (0x32956) <0>
+[187] CryptHashData (0x32a62) <0>
+[188] CryptHashSessionKey (0x32b36) <0>
+[189] CryptImportKey (0x32c1a) <0>
+[190] CryptReleaseContext (0x30fb6) <0>
+[191] CryptSetHashParam (0x32f5e) <0>
+[192] CryptSetKeyParam (0x33038) <0>
+[193] CryptSetProvParam (0x3350a) <0>
+[194] CryptSetProviderA (0x3310c) <0>
+[195] CryptSetProviderExA (0x3317e) <0>
+[196] CryptSetProviderExW (0x332ac) <0>
+[197] CryptSetProviderW (0x33228) <0>
+[198] CryptSignHashA (0x32e96) <0>
+[199] CryptSignHashW (0x32d8e) <0>
+[200] CryptVerifySignatureA (0x337c2) <0>
+[201] CryptVerifySignatureW (0x33682) <0>
+[202] DecryptFileA (0x2046) <0>
+[203] DecryptFileW (0x1fc8) <0>
+[204] DeleteAce (0x628a9) ->kernelbase.DeleteAce <0>
+[205] DeleteService (0x2320e) <0>
+[206] DeregisterEventSource (0x1f23a) <0>
+[207] DestroyPrivateObjectSecurity (0x628be) ->kernelbase.DestroyPrivateObjectSecurity <0>
+[208] DuplicateEncryptionInfoFile (0x948b2) <0>
+[209] DuplicateToken (0x628e6) ->kernelbase.DuplicateToken <0>
+[210] DuplicateTokenEx (0x62900) ->kernelbase.DuplicateTokenEx <0>
+[211] ElfBackupEventLogFileA (0x1eae0) <0>
+[212] ElfBackupEventLogFileW (0x1ed56) <0>
+[213] ElfChangeNotify (0x1f5ec) <0>
+[214] ElfClearEventLogFileA (0x1ee26) <0>
+[215] ElfClearEventLogFileW (0x1f072) <0>
+[216] ElfCloseEventLog (0x1f0e0) <0>
+[217] ElfDeregisterEventSource (0x1f1d6) <0>
+[218] ElfFlushEventLog (0x20dba) <0>
+[219] ElfNumberOfRecords (0x1f3a0) <0>
+[220] ElfOldestRecord (0x1f4c6) <0>
+[221] ElfOpenBackupEventLogA (0x1f758) <0>
+[222] ElfOpenBackupEventLogW (0x1faa0) <0>
+[223] ElfOpenEventLogA (0x1fb88) <0>
+[224] ElfOpenEventLogW (0x1fd2e) <0>
+[225] ElfReadEventLogA (0x1fef2) <0>
+[226] ElfReadEventLogW (0x200ca) <0>
+[227] ElfRegisterEventSourceA (0x202a2) <0>
+[228] ElfRegisterEventSourceW (0x20448) <0>
+[229] ElfReportEventA (0x2060c) <0>
+[230] ElfReportEventAndSourceW (0x20cc0) <0>
+[231] ElfReportEventW (0x20960) <0>
+[232] EnableTrace (0x47cf4) <0>
+[233] EnableTraceEx (0x3680) <0>
+[234] EnableTraceEx2 (0x358a) <0>
+[235] EncryptFileA (0x2120) <0>
+[236] EncryptFileW (0x20cc) <0>
+[237] EncryptedFileKeyInfo (0x9491c) <0>
+[238] EncryptionDisable (0x2166) <0>
+[239] EnumDependentServicesA (0x23334) <0>
+[240] EnumDependentServicesW (0x237ca) <0>
+[241] EnumServiceGroupW (0x23a3c) <0>
+[242] EnumDynamicTimeZoneInformation (0x6291c) ->kernelbase.EnumDynamicTimeZoneInformation <0>
+[243] EnumServicesStatusA (0x23d9c) <0>
+[244] EnumServicesStatusExA (0x24348) <0>
+[245] EnumServicesStatusExW (0x2468e) <0>
+[246] EnumServicesStatusW (0x24072) <0>
+[247] EnumerateTraceGuids (0x1ce4) <0>
+[248] EnumerateTraceGuidsEx (0x62946) ->sechost.EnumerateTraceGuidsEx <0>
+[249] EqualDomainSid (0x62964) ->kernelbase.EqualDomainSid <0>
+[250] EqualPrefixSid (0x6297e) ->kernelbase.EqualPrefixSid <0>
+[251] EqualSid (0x62998) ->kernelbase.EqualSid <0>
+[252] EventAccessControl (0x629ac) ->sechost.EventAccessControl <0>
+[253] EventAccessQuery (0x629c7) ->sechost.EventAccessQuery <0>
+[254] EventAccessRemove (0x629e0) ->sechost.EventAccessRemove <0>
+[255] EventActivityIdControl (0x629fa) ->ntdll.EtwEventActivityIdControl <0>
+[256] EventEnabled (0x62a1a) ->ntdll.EtwEventEnabled <0>
+[257] EventProviderEnabled (0x62a30) ->ntdll.EtwEventProviderEnabled <0>
+[258] EventRegister (0x62a4e) ->ntdll.EtwEventRegister <0>
+[259] EventSetInformation (0x62a65) ->ntdll.EtwEventSetInformation <0>
+[260] EventUnregister (0x62a82) ->ntdll.EtwEventUnregister <0>
+[261] EventWrite (0x62a9b) ->ntdll.EtwEventWrite <0>
+[262] EventWriteEx (0x62aaf) ->ntdll.EtwEventWriteEx <0>
+[263] EventWriteString (0x62ac5) ->ntdll.EtwEventWriteString <0>
+[264] EventWriteTransfer (0x62adf) ->ntdll.EtwEventWriteTransfer <0>
+[265] FileEncryptionStatusA (0x21e8) <0>
+[266] FileEncryptionStatusW (0x2188) <0>
+[267] FindFirstFreeAce (0x62afb) ->kernelbase.FindFirstFreeAce <0>
+[268] FlushTraceA (0x4803e) <0>
+[269] FlushTraceW (0x48064) <0>
+[270] FreeEncryptedFileKeyInfo (0x94986) <0>
+[271] FreeEncryptionCertificateHashList (0x2232) <0>
+[272] FreeInheritedFromArray (0xf262) <0>
+[273] FreeSid (0x62b17) ->kernelbase.FreeSid <0>
+[274] GetAccessPermissionsForObjectA (0x949f0) <0>
+[275] GetAccessPermissionsForObjectW (0x94a5a) <0>
+[276] GetAce (0x62b2a) ->kernelbase.GetAce <0>
+[277] GetAclInformation (0x62b3c) ->kernelbase.GetAclInformation <0>
+[278] GetAuditedPermissionsFromAclA (0x10158) <0>
+[279] GetAuditedPermissionsFromAclW (0x1012c) <0>
+[280] GetCurrentHwProfileA (0x4714) <0>
+[281] GetCurrentHwProfileW (0x4860) <0>
+[282] GetEffectiveRightsFromAclA (0x100d2) <0>
+[283] GetEffectiveRightsFromAclW (0xfb96) <0>
+[284] GetEventLogInformation (0x1f2cc) <0>
+[285] GetExplicitEntriesFromAclA (0x62b59) ->advapi32.GetExplicitEntriesFromAclW <0>
+[286] GetExplicitEntriesFromAclW (0xfb58) <0>
+[287] GetFileSecurityA (0x348ea) <0>
+[288] GetFileSecurityW (0x62b7d) ->kernelbase.GetFileSecurityW <0>
+[289] GetInformationCodeAuthzLevelW (0x94ac4) <0>
+[290] GetInformationCodeAuthzPolicyW (0x94b2e) <0>
+[291] GetInheritanceSourceA (0xf23a) <0>
+[292] GetInheritanceSourceW (0xf1d4) <0>
+[293] GetKernelObjectSecurity (0x62b99) ->kernelbase.GetKernelObjectSecurity <0>
+[294] GetLengthSid (0x62bbc) ->kernelbase.GetLengthSid <0>
+[295] GetLocalManagedApplicationData (0x1a3c) <0>
+[296] GetLocalManagedApplications (0x16b2) <0>
+[297] GetManagedApplicationCategories (0x19f0) <0>
+[298] GetManagedApplications (0x1594) <0>
+[299] GetMultipleTrusteeA (0x1e5c4) <0>
+[300] GetMultipleTrusteeOperationA (0x1e5f0) <0>
+[301] GetMultipleTrusteeOperationW (0x1e606) <0>
+[302] GetMultipleTrusteeW (0x1e5da) <0>
+[303] GetNamedSecurityInfoA (0x36376) <0>
+[304] GetNamedSecurityInfoExA (0x36518) <0>
+[305] GetNamedSecurityInfoExW (0x3644a) <0>
+[306] GetNamedSecurityInfoW (0x17aae) <0>
+[307] GetNumberOfEventLogRecords (0x1f42e) <0>
+[308] GetOldestEventLogRecord (0x1f554) <0>
+[309] GetOverlappedAccessResults (0x94b98) <0>
+[310] GetPrivateObjectSecurity (0x62bd4) ->kernelbase.GetPrivateObjectSecurity <0>
+[311] GetSecurityDescriptorControl (0x62bf8) ->kernelbase.GetSecurityDescriptorControl <0>
+[312] GetSecurityDescriptorDacl (0x62c20) ->kernelbase.GetSecurityDescriptorDacl <0>
+[313] GetSecurityDescriptorGroup (0x62c45) ->kernelbase.GetSecurityDescriptorGroup <0>
+[314] GetSecurityDescriptorLength (0x62c6b) ->kernelbase.GetSecurityDescriptorLength <0>
+[315] GetSecurityDescriptorOwner (0x62c92) ->kernelbase.GetSecurityDescriptorOwner <0>
+[316] GetSecurityDescriptorRMControl (0x1d574) <0>
+[317] GetSecurityDescriptorSacl (0x62cb8) ->kernelbase.GetSecurityDescriptorSacl <0>
+[318] GetSecurityInfo (0x17e3e) <0>
+[319] GetSecurityInfoExA (0x353c8) <0>
+[320] GetSecurityInfoExW (0x35438) <0>
+[321] GetServiceDisplayNameA (0x24ce4) <0>
+[322] GetServiceDisplayNameW (0x24e9e) <0>
+[323] GetServiceKeyNameA (0x2505c) <0>
+[324] GetServiceKeyNameW (0x25216) <0>
+[325] GetSidIdentifierAuthority (0x62cdd) ->kernelbase.GetSidIdentifierAuthority <0>
+[326] GetSidLengthRequired (0x62d02) ->kernelbase.GetSidLengthRequired <0>
+[327] GetSidSubAuthority (0x62d22) ->kernelbase.GetSidSubAuthority <0>
+[328] GetSidSubAuthorityCount (0x62d40) ->kernelbase.GetSidSubAuthorityCount <0>
+[329] GetTokenInformation (0x62d63) ->kernelbase.GetTokenInformation <0>
+[330] GetThreadWaitChain (0xd93e) <0>
+[331] GetTraceEnableFlags (0x62d82) ->ntdll.EtwGetTraceEnableFlags <0>
+[332] GetTraceEnableLevel (0x62d9f) ->ntdll.EtwGetTraceEnableLevel <0>
+[333] GetTraceLoggerHandle (0x62dbc) ->ntdll.EtwGetTraceLoggerHandle <0>
+[334] GetTrusteeFormA (0x35c4a) <0>
+[335] GetTrusteeFormW (0x35cbe) <0>
+[336] GetTrusteeNameA (0x35d32) <0>
+[337] GetTrusteeNameW (0x35da6) <0>
+[338] GetTrusteeTypeA (0x35e1a) <0>
+[339] GetTrusteeTypeW (0x35e8e) <0>
+[340] GetUserNameA (0x16bae) <0>
+[341] GetUserNameW (0x16c8e) <0>
+[342] GetWindowsAccountDomainSid (0x62dda) ->kernelbase.GetWindowsAccountDomainSid <0>
+[343] I_QueryTagInformation (0x286f0) <0>
+[344] I_ScIsSecurityProcess (0x29670) <0>
+[345] I_ScPnPGetServiceName (0x296d6) <0>
+[346] I_ScSendPnPMessage (0x24b0a) <0>
+[347] I_ScSendTSMessage (0x249d4) <0>
+[348] I_ScSetServiceBitsA (0x29808) <0>
+[349] I_ScSetServiceBitsW (0x29830) <0>
+[350] I_ScValidatePnpService (0x25524) <0>
+[351] IdentifyCodeAuthzLevelW (0x94c02) <0>
+[352] ImpersonateAnonymousToken (0x62e00) ->kernelbase.ImpersonateAnonymousToken <0>
+[353] ImpersonateLoggedOnUser (0x62e25) ->kernelbase.ImpersonateLoggedOnUser <0>
+[354] ImpersonateNamedPipeClient (0x62e48) ->kernelbase.ImpersonateNamedPipeClient <0>
+[355] ImpersonateSelf (0x62e6e) ->kernelbase.ImpersonateSelf <0>
+[356] InitializeAcl (0x62e89) ->kernelbase.InitializeAcl <0>
+[357] InitializeSecurityDescriptor (0x62ea2) ->kernelbase.InitializeSecurityDescriptor <0>
+[358] InitializeSid (0x62eca) ->kernelbase.InitializeSid <0>
+[359] InitiateShutdownA (0xcd38) <0>
+[360] InitiateShutdownW (0xcc2a) <0>
+[361] InitiateSystemShutdownA (0xc7ee) <0>
+[362] InitiateSystemShutdownExA (0xca0a) <0>
+[363] InitiateSystemShutdownExW (0xcb1a) <0>
+[364] InitiateSystemShutdownW (0xc8fa) <0>
+[365] InstallApplication (0x1bf8) <0>
+[366] IsTextUnicode (0xd7ec) <0>
+[367] IsTokenRestricted (0x62ee3) ->kernelbase.IsTokenRestricted <0>
+[368] IsTokenUntrusted (0x2ba44) <0>
+[369] IsValidAcl (0x62f00) ->kernelbase.IsValidAcl <0>
+[370] IsValidSecurityDescriptor (0x62f16) ->kernelbase.IsValidSecurityDescriptor <0>
+[371] IsValidSid (0x62f3b) ->kernelbase.IsValidSid <0>
+[372] IsWellKnownSid (0x62f51) ->kernelbase.IsWellKnownSid <0>
+[373] LockServiceDatabase (0x25818) <0>
+[374] LogonUserA (0x5808) <0>
+[375] LogonUserExA (0x5846) <0>
+[376] LogonUserExExW (0x59bc) <0>
+[377] LogonUserExW (0x592e) <0>
+[378] LogonUserW (0x597e) <0>
+[379] LookupAccountNameA (0x34b04) <0>
+[380] LookupAccountNameW (0x172e8) <0>
+[381] LookupAccountNameLocalA (0x182aa) <0>
+[382] LookupAccountNameLocalW (0x182dc) <0>
+[383] LookupAccountSidA (0x170f6) <0>
+[384] LookupAccountSidW (0x16f1e) <0>
+[385] LookupPrivilegeDisplayNameA (0x346e0) <0>
+[386] LookupPrivilegeDisplayNameW (0x178f8) <0>
+[387] LookupPrivilegeNameA (0x34794) <0>
+[388] LookupPrivilegeNameW (0x1775c) <0>
+[389] LookupPrivilegeValueA (0x175b4) <0>
+[390] LookupPrivilegeValueW (0x17640) <0>
+[391] LookupSecurityDescriptorPartsA (0x365e6) <0>
+[392] LookupSecurityDescriptorPartsW (0x36672) <0>
+[393] LsaAddAccountRights (0x11696) <0>
+[394] LsaAddPrivilegesToAccount (0x11782) <0>
+[395] LsaClearAuditLog (0x11842) <0>
+[396] LsaClose (0x118f6) <0>
+[397] LsaCreateAccount (0x119a8) <0>
+[398] LsaCreateSecret (0x11a86) <0>
+[399] LsaCreateTrustedDomain (0x11b86) <0>
+[400] LsaCreateTrustedDomainEx (0x11c64) <0>
+[401] LsaDelete (0x11d56) <0>
+[402] LsaDeleteTrustedDomain (0x11e2c) <0>
+[403] LsaEnumerateAccountRights (0x11eec) <0>
+[404] LsaEnumerateAccounts (0x11ffc) <0>
+[405] LsaEnumerateAccountsWithUserRight (0x1211c) <0>
+[406] LsaEnumeratePrivileges (0x1222e) <0>
+[407] LsaEnumeratePrivilegesOfAccount (0x1234e) <0>
+[408] LsaEnumerateTrustedDomains (0x1240e) <0>
+[409] LsaEnumerateTrustedDomainsEx (0x12550) <0>
+[410] LsaFreeMemory (0x12692) <0>
+[411] LsaGetQuotasForAccount (0x1272a) <0>
+[412] LsaGetRemoteUserName (0x127ea) <0>
+[413] LsaGetSystemAccessAccount (0x12984) <0>
+[414] LsaGetUserName (0x12a44) <0>
+[415] LsaICLookupNames (0x94c6c) <0>
+[416] LsaICLookupNamesWithCreds (0x94cd6) <0>
+[417] LsaICLookupSids (0x94d40) <0>
+[418] LsaICLookupSidsWithCreds (0x94daa) <0>
+[419] LsaLookupNames2 (0x12ce0) <0>
+[420] LsaLookupNames (0x12b7a) <0>
+[421] LsaLookupPrivilegeDisplayName (0x12e5c) <0>
+[422] LsaLookupPrivilegeName (0x12f96) <0>
+[423] LsaLookupPrivilegeValue (0x13090) <0>
+[424] LsaLookupSids (0x13176) <0>
+[425] LsaLookupSids2 (0x1540c) <0>
+[426] LsaNtStatusToWinError (0x132d8) <0>
+[427] LsaOpenAccount (0x13340) <0>
+[428] LsaOpenPolicy (0x1341e) <0>
+[429] LsaOpenPolicySce (0x1369e) <0>
+[430] LsaOpenSecret (0x1384c) <0>
+[431] LsaOpenTrustedDomain (0x139a2) <0>
+[432] LsaOpenTrustedDomainByName (0x13a80) <0>
+[433] LsaQueryDomainInformationPolicy (0x13b5e) <0>
+[434] LsaQueryForestTrustInformation (0x13c58) <0>
+[435] LsaQueryInfoTrustedDomain (0x13d2a) <0>
+[436] LsaQueryInformationPolicy (0x13ea6) <0>
+[437] LsaQuerySecret (0x13fee) <0>
+[438] LsaQuerySecurityObject (0x1430e) <0>
+[439] LsaQueryTrustedDomainInfo (0x14414) <0>
+[440] LsaQueryTrustedDomainInfoByName (0x14526) <0>
+[441] LsaRemoveAccountRights (0x14638) <0>
+[442] LsaRemovePrivilegesFromAccount (0x14732) <0>
+[443] LsaRetrievePrivateData (0x147a8) <0>
+[444] LsaSetDomainInformationPolicy (0x1496a) <0>
+[445] LsaSetForestTrustInformation (0x14a3a) <0>
+[446] LsaSetInformationPolicy (0x14b28) <0>
+[447] LsaSetInformationTrustedDomain (0x14bf8) <0>
+[448] LsaSetQuotasForAccount (0x14c68) <0>
+[449] LsaSetSecret (0x14d28) <0>
+[450] LsaSetSecurityObject (0x14f56) <0>
+[451] LsaSetSystemAccessAccount (0x150e0) <0>
+[452] LsaSetTrustedDomainInfoByName (0x151a2) <0>
+[453] LsaSetTrustedDomainInformation (0x15216) <0>
+[454] LsaStorePrivateData (0x1528a) <0>
+[455] MD4Final (0x62f6b) ->ntdll.MD4Final <0>
+[456] MD4Init (0x62f7a) ->ntdll.MD4Init <0>
+[457] MD4Update (0x62f88) ->ntdll.MD4Update <0>
+[458] MD5Final (0x62f98) ->ntdll.MD5Final <0>
+[459] MD5Init (0x62fa7) ->ntdll.MD5Init <0>
+[460] MD5Update (0x62fb5) ->ntdll.MD5Update <0>
+[461] MSChapSrvChangePassword2 (0x94e14) <0>
+[462] MSChapSrvChangePassword (0x94e7e) <0>
+[463] MakeAbsoluteSD2 (0x1d652) <0>
+[464] MakeAbsoluteSD (0x62fc5) ->kernelbase.MakeAbsoluteSD <0>
+[465] MakeSelfRelativeSD (0x62fdf) ->kernelbase.MakeSelfRelativeSD <0>
+[466] MapGenericMask (0x62ffd) ->kernelbase.MapGenericMask <0>
+[467] NotifyBootConfigStatus (0x283ea) <0>
+[468] NotifyChangeEventLog (0x1f6c0) <0>
+[469] NotifyServiceStatusChange (0x63017) ->sechost.NotifyServiceStatusChange <0>
+[470] NotifyServiceStatusChangeA (0x63039) ->sechost.NotifyServiceStatusChangeA <0>
+[471] NotifyServiceStatusChangeW (0x6305c) ->sechost.NotifyServiceStatusChangeW <0>
+[472] ObjectCloseAuditAlarmA (0x10b78) <0>
+[473] ObjectCloseAuditAlarmW (0x6307f) ->kernelbase.ObjectCloseAuditAlarmW <0>
+[474] ObjectDeleteAuditAlarmA (0x10c54) <0>
+[475] ObjectDeleteAuditAlarmW (0x630a1) ->kernelbase.ObjectDeleteAuditAlarmW <0>
+[476] ObjectOpenAuditAlarmA (0x10d30) <0>
+[477] ObjectOpenAuditAlarmW (0x630c4) ->kernelbase.ObjectOpenAuditAlarmW <0>
+[478] ObjectPrivilegeAuditAlarmA (0x10ec4) <0>
+[479] ObjectPrivilegeAuditAlarmW (0x630e5) ->kernelbase.ObjectPrivilegeAuditAlarmW <0>
+[480] OpenBackupEventLogA (0x1f840) <0>
+[481] OpenBackupEventLogW (0x1f97e) <0>
+[482] OpenEncryptedFileRawA (0x33894) <0>
+[483] OpenEncryptedFileRawW (0x33916) <0>
+[484] OpenEventLogA (0x1fc78) <0>
+[485] OpenEventLogW (0x1fe1e) <0>
+[486] OpenProcessToken (0x6310b) ->kernelbase.OpenProcessToken <0>
+[487] OpenSCManagerA (0x25998) <0>
+[488] OpenSCManagerW (0x25652) <0>
+[489] OpenServiceA (0x25c74) <0>
+[490] OpenServiceW (0x25e46) <0>
+[491] OpenThreadToken (0x63127) ->kernelbase.OpenThreadToken <0>
+[492] OpenThreadWaitChainSession (0xd814) <0>
+[493] OpenTraceA (0x22a8) <0>
+[494] OpenTraceW (0x2518) <0>
+[495] PerfAddCounters (0x7eca) <0>
+[496] PerfCloseQueryHandle (0x7a76) <0>
+[497] PerfCreateInstance (0x63142) ->kernelbase.PerfCreateInstance <0>
+[498] PerfDecrementULongCounterValue (0x63160) ->kernelbase.PerfDecrementULongCounterValue <0>
+[499] PerfDecrementULongLongCounterValue (0x6318a) ->kernelbase.PerfDecrementULongLongCounterValue <0>
+[500] PerfDeleteCounters (0x8388) <0>
+[501] PerfDeleteInstance (0x631b8) ->kernelbase.PerfDeleteInstance <0>
+[502] PerfEnumerateCounterSet (0x946e) <0>
+[503] PerfEnumerateCounterSetInstances (0x96f4) <0>
+[504] PerfIncrementULongCounterValue (0x631d6) ->kernelbase.PerfIncrementULongCounterValue <0>
+[505] PerfIncrementULongLongCounterValue (0x63200) ->kernelbase.PerfIncrementULongLongCounterValue <0>
+[506] PerfOpenQueryHandle (0x77e8) <0>
+[507] PerfQueryCounterData (0x89c2) <0>
+[508] PerfQueryCounterInfo (0x8698) <0>
+[509] PerfQueryCounterSetRegistrationInfo (0x9bb6) <0>
+[510] PerfQueryInstance (0x6322e) ->kernelbase.PerfQueryInstance <0>
+[511] PerfSetCounterRefValue (0x6324b) ->kernelbase.PerfSetCounterRefValue <0>
+[512] PerfSetCounterSetInfo (0x6326d) ->kernelbase.PerfSetCounterSetInfo <0>
+[513] PerfSetULongCounterValue (0x6328e) ->kernelbase.PerfSetULongCounterValue <0>
+[514] PerfSetULongLongCounterValue (0x632b2) ->kernelbase.PerfSetULongLongCounterValue <0>
+[515] PerfStartProvider (0x632da) ->kernelbase.PerfStartProvider <0>
+[516] PerfStartProviderEx (0x632f7) ->kernelbase.PerfStartProviderEx <0>
+[517] PerfStopProvider (0x63316) ->kernelbase.PerfStopProvider <0>
+[518] PrivilegeCheck (0x63332) ->kernelbase.PrivilegeCheck <0>
+[519] PrivilegedServiceAuditAlarmA (0x10fa4) <0>
+[520] PrivilegedServiceAuditAlarmW (0x6334c) ->kernelbase.PrivilegedServiceAuditAlarmW <0>
+[521] ProcessIdleTasks (0x94ee8) <0>
+[522] ProcessTrace (0x27fc) <0>
+[523] QueryAllTracesA (0x48018) <0>
+[524] QueryAllTracesW (0x47d98) <0>
+[525] QueryRecoveryAgentsOnEncryptedFile (0x2244) <0>
+[526] QueryServiceConfig2A (0x26c20) <0>
+[527] QueryServiceConfig2W (0x27132) <0>
+[528] QueryServiceConfigA (0x26018) <0>
+[529] QueryServiceConfigW (0x26854) <0>
+[530] QueryServiceDynamicInformation (0x2927e) <0>
+[531] QueryServiceLockStatusA (0x27584) <0>
+[532] QueryServiceLockStatusW (0x2777a) <0>
+[533] QueryServiceObjectSecurity (0x27970) <0>
+[534] QueryServiceStatus (0x27cf8) <0>
+[535] QueryServiceStatusEx (0x27e4a) <0>
+[536] QueryTraceA (0x4808a) <0>
+[537] QueryTraceW (0x480b0) <0>
+[538] QueryTraceProcessingHandle (0x2556) <0>
+[539] QueryUsersOnEncryptedFile (0x226a) <0>
+[540] ReadEncryptedFileRaw (0x33998) <0>
+[541] ReadEventLogA (0x20004) <0>
+[542] ReadEventLogW (0x201dc) <0>
+[543] RegCloseKey (0x63374) ->kernelbase.RegCloseKey <0>
+[544] RegConnectRegistryA (0x3b8b4) <0>
+[545] RegConnectRegistryExA (0x41780) <0>
+[546] RegConnectRegistryExW (0x41726) <0>
+[547] RegConnectRegistryW (0x3b90e) <0>
+[548] RegCopyTreeA (0x3b85a) <0>
+[549] RegCopyTreeW (0x6338b) ->kernelbase.RegCopyTreeW <0>
+[550] RegCreateKeyA (0x3c148) <0>
+[551] RegCreateKeyExA (0x633a3) ->kernelbase.RegCreateKeyExA <0>
+[552] RegCreateKeyExW (0x633be) ->kernelbase.RegCreateKeyExW <0>
+[553] RegCreateKeyTransactedA (0x3f7de) <0>
+[554] RegCreateKeyTransactedW (0x3f68c) <0>
+[555] RegCreateKeyW (0x3c192) <0>
+[556] RegDeleteKeyA (0x3c1dc) <0>
+[557] RegDeleteKeyExA (0x633d9) ->kernelbase.RegDeleteKeyExA <0>
+[558] RegDeleteKeyExW (0x633f4) ->kernelbase.RegDeleteKeyExW <0>
+[559] RegDeleteKeyValueA (0x6340f) ->kernelbase.RegDeleteKeyValueA <0>
+[560] RegDeleteKeyValueW (0x6342d) ->kernelbase.RegDeleteKeyValueW <0>
+[561] RegDeleteKeyW (0x3c27e) <0>
+[562] RegDeleteTreeA (0x6344b) ->kernelbase.RegDeleteTreeA <0>
+[563] RegDeleteTreeW (0x63465) ->kernelbase.RegDeleteTreeW <0>
+[564] RegDeleteValueA (0x6347f) ->kernelbase.RegDeleteValueA <0>
+[565] RegDeleteValueW (0x6349a) ->kernelbase.RegDeleteValueW <0>
+[566] RegDisablePredefinedCache (0x3ae50) <0>
+[567] RegDisablePredefinedCacheEx (0x3aeac) <0>
+[568] RegDisableReflectionKey (0x3d802) <0>
+[569] RegEnableReflectionKey (0x3d864) <0>
+[570] RegEnumKeyA (0x3ec78) <0>
+[571] RegEnumKeyExA (0x634b5) ->kernelbase.RegEnumKeyExA <0>
+[572] RegEnumKeyExW (0x634ce) ->kernelbase.RegEnumKeyExW <0>
+[573] RegEnumKeyW (0x3ee28) <0>
+[574] RegEnumValueA (0x634e7) ->kernelbase.RegEnumValueA <0>
+[575] RegEnumValueW (0x63500) ->kernelbase.RegEnumValueW <0>
+[576] RegFlushKey (0x63519) ->kernelbase.RegFlushKey <0>
+[577] RegGetKeySecurity (0x63530) ->kernelbase.RegGetKeySecurity <0>
+[578] RegGetValueA (0x6354d) ->kernelbase.RegGetValueA <0>
+[579] RegGetValueW (0x63565) ->kernelbase.RegGetValueW <0>
+[580] RegLoadAppKeyA (0x6357d) ->kernelbase.RegLoadAppKeyA <0>
+[581] RegLoadAppKeyW (0x63597) ->kernelbase.RegLoadAppKeyW <0>
+[582] RegLoadKeyA (0x635b1) ->kernelbase.RegLoadKeyA <0>
+[583] RegLoadKeyW (0x635c8) ->kernelbase.RegLoadKeyW <0>
+[584] RegNotifyChangeKeyValue (0x63619) ->kernelbase.RegNotifyChangeKeyValue <0>
+[585] RegOpenCurrentUser (0x3f566) <0>
+[586] RegOpenKeyA (0x3f5a6) <0>
+[587] RegOpenKeyExA (0x6363c) ->kernelbase.RegOpenKeyExA <0>
+[588] RegOpenKeyExW (0x63655) ->kernelbase.RegOpenKeyExW <0>
+[589] RegOpenKeyTransactedA (0x3fa78) <0>
+[590] RegOpenKeyTransactedW (0x3f8c4) <0>
+[591] RegOpenKeyW (0x3baa0) <0>
+[592] RegOpenUserClassesRoot (0x6366e) ->kernelbase.RegOpenUserClassesRoot <0>
+[593] RegOverridePredefKey (0x3af4e) <0>
+[594] RegQueryInfoKeyA (0x63690) ->kernelbase.RegQueryInfoKeyA <0>
+[595] RegQueryInfoKeyW (0x636ac) ->kernelbase.RegQueryInfoKeyW <0>
+[596] RegQueryMultipleValuesA (0x3ff80) <0>
+[597] RegQueryMultipleValuesW (0x4012a) <0>
+[598] RegQueryReflectionKey (0x402d4) <0>
+[599] RegQueryValueA (0x4033c) <0>
+[600] RegQueryValueExA (0x636c8) ->kernelbase.RegQueryValueExA <0>
+[601] RegQueryValueExW (0x636e4) ->kernelbase.RegQueryValueExW <0>
+[602] RegQueryValueW (0x40494) <0>
+[603] RegRenameKey (0x408e4) <0>
+[604] RegReplaceKeyA (0x405dc) <0>
+[605] RegReplaceKeyW (0x406e6) <0>
+[606] RegRestoreKeyA (0x63700) ->kernelbase.RegRestoreKeyA <0>
+[607] RegRestoreKeyW (0x6371a) ->kernelbase.RegRestoreKeyW <0>
+[608] RegSaveKeyA (0x40b76) <0>
+[609] RegSaveKeyExA (0x63734) ->kernelbase.RegSaveKeyExA <0>
+[610] RegSaveKeyExW (0x6374d) ->kernelbase.RegSaveKeyExW <0>
+[611] RegSaveKeyW (0x40bf0) <0>
+[612] RegSetKeySecurity (0x63766) ->kernelbase.RegSetKeySecurity <0>
+[613] RegSetKeyValueA (0x63783) ->kernelbase.RegSetKeyValueA <0>
+[614] RegSetKeyValueW (0x6379e) ->kernelbase.RegSetKeyValueW <0>
+[615] RegSetValueA (0x40eba) <0>
+[616] RegSetValueExA (0x637b9) ->kernelbase.RegSetValueExA <0>
+[617] RegSetValueExW (0x637d3) ->kernelbase.RegSetValueExW <0>
+[618] RegSetValueW (0x41022) <0>
+[619] RegUnLoadKeyA (0x637ed) ->kernelbase.RegUnLoadKeyA <0>
+[620] RegUnLoadKeyW (0x63806) ->kernelbase.RegUnLoadKeyW <0>
+[621] RegisterEventSourceA (0x20392) <0>
+[622] RegisterEventSourceW (0x20538) <0>
+[623] RegisterIdleTask (0x94f52) <0>
+[624] RegisterServiceCtrlHandlerA (0x28a3a) <0>
+[625] RegisterServiceCtrlHandlerExA (0x28e30) <0>
+[626] RegisterServiceCtrlHandlerExW (0x28f00) <0>
+[627] RegisterServiceCtrlHandlerW (0x28b1e) <0>
+[628] RegisterTraceGuidsA (0x6381f) ->ntdll.EtwRegisterTraceGuidsA <0>
+[629] RegisterTraceGuidsW (0x6383c) ->ntdll.EtwRegisterTraceGuidsW <0>
+[630] RegisterWaitChainCOMCallback (0xdcaa) <0>
+[631] RemoveTraceCallback (0x63859) ->sechost.RemoveTraceCallback <0>
+[632] RemoveUsersFromEncryptedFile (0x2290) <0>
+[633] ReportEventA (0x20750) <0>
+[634] ReportEventW (0x20ab0) <0>
+[635] RevertToSelf (0x63875) ->kernelbase.RevertToSelf <0>
+[636] SaferCloseLevel (0x18dea) <0>
+[637] SaferComputeTokenFromLevel (0x1a876) <0>
+[638] SaferCreateLevel (0x18310) <0>
+[639] SaferGetLevelInformation (0x18f54) <0>
+[640] SaferGetPolicyInformation (0x1a3f6) <0>
+[641] SaferIdentifyLevel (0x18576) <0>
+[642] SaferRecordEventLogEntry (0x1ae98) <0>
+[643] SaferSetLevelInformation (0x19f22) <0>
+[644] SaferSetPolicyInformation (0x1a5ca) <0>
+[645] SaferiChangeRegistryScope (0x94fbc) <0>
+[646] SaferiCompareTokenLevels (0x95026) <0>
+[647] SaferiIsExecutableFileType (0x1b104) <0>
+[648] SaferiPopulateDefaultsInRegistry (0x95090) <0>
+[649] SaferiRecordEventLogEntry (0x950fa) <0>
+[650] SaferiReplaceProcessThreadTokens (0x95164) <0>
+[651] SaferiSearchMatchingHashRules (0x1b3b8) <0>
+[652] SetAclInformation (0x6388d) ->kernelbase.SetAclInformation <0>
+[653] SetEntriesInAccessListA (0x951ce) <0>
+[654] SetEntriesInAccessListW (0x95238) <0>
+[655] SetEntriesInAclA (0xfafa) <0>
+[656] SetEntriesInAclW (0xf2a4) <0>
+[657] SetEntriesInAuditListA (0x952a2) <0>
+[658] SetEntriesInAuditListW (0x9530c) <0>
+[659] SetFileSecurityA (0x349f4) <0>
+[660] SetFileSecurityW (0x638aa) ->kernelbase.SetFileSecurityW <0>
+[661] SetInformationCodeAuthzLevelW (0x95376) <0>
+[662] SetInformationCodeAuthzPolicyW (0x953e0) <0>
+[663] SetKernelObjectSecurity (0x638c6) ->kernelbase.SetKernelObjectSecurity <0>
+[664] SetNamedSecurityInfoA (0x35f02) <0>
+[665] SetNamedSecurityInfoExA (0x9544a) <0>
+[666] SetNamedSecurityInfoExW (0x954b4) <0>
+[667] SetNamedSecurityInfoW (0x17c38) <0>
+[668] SetPrivateObjectSecurity (0x638e9) ->kernelbase.SetPrivateObjectSecurity <0>
+[669] SetPrivateObjectSecurityEx (0x6390d) ->kernelbase.SetPrivateObjectSecurityEx <0>
+[670] SetSecurityAccessMask (0x1d8f4) <0>
+[671] SetSecurityDescriptorControl (0x63933) ->kernelbase.SetSecurityDescriptorControl <0>
+[672] SetSecurityDescriptorDacl (0x6395b) ->kernelbase.SetSecurityDescriptorDacl <0>
+[673] SetSecurityDescriptorGroup (0x63980) ->kernelbase.SetSecurityDescriptorGroup <0>
+[674] SetSecurityDescriptorOwner (0x639a6) ->kernelbase.SetSecurityDescriptorOwner <0>
+[675] SetSecurityDescriptorRMControl (0x1d836) <0>
+[676] SetSecurityDescriptorSacl (0x639cc) ->kernelbase.SetSecurityDescriptorSacl <0>
+[677] SetSecurityInfo (0x17ebe) <0>
+[678] SetSecurityInfoExA (0x9551e) <0>
+[679] SetSecurityInfoExW (0x95588) <0>
+[680] SetServiceBits (0x29966) <0>
+[681] SetServiceObjectSecurity (0x27ac6) <0>
+[682] SetServiceStatus (0x299e8) <0>
+[683] SetThreadToken (0x639f1) ->kernelbase.SetThreadToken <0>
+[684] SetTokenInformation (0x63a0b) ->kernelbase.SetTokenInformation <0>
+[685] SetTraceCallback (0x63a2a) ->sechost.SetTraceCallback <0>
+[686] SetUserFileEncryptionKey (0x955f2) <0>
+[687] StartServiceA (0x27ffa) <0>
+[688] StartServiceCtrlDispatcherA (0x29b66) <0>
+[689] StartServiceCtrlDispatcherW (0x2a476) <0>
+[690] StartServiceW (0x28152) <0>
+[691] StartTraceA (0x47414) <0>
+[692] StartTraceW (0x46f08) <0>
+[693] StopTraceA (0x480d6) <0>
+[694] StopTraceW (0x480fc) <0>
+[695] SystemFunction001 (0xce34) <0>
+[696] SystemFunction002 (0xce76) <0>
+[697] SystemFunction003 (0xceb8) <0>
+[698] SystemFunction004 (0xcef8) <0>
+[699] SystemFunction005 (0xd046) <0>
+[700] SystemFunction006 (0x342b8) <0>
+[701] SystemFunction007 (0xd190) <0>
+[702] SystemFunction008 (0xd1dc) <0>
+[703] SystemFunction009 (0xd264) <0>
+[704] SystemFunction010 (0xd288) <0>
+[705] SystemFunction011 (0xd288) <0>
+[706] SystemFunction012 (0xd2d4) <0>
+[707] SystemFunction013 (0xd32a) <0>
+[708] SystemFunction014 (0xd2d4) <0>
+[709] SystemFunction015 (0xd32a) <0>
+[710] SystemFunction016 (0xd2d4) <0>
+[711] SystemFunction017 (0xd32a) <0>
+[712] SystemFunction018 (0xd2d4) <0>
+[713] SystemFunction019 (0xd32a) <0>
+[714] SystemFunction020 (0xd2d4) <0>
+[715] SystemFunction021 (0xd32a) <0>
+[716] SystemFunction022 (0xd2d4) <0>
+[717] SystemFunction023 (0xd32a) <0>
+[718] SystemFunction024 (0xd380) <0>
+[719] SystemFunction025 (0xd3f6) <0>
+[720] SystemFunction026 (0xd380) <0>
+[721] SystemFunction027 (0xd3f6) <0>
+[722] SystemFunction028 (0xd46c) <0>
+[723] SystemFunction029 (0xd49a) <0>
+[724] SystemFunction030 (0xd4bc) <0>
+[725] SystemFunction031 (0xd4bc) <0>
+[726] SystemFunction032 (0xd4e2) <0>
+[727] SystemFunction033 (0xd51c) <0>
+[728] SystemFunction034 (0xd540) <0>
+[729] SystemFunction035 (0xd564) <0>
+[730] SystemFunction036 (0xd578) <0>
+[731] SystemFunction040 (0xd5f2) <0>
+[732] SystemFunction041 (0xd6de) <0>
+[733] TraceEvent (0x63a43) ->ntdll.EtwLogTraceEvent <0>
+[734] TraceEventInstance (0x63a5a) ->ntdll.EtwTraceEventInstance <0>
+[735] TraceMessage (0x63a76) ->ntdll.EtwTraceMessage <0>
+[736] TraceMessageVa (0x63a8c) ->ntdll.EtwTraceMessageVa <0>
+[737] TreeResetNamedSecurityInfoA (0x1824e) <0>
+[738] TreeResetNamedSecurityInfoW (0x18170) <0>
+[739] TreeSetNamedSecurityInfoA (0x1827c) <0>
+[740] TreeSetNamedSecurityInfoW (0x63ade) ->ntmarta.TreeSetNamedSecurityInfoW <0>
+[741] TrusteeAccessToObjectA (0x9565c) <0>
+[742] TrusteeAccessToObjectW (0x956c6) <0>
+[743] UninstallApplication (0x1ca6) <0>
+[744] UnlockServiceDatabase (0x282aa) <0>
+[745] UnregisterIdleTask (0x95730) <0>
+[746] UnregisterTraceGuids (0x63b00) ->ntdll.EtwUnregisterTraceGuids <0>
+[747] UpdateTraceA (0x48122) <0>
+[748] UpdateTraceW (0x48148) <0>
+[749] WdmWmiServiceMain (0x9579a) <0>
+[750] WmiCloseBlock (0xe878) <0>
+[751] WmiCloseTraceWithCursor (0x95804) <0>
+[752] WmiConvertTimestamp (0x9586e) <0>
+[753] WmiDevInstToInstanceNameA (0xf036) <0>
+[754] WmiDevInstToInstanceNameW (0xefc8) <0>
+[755] WmiEnumerateGuids (0x958d8) <0>
+[756] WmiExecuteMethodA (0xef50) <0>
+[757] WmiExecuteMethodW (0xed46) <0>
+[758] WmiFileHandleToInstanceNameA (0x95942) <0>
+[759] WmiFileHandleToInstanceNameW (0x959ac) <0>
+[760] WmiFreeBuffer (0x95a16) <0>
+[761] WmiGetFirstTraceOffset (0x95a80) <0>
+[762] WmiGetNextEvent (0x95aea) <0>
+[763] WmiGetTraceHeader (0x95b54) <0>
+[764] WmiMofEnumerateResourcesA (0x95bbe) <0>
+[765] WmiMofEnumerateResourcesW (0x95c28) <0>
+[766] WmiNotificationRegistrationA (0x95c92) <0>
+[767] WmiNotificationRegistrationW (0x95cc8) <0>
+[768] WmiOpenBlock (0xe670) <0>
+[769] WmiOpenTraceWithCursor (0x95cfe) <0>
+[770] WmiParseTraceEvent (0x95d68) <0>
+[771] WmiQueryAllDataA (0x95dd2) <0>
+[772] WmiQueryAllDataMultipleA (0x95e3c) <0>
+[773] WmiQueryAllDataMultipleW (0x95ea6) <0>
+[774] WmiQueryAllDataW (0xe8ae) <0>
+[775] WmiQueryGuidInformation (0x95f10) <0>
+[776] WmiQuerySingleInstanceA (0x95f7a) <0>
+[777] WmiQuerySingleInstanceMultipleA (0x95fe4) <0>
+[778] WmiQuerySingleInstanceMultipleW (0x9604e) <0>
+[779] WmiQuerySingleInstanceW (0xea3a) <0>
+[780] WmiReceiveNotificationsA (0x960b8) <0>
+[781] WmiReceiveNotificationsW (0x960ea) <0>
+[782] WmiSetSingleInstanceA (0xedfa) <0>
+[783] WmiSetSingleInstanceW (0xebea) <0>
+[784] WmiSetSingleItemA (0xeedc) <0>
+[785] WmiSetSingleItemW (0xec94) <0>
+[786] Wow64Win32ApiEntry (0x9611c) <0>
+[787] WriteEncryptedFileRaw (0x33a08) <0>
+[788] RegLoadMUIStringW (0x635fc) ->kernelbase.RegLoadMUIStringW <0>
+[789] RegLoadMUIStringA (0x635df) ->kernelbase.RegLoadMUIStringA <0>
+[790] TraceQueryInformation (0x63aa4) ->sechost.TraceQueryInformation <0>
+[791] TraceSetInformation (0x63ac2) ->sechost.TraceSetInformation <0>

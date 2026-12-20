@@ -41,7 +41,7 @@ import sys
 CRT_DROP = {"__GetMainArgs"}
 CRT_ADD = ["__getmainargs"]
 CRT_DROP_MACHINE = {"arm": {"_assert", "atexit"}, "ia64": {"difftime"},
-                    "alpha64": {"difftime"}}
+                    "alpha64": {"difftime"}, "riscv64": {"difftime"}}
 CRT_ADD_MACHINE = {"arm": ["_onexit", "_wassert"]}
 CRT_RENAME = {
     "arm": {"time": "_time32", "localtime": "_localtime32",
@@ -50,7 +50,7 @@ CRT_RENAME = {
     "ia64": {"time": "_time64", "localtime": "_localtime64",
              "gmtime": "_gmtime64", "mktime": "_mktime64"},
 }
-CRT_RENAME["alpha64"] = CRT_RENAME["ia64"]
+CRT_RENAME["alpha64"] = CRT_RENAME["riscv64"] = CRT_RENAME["ia64"]
 
 
 def exports(nm, lib):

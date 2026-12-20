@@ -1,0 +1,1492 @@
+[1] AcquireSRWLockExclusive (0xa0fa5) ->ntdll.RtlAcquireSRWLockExclusive <0>
+[2] AcquireSRWLockShared (0xa0fc6) ->ntdll.RtlAcquireSRWLockShared <0>
+[3] ActivateActCtx (0x191e) <0>
+[4] AddDllDirectory (0x5ae30) <0>
+[5] AddAtomA (0x3438) <0>
+[6] AddAtomW (0x3458) <0>
+[7] AddConsoleAliasA (0xa0fe4) ->kernelbase.AddConsoleAliasA <0>
+[8] AddConsoleAliasW (0xa1000) ->kernelbase.AddConsoleAliasW <0>
+[9] AddLocalAlternateComputerNameA (0x45a8) <0>
+[10] AddLocalAlternateComputerNameW (0x431c) <0>
+[11] AddDependencyToProcessPackageGraph (0xa101c) ->kernelbase.AddDependencyToProcessPackageGraph <0>
+[12] AddRefActCtx (0x18a8) <0>
+[13] AddSIDToBoundaryDescriptor (0x154c8) <0>
+[14] BasepAdjustObjectAttributesForPrivateNamespace (0x152a4) <0>
+[15] AddIntegrityLabelToBoundaryDescriptor (0x1550a) <0>
+[16] AddSecureMemoryCacheCallback (0x2b8c0) <0>
+[17] AddVectoredContinueHandler (0xa108d) ->ntdll.RtlAddVectoredContinueHandler <0>
+[18] AddVectoredExceptionHandler (0xa10b1) ->ntdll.RtlAddVectoredExceptionHandler <0>
+[19] AdjustCalendarDate (0x4c9e6) <0>
+[20] AllocConsole (0xa10d6) ->kernelbase.AllocConsole <0>
+[21] AllocateUserPhysicalPages (0x2b752) <0>
+[22] AllocateUserPhysicalPagesNuma (0x2b798) <0>
+[23] AppXFreeMemory (0xa11d6) ->kernelbase.AppXFreeMemory <0>
+[24] AppXGetPackageSid (0xa11f0) ->kernelbase.AppXGetPackageSid <0>
+[25] ApplicationRecoveryFinished (0x5a810) <0>
+[26] ApplicationRecoveryInProgress (0x5a758) <0>
+[27] AreFileApisANSI (0x265d4) <0>
+[28] AssignProcessToJobObject (0xcfc0) <0>
+[29] AttachConsole (0xa120d) ->kernelbase.AttachConsole <0>
+[30] BackupRead (0x2b954) <0>
+[31] BackupSeek (0x2c088) <0>
+[32] BackupWrite (0x2c1a0) <0>
+[33] BaseCheckAppcompatCache (0x21aa) <0>
+[34] BaseCheckRunApp (0x221e) <0>
+[35] BaseCleanupAppcompatCacheSupport (0x2844) <0>
+[36] BaseDumpAppcompatCache (0x2708) <0>
+[37] BaseFlushAppcompatCache (0x272e) <0>
+[38] BaseFreeAppCompatDataForProcess (0x2be4) <0>
+[39] BaseGenerateAppCompatData (0xe7000) <0>
+[40] BaseGetNamedObjectDirectory (0x254ba) <0>
+[41] BaseInitAppcompatCacheSupport (0x2932) <0>
+[42] BaseIsAppcompatInfrastructureDisabled (0x1e4c) <0>
+[43] BaseProcessInitPostImport (0xed9c) <0>
+[44] BaseQueryModuleData (0xed22) <0>
+[45] BaseReadAppCompatDataForProcess (0x2b36) <0>
+[46] BaseSetLastNTError (0x5fe80) <0>
+[47] BaseThreadInitThunk (0x26c16) <0>
+[48] BaseUpdateAppcompatCache (0x2754) <0>
+[49] BasepCheckBadapp (0x258c) <0>
+[50] BasepCheckWinSaferRestrictions (0x26686) <0>
+[51] BasepFreeAppCompatData (0x253c) <0>
+[52] Beep (0x2fb08) <0>
+[53] BeginUpdateResourceA (0x491c0) <0>
+[54] BeginUpdateResourceW (0x48f3a) <0>
+[55] BindIoCompletionCallback (0x36640) <0>
+[56] BuildCommDCBA (0x407dc) <0>
+[57] BuildCommDCBAndTimeoutsA (0x407fe) <0>
+[58] BuildCommDCBAndTimeoutsW (0x40884) <0>
+[59] BuildCommDCBW (0x4127a) <0>
+[60] CallNamedPipeA (0x3c438) <0>
+[61] CallNamedPipeW (0x3c49a) <0>
+[62] CallbackMayRunLong (0xa1226) ->kernelbase.CallbackMayRunLong <0>
+[63] CancelDeviceWakeupRequest (0x14eba) <0>
+[64] CancelIo (0x2fedc) <0>
+[65] CancelIoEx (0x2ff1c) <0>
+[66] CancelSynchronousIo (0xa1244) ->kernelbase.CancelSynchronousIo <0>
+[67] CancelThreadpoolIo (0xa1263) ->ntdll.TpCancelAsyncIoOperation <0>
+[68] CancelTimerQueueTimer (0x22e1e) <0>
+[69] CancelWaitableTimer (0x1f91e) <0>
+[70] ChangeTimerQueueTimer (0x22e8c) <0>
+[71] CheckElevation (0xe706a) <0>
+[72] CheckElevationEnabled (0x5ac68) <0>
+[73] CheckForReadOnlyResource (0x98ae) <0>
+[74] CheckNameLegalDOS8Dot3A (0x33daa) <0>
+[75] CheckNameLegalDOS8Dot3W (0x33cfa) <0>
+[76] CheckRemoteDebuggerPresent (0x5188) <0>
+[77] CheckTokenCapability (0xa1282) ->kernelbase.CheckTokenCapability <0>
+[78] ClearCommBreak (0x412cc) <0>
+[79] ClearCommError (0x4142c) <0>
+[80] CloseConsoleHandle (0xa12c4) ->kernelbase.CloseConsoleHandle <0>
+[81] CloseHandle (0xa9b6) <0>
+[82] ClosePseudoConsole (0xa12fe) ->kernelbase.ClosePseudoConsole <0>
+[83] ClosePrivateNamespace (0x15888) <0>
+[84] CloseProfileUserMapping (0x46d4c) <0>
+[85] CloseState (0x21bfc) <0>
+[86] CloseThreadpool (0xa131c) ->ntdll.TpReleasePool <0>
+[87] CloseThreadpoolCleanupGroup (0xa1330) ->ntdll.TpReleaseCleanupGroup <0>
+[88] CloseThreadpoolCleanupGroupMembers (0xa134c) ->ntdll.TpReleaseCleanupGroupMembers <0>
+[89] CloseThreadpoolIo (0xa136f) ->ntdll.TpReleaseIoCompletion <0>
+[90] CloseThreadpoolTimer (0xa138b) ->ntdll.TpReleaseTimer <0>
+[91] CloseThreadpoolWait (0xa13a0) ->ntdll.TpReleaseWait <0>
+[92] CloseThreadpoolWork (0xa13b4) ->ntdll.TpReleaseWork <0>
+[93] CmdBatNotification (0x29f4a) <0>
+[94] CommConfigDialogA (0x420dc) <0>
+[95] CommConfigDialogW (0x4219a) <0>
+[96] CompareCalendarDates (0xe70a0) <0>
+[97] CompareFileTime (0x21f1a) <0>
+[98] CompareObjectHandles (0x5ac8c) <0>
+[99] CompareStringA (0xa13c8) ->kernelbase.CompareStringA <0>
+[100] CompareStringEx (0xa13e2) ->kernelbase.CompareStringEx <0>
+[101] CompareStringOrdinal (0x5fd96) <0>
+[102] CompareStringW (0xa13fd) ->kernelbase.CompareStringW <0>
+[103] ConnectNamedPipe (0x3c222) <0>
+[104] ConsoleMenuControl (0xa1417) ->kernelbase.ConsoleMenuControl <0>
+[105] ContinueDebugEvent (0x51f8) <0>
+[106] ConvertCalDateTimeToSystemTime (0x4c550) <0>
+[107] ConvertDefaultLocale (0x50022) <0>
+[108] ConvertFiberToThread (0xa254) <0>
+[109] ConvertNLSDayOfWeekToWin32DayOfWeek (0xe70ce) <0>
+[110] ConvertSystemTimeToCalDateTime (0x4c656) <0>
+[111] ConvertThreadToFiber (0xa4aa) <0>
+[112] ConvertThreadToFiberEx (0xa356) <0>
+[113] CopyContext (0xa1435) ->kernelbase.CopyContext <0>
+[114] CopyFileA (0x2ea24) <0>
+[115] CopyFileExA (0x2e9b0) <0>
+[116] CopyFileExW (0x2e740) <0>
+[117] CopyFile2 (0x5ba28) <0>
+[118] CopyFileTransactedA (0x3dcec) <0>
+[119] CopyFileTransactedW (0x3dc5c) <0>
+[120] CopyFileW (0x2e842) <0>
+[121] CopyLZFile (0x434b4) <0>
+[122] CreateActCtxA (0x401c0) <0>
+[123] CreateActCtxW (0x40538) <0>
+[124] CreateBoundaryDescriptorA (0x1546c) <0>
+[125] CreateBoundaryDescriptorW (0x1540e) <0>
+[126] CreateConsoleScreenBuffer (0xa144c) ->kernelbase.CreateConsoleScreenBuffer <0>
+[127] CreateDirectoryA (0x2ff60) <0>
+[128] CreateDirectoryExA (0x315b0) <0>
+[129] CreateDirectoryExW (0x301bc) <0>
+[130] CreateDirectoryTransactedA (0x3dd90) <0>
+[131] CreateDirectoryTransactedW (0x3dd38) <0>
+[132] CreateDirectoryW (0x2ffa0) <0>
+[133] CreateEventA (0x1fec4) <0>
+[134] CreateEventExA (0xa1471) ->kernelbase.CreateEventExA <0>
+[135] CreateEventExW (0xa148b) ->kernelbase.CreateEventExW <0>
+[136] CreateEventW (0x1ff72) <0>
+[137] CreateFiber (0xa4c8) <0>
+[138] CreateFiberEx (0xa4f0) <0>
+[139] CreateFileA (0x2ea98) <0>
+[140] CreateFileMappingA (0x32ffc) <0>
+[141] CreateFileMappingNumaA (0x332f0) <0>
+[142] CreateFileMappingNumaW (0x3328e) <0>
+[143] CreateFileMappingW (0x330b6) <0>
+[144] CreateFileTransactedA (0x3de5a) <0>
+[145] CreateFileTransactedW (0x3dde8) <0>
+[146] CreateFileW (0x2eb18) <0>
+[147] CreateFile2 (0x5baee) <0>
+[148] CreateHardLinkA (0x361b2) <0>
+[149] CreateHardLinkTransactedA (0x3df0c) <0>
+[150] CreateHardLinkTransactedW (0x3decc) <0>
+[151] CreateHardLinkW (0x35e78) <0>
+[152] CreateIoCompletionPort (0x362ec) <0>
+[153] CreateJobObjectA (0xccb0) <0>
+[154] CreateJobObjectW (0xcd52) <0>
+[155] CreateJobSet (0xd2dc) <0>
+[156] CreateMailslotA (0x36b2c) <0>
+[157] CreateMailslotW (0x36bda) <0>
+[158] CreateMemoryResourceNotification (0x1f084) <0>
+[159] CreateMutexA (0x1fc78) <0>
+[160] CreateMutexExA (0xa14c9) ->kernelbase.CreateMutexExA <0>
+[161] CreateMutexExW (0xa14e3) ->kernelbase.CreateMutexExW <0>
+[162] CreateMutexW (0x1fd20) <0>
+[163] CreateNamedPipeA (0x3b8e2) <0>
+[164] CreateNamedPipeW (0x3b986) <0>
+[165] CreatePipe (0x3b718) <0>
+[166] CreatePrivateNamespaceA (0x15730) <0>
+[167] CreatePrivateNamespaceW (0x15568) <0>
+[168] CreateProcessA (0x1eb00) <0>
+[169] CreateProcessInternalA (0x1e942) <0>
+[170] CreateProcessInternalW (0x1863a) <0>
+[171] CreateProcessW (0x1e62e) <0>
+[172] CreatePseudoConsole (0xa14fd) ->kernelbase.CreatePseudoConsole <0>
+[173] CreateRemoteThread (0x26f42) <0>
+[174] CreateRemoteThreadEx (0x27420) <0>
+[175] CreateSemaphoreA (0x20890) <0>
+[176] CreateSemaphoreExA (0x1fac8) <0>
+[177] CreateSemaphoreExW (0x1fa14) <0>
+[178] CreateSemaphoreW (0x1f95e) <0>
+[179] CreateSymbolicLinkA (0x5f088) <0>
+[180] CreateSymbolicLinkTransactedA (0x3df90) <0>
+[181] CreateSymbolicLinkTransactedW (0x3df4c) <0>
+[182] CreateSymbolicLinkW (0x5eca6) <0>
+[183] CreateTapePartition (0x3d980) <0>
+[184] CreateThread (0x26f10) <0>
+[185] CreateThreadpool (0xa151c) ->kernelbase.CreateThreadpool <0>
+[186] CreateThreadpoolCleanupGroup (0xa1538) ->kernelbase.CreateThreadpoolCleanupGroup <0>
+[187] CreateThreadpoolIo (0xa1560) ->kernelbase.CreateThreadpoolIo <0>
+[188] CreateThreadpoolTimer (0xa157e) ->kernelbase.CreateThreadpoolTimer <0>
+[189] CreateThreadpoolWait (0xa159f) ->kernelbase.CreateThreadpoolWait <0>
+[190] CreateThreadpoolWork (0xa15bf) ->kernelbase.CreateThreadpoolWork <0>
+[191] CreateTimerQueue (0x22f02) <0>
+[192] CreateTimerQueueTimer (0x22f3e) <0>
+[193] CreateToolhelp32Snapshot (0x24048) <0>
+[194] CreateUmsCompletionList (0x28410) <0>
+[195] CreateUmsThreadContext (0x28430) <0>
+[196] CreateWaitableTimerA (0x2067c) <0>
+[197] CreateWaitableTimerExA (0x2073a) <0>
+[198] CreateWaitableTimerExW (0x1f714) <0>
+[199] CreateWaitableTimerW (0x1f65e) <0>
+[200] CtrlRoutine (0xa15df) ->kernelbase.CtrlRoutine <0>
+[201] DeactivateActCtx (0x1984) <0>
+[202] DebugActiveProcess (0x5260) <0>
+[203] DebugActiveProcessStop (0x530e) <0>
+[204] DebugBreak (0xa15f6) ->ntdll.DbgBreakPoint <0>
+[205] DebugBreakProcess (0x53a4) <0>
+[206] DebugSetProcessKillOnExit (0x53e2) <0>
+[207] DecodePointer (0xa160a) ->ntdll.RtlDecodePointer <0>
+[208] DecodeSystemPointer (0xa1621) ->ntdll.RtlDecodeSystemPointer <0>
+[209] DefineDosDeviceA (0x6172) <0>
+[210] DefineDosDeviceW (0x6262) <0>
+[211] DelayLoadFailureHook (0xebb4) <0>
+[212] DeleteAtom (0x3478) <0>
+[213] DeleteBoundaryDescriptor (0x1554c) <0>
+[214] DeleteCriticalSection (0xa163e) ->ntdll.RtlDeleteCriticalSection <0>
+[215] DeleteFiber (0xa646) <0>
+[216] DeleteFileA (0x2f710) <0>
+[217] DeleteFileTransactedA (0x3e00c) <0>
+[218] DeleteFileTransactedW (0x3dfd4) <0>
+[219] DeleteFileW (0x2f74c) <0>
+[220] DeleteProcThreadAttributeList (0x5d75c) <0>
+[221] DeleteSynchronizationBarrier (0x5e6c6) <0>
+[222] DeleteTimerQueue (0x22fce) <0>
+[223] DeleteTimerQueueEx (0x2300a) <0>
+[224] DeleteTimerQueueTimer (0x23078) <0>
+[225] DeleteUmsCompletionList (0x28450) <0>
+[226] DeleteUmsThreadContext (0x28470) <0>
+[227] DeleteVolumeMountPointA (0x3a840) <0>
+[228] DeleteVolumeMountPointW (0x3a87c) <0>
+[229] DequeueUmsCompletionListItems (0x28490) <0>
+[230] DeviceIoControl (0x2fc36) <0>
+[231] DisableThreadLibraryCalls (0xd468) <0>
+[232] DisassociateCurrentThreadFromCallback (0xa1685) ->ntdll.TpDisassociateCallback <0>
+[233] DiscardVirtualMemory (0x5adf0) <0>
+[234] DisconnectNamedPipe (0x3c692) <0>
+[235] DnsHostnameToComputerNameA (0x41f2) <0>
+[236] DnsHostnameToComputerNameW (0x4286) <0>
+[237] DosDateTimeToFileTime (0x21e7a) <0>
+[238] DosPathToSessionPathA (0x1f1e2) <0>
+[239] DosPathToSessionPathW (0x1f1a0) <0>
+[240] DuplicateConsoleHandle (0xa16ca) ->kernelbase.DuplicateConsoleHandle <0>
+[241] DuplicateHandle (0xaa00) <0>
+[242] EncodePointer (0xa16ec) ->ntdll.RtlEncodePointer <0>
+[243] EncodeSystemPointer (0xa1703) ->ntdll.RtlEncodeSystemPointer <0>
+[244] EndUpdateResourceA (0x49aa2) <0>
+[245] EndUpdateResourceW (0x491fe) <0>
+[246] EnterCriticalSection (0xa1720) ->ntdll.RtlEnterCriticalSection <0>
+[247] EnterSynchronizationBarrier (0x5e64e) <0>
+[248] EnterUmsSchedulingMode (0x284b4) <0>
+[249] EnumCalendarInfoA (0x57336) <0>
+[250] EnumCalendarInfoExA (0x573ac) <0>
+[251] EnumCalendarInfoExEx (0xa173e) ->kernelbase.EnumCalendarInfoExEx <0>
+[252] EnumCalendarInfoExW (0xa175e) ->kernelbase.EnumCalendarInfoExW <0>
+[253] EnumCalendarInfoW (0xa177d) ->kernelbase.EnumCalendarInfoW <0>
+[254] EnumDateFormatsA (0x5729a) <0>
+[255] EnumDateFormatsExA (0x5656c) <0>
+[256] EnumDateFormatsExEx (0xa179a) ->kernelbase.EnumDateFormatsExEx <0>
+[257] EnumDateFormatsExW (0xa17b9) ->kernelbase.EnumDateFormatsExW <0>
+[258] EnumDateFormatsW (0xa17d7) ->kernelbase.EnumDateFormatsW <0>
+[259] EnumLanguageGroupLocalesA (0x51fc0) <0>
+[260] EnumLanguageGroupLocalesW (0x5222e) <0>
+[261] EnumResourceLanguagesA (0x101d0) <0>
+[262] EnumResourceLanguagesExA (0x10026) <0>
+[263] EnumResourceLanguagesExW (0xffa8) <0>
+[264] EnumResourceLanguagesW (0x101a0) <0>
+[265] EnumResourceNamesA (0x10174) <0>
+[266] EnumResourceNamesExA (0xfdf8) <0>
+[267] EnumResourceNamesExW (0xfd60) <0>
+[268] EnumResourceNamesW (0x10148) <0>
+[269] EnumResourceTypesA (0x10120) <0>
+[270] EnumResourceTypesExA (0xfca4) <0>
+[271] EnumResourceTypesExW (0xf9a6) <0>
+[272] EnumResourceTypesW (0x100f8) <0>
+[273] EnumSystemCodePagesA (0x5299c) <0>
+[274] EnumSystemCodePagesW (0x52764) <0>
+[275] EnumSystemFirmwareTables (0x2156e) <0>
+[276] EnumSystemGeoID (0xa17f3) ->kernelbase.EnumSystemGeoID <0>
+[277] EnumSystemLanguageGroupsA (0x51b50) <0>
+[278] EnumSystemLanguageGroupsW (0x51dec) <0>
+[279] EnumSystemLocalesA (0xa180e) ->kernelbase.EnumSystemLocalesA <0>
+[280] EnumSystemLocalesEx (0xa182c) ->kernelbase.EnumSystemLocalesEx <0>
+[281] EnumSystemLocalesW (0xa184b) ->kernelbase.EnumSystemLocalesW <0>
+[282] EnumTimeFormatsA (0x572d8) <0>
+[283] EnumTimeFormatsEx (0xa1869) ->kernelbase.EnumTimeFormatsEx <0>
+[284] EnumTimeFormatsW (0xa1886) ->kernelbase.EnumTimeFormatsW <0>
+[285] EnumUILanguagesA (0x52588) <0>
+[286] EnumUILanguagesW (0x52676) <0>
+[287] EnumerateLocalComputerNamesA (0x4624) <0>
+[288] EnumerateLocalComputerNamesW (0x46a2) <0>
+[289] EraseTape (0x3d9be) <0>
+[290] EscapeCommFunction (0x412fc) <0>
+[291] EventActivityIdControl (0xa18a2) ->kernelbase.EventActivityIdControl <0>
+[292] EventEnabled (0xa18c4) ->kernelbase.EventEnabled <0>
+[293] EventProviderEnabled (0xa18dc) ->kernelbase.EventProviderEnabled <0>
+[294] EventRegister (0xa18fc) ->kernelbase.EventRegister <0>
+[295] EventSetInformation (0xa1915) ->kernelbase.EventSetInformation <0>
+[296] EventUnregister (0xa1934) ->kernelbase.EventUnregister <0>
+[297] EventWrite (0xa194f) ->kernelbase.EventWrite <0>
+[298] EventWriteEx (0xa1965) ->kernelbase.EventWriteEx <0>
+[299] EventWriteString (0xa197d) ->kernelbase.EventWriteString <0>
+[300] EventWriteTransfer (0xa1999) ->kernelbase.EventWriteTransfer <0>
+[301] ExecuteUmsThread (0x284d4) <0>
+[302] ExitProcess (0x16546) <0>
+[303] ExitThread (0x26c86) <0>
+[304] ExitVDM (0x29fc0) <0>
+[305] ExpandEnvironmentStringsA (0x8232) <0>
+[306] ExpandEnvironmentStringsW (0x84f0) <0>
+[307] ExpungeConsoleCommandHistoryA (0xa19b7) ->kernelbase.ExpungeConsoleCommandHistoryA <0>
+[308] ExpungeConsoleCommandHistoryW (0xa19e0) ->kernelbase.ExpungeConsoleCommandHistoryW <0>
+[309] FatalAppExitA (0x17736) <0>
+[310] FatalAppExitW (0x1779a) <0>
+[311] FatalExit (0x177f4) <0>
+[312] FileTimeToDosDateTime (0x21d6e) <0>
+[313] FileTimeToLocalFileTime (0x22114) <0>
+[314] FileTimeToSystemTime (0x22076) <0>
+[315] FillConsoleOutputAttribute (0xa1a09) ->kernelbase.FillConsoleOutputAttribute <0>
+[316] FillConsoleOutputCharacterA (0xa1a2f) ->kernelbase.FillConsoleOutputCharacterA <0>
+[317] FillConsoleOutputCharacterW (0xa1a56) ->kernelbase.FillConsoleOutputCharacterW <0>
+[318] FindActCtxSectionGuid (0x40730) <0>
+[319] FindActCtxSectionStringA (0x405d0) <0>
+[320] FindActCtxSectionStringW (0x406b8) <0>
+[321] FindAtomA (0x349a) <0>
+[322] FindAtomW (0x34ba) <0>
+[323] FindClose (0x34756) <0>
+[324] FindCloseChangeNotification (0x2db60) <0>
+[325] FindFirstChangeNotificationA (0x2db7c) <0>
+[326] FindFirstChangeNotificationW (0x2dc22) <0>
+[327] FindFirstFileA (0x33eb0) <0>
+[328] FindFirstFileExA (0x34ebe) <0>
+[329] FindFirstFileExW (0x34016) <0>
+[330] FindFirstFileNameTransactedW (0x3e044) <0>
+[331] FindFirstFileNameW (0x355aa) <0>
+[332] FindFirstFileTransactedA (0x3e0d4) <0>
+[333] FindFirstFileTransactedW (0x3e088) <0>
+[334] FindFirstFileW (0x34998) <0>
+[335] FindFirstStreamTransactedW (0x3e120) <0>
+[336] FindFirstStreamW (0x35138) <0>
+[337] FindFirstVolumeA (0x3f33c) <0>
+[338] FindFirstVolumeMountPointA (0x3ae42) <0>
+[339] FindFirstVolumeMountPointW (0x3aaf2) <0>
+[340] FindFirstVolumeW (0x3f110) <0>
+[341] FindNLSString (0xa1a7d) ->kernelbase.FindNLSString <0>
+[342] FindNLSStringEx (0xa1a96) ->kernelbase.FindNLSStringEx <0>
+[343] FindNextChangeNotification (0x2dd46) <0>
+[344] FindNextFileA (0x349c0) <0>
+[345] FindNextFileNameW (0x35b56) <0>
+[346] FindNextFileW (0x34ad6) <0>
+[347] FindNextStreamW (0x35500) <0>
+[348] FindNextVolumeA (0x3f914) <0>
+[349] FindNextVolumeMountPointA (0x3af94) <0>
+[350] FindNextVolumeMountPointW (0x3afde) <0>
+[351] FindNextVolumeW (0x3f246) <0>
+[352] FindPackagesByPackageFamily (0xa1ab1) ->kernelbase.FindPackagesByPackageFamily <0>
+[353] DeriveCapabilitySidsFromName (0xa165d) ->kernelbase.DeriveCapabilitySidsFromName <0>
+[354] FindResourceA (0x48c32) <0>
+[355] FindResourceExA (0x48a60) <0>
+[356] FindResourceExW (0x48c58) <0>
+[357] FindResourceW (0x48e2a) <0>
+[358] FindStringOrdinal (0xa1ad8) ->kernelbase.FindStringOrdinal <0>
+[359] FindVolumeClose (0x3f3e8) <0>
+[360] FindVolumeMountPointClose (0x3b028) <0>
+[361] FlsAlloc (0xa6fe) <0>
+[362] FlsFree (0xa73e) <0>
+[363] FlsGetValue (0xa778) <0>
+[364] FlsSetValue (0xa7c2) <0>
+[365] FlushConsoleInputBuffer (0xa1af5) ->kernelbase.FlushConsoleInputBuffer <0>
+[366] FlushFileBuffers (0x321d4) <0>
+[367] FlushInstructionCache (0x175b6) <0>
+[368] FlushProcessWriteBuffers (0x5adb6) <0>
+[369] FlushViewOfFile (0x3370c) <0>
+[370] FoldStringA (0x53958) <0>
+[371] FoldStringW (0x51318) <0>
+[372] FormatMessageA (0xa1b18) ->kernelbase.FormatMessageA <0>
+[373] FormatMessageW (0xa1b32) ->kernelbase.FormatMessageW <0>
+[374] FreeConsole (0xa1b4c) ->kernelbase.FreeConsole <0>
+[375] FreeEnvironmentStringsA (0x81e2) <0>
+[376] FreeEnvironmentStringsW (0x820a) <0>
+[377] FreeLibrary (0xe174) <0>
+[378] FreeLibraryAndExitThread (0xe2bc) <0>
+[379] FreeLibraryWhenCallbackReturns (0xa1b63) ->ntdll.TpCallbackUnloadDllOnCompletion <0>
+[380] FreeResource (0x48efc) <0>
+[381] FreeUserPhysicalPages (0x2b7ee) <0>
+[382] GenerateConsoleCtrlEvent (0xa1b89) ->kernelbase.GenerateConsoleCtrlEvent <0>
+[383] GetACP (0x5882a) <0>
+[384] GetActiveProcessorCount (0x5bf04) <0>
+[385] GetActiveProcessorGroupCount (0x5c052) <0>
+[386] GetApplicationRecoveryCallback (0x5a6bc) <0>
+[387] GetApplicationRestartSettings (0x5ab6e) <0>
+[388] GetAtomNameA (0x34da) <0>
+[389] GetAtomNameW (0x3506) <0>
+[390] GetBinaryType (0x29e7e) <0>
+[391] GetBinaryTypeA (0x29e7e) <0>
+[392] GetBinaryTypeW (0x29afc) <0>
+[393] GetCPInfo (0x58494) <0>
+[394] GetCPInfoExA (0x587a6) <0>
+[395] GetCPInfoExW (0x58618) <0>
+[396] GetCalendarDateFormat (0xe70f4) <0>
+[397] GetCalendarDateFormatEx (0x4d3ec) <0>
+[398] GetCalendarDaysInMonth (0xe715e) <0>
+[399] GetCalendarDifferenceInDays (0xe71c8) <0>
+[400] GetCalendarInfoA (0x57422) <0>
+[401] GetCalendarInfoEx (0xa1c48) ->kernelbase.GetCalendarInfoEx <0>
+[402] GetCalendarInfoW (0xa1c65) ->kernelbase.GetCalendarInfoW <0>
+[403] GetCalendarMonthsInYear (0xe7232) <0>
+[404] GetCalendarSupportedDateRange (0x4d046) <0>
+[405] GetCalendarWeekNumber (0xe729c) <0>
+[406] GetComPlusPackageInstallStatus (0x29a6) <0>
+[407] GetCommConfig (0x42248) <0>
+[408] GetCommMask (0x415e4) <0>
+[409] GetCommModemStatus (0x42040) <0>
+[410] GetCommProperties (0x420a8) <0>
+[411] GetCommState (0x41b68) <0>
+[412] GetCommTimeouts (0x41f02) <0>
+[413] GetCommandLineA (0x18132) <0>
+[414] GetCommandLineW (0x1814c) <0>
+[415] GetCompressedFileSizeA (0x32fbc) <0>
+[416] GetCompressedFileSizeTransactedA (0x3e1a0) <0>
+[417] GetCompressedFileSizeTransactedW (0x3e164) <0>
+[418] GetCompressedFileSizeW (0x32642) <0>
+[419] GetComputerNameA (0x3d56) <0>
+[420] GetComputerNameExA (0x3c46) <0>
+[421] GetComputerNameExW (0x3574) <0>
+[422] GetComputerNameW (0x3da2) <0>
+[423] GetConsoleAliasA (0xa1c81) ->kernelbase.GetConsoleAliasA <0>
+[424] GetConsoleAliasExesA (0xa1c9d) ->kernelbase.GetConsoleAliasExesA <0>
+[425] GetConsoleAliasExesLengthA (0xa1cbd) ->kernelbase.GetConsoleAliasExesLengthA <0>
+[426] GetConsoleAliasExesLengthW (0xa1ce3) ->kernelbase.GetConsoleAliasExesLengthW <0>
+[427] GetConsoleAliasExesW (0xa1d09) ->kernelbase.GetConsoleAliasExesW <0>
+[428] GetConsoleAliasW (0xa1d29) ->kernelbase.GetConsoleAliasW <0>
+[429] GetConsoleAliasesA (0xa1d45) ->kernelbase.GetConsoleAliasesA <0>
+[430] GetConsoleAliasesLengthA (0xa1d63) ->kernelbase.GetConsoleAliasesLengthA <0>
+[431] GetConsoleAliasesLengthW (0xa1d87) ->kernelbase.GetConsoleAliasesLengthW <0>
+[432] GetConsoleAliasesW (0xa1dab) ->kernelbase.GetConsoleAliasesW <0>
+[433] GetConsoleCP (0xa1dc9) ->kernelbase.GetConsoleCP <0>
+[434] GetConsoleCharType (0xa1de1) ->kernelbase.GetConsoleCharType <0>
+[435] GetConsoleCommandHistoryA (0xa1dff) ->kernelbase.GetConsoleCommandHistoryA <0>
+[436] GetConsoleCommandHistoryLengthA (0xa1e24) ->kernelbase.GetConsoleCommandHistoryLengthA <0>
+[437] GetConsoleCommandHistoryLengthW (0xa1e4f) ->kernelbase.GetConsoleCommandHistoryLengthW <0>
+[438] GetConsoleCommandHistoryW (0xa1e7a) ->kernelbase.GetConsoleCommandHistoryW <0>
+[439] GetConsoleCursorInfo (0xa1e9f) ->kernelbase.GetConsoleCursorInfo <0>
+[440] GetConsoleCursorMode (0xa1ebf) ->kernelbase.GetConsoleCursorMode <0>
+[441] GetConsoleDisplayMode (0xa1edf) ->kernelbase.GetConsoleDisplayMode <0>
+[442] GetConsoleFontInfo (0xa1f00) ->kernelbase.GetConsoleFontInfo <0>
+[443] GetConsoleFontSize (0xa1f1e) ->kernelbase.GetConsoleFontSize <0>
+[444] GetConsoleHardwareState (0xa1f3c) ->kernelbase.GetConsoleHardwareState <0>
+[445] GetConsoleHistoryInfo (0xa1f5f) ->kernelbase.GetConsoleHistoryInfo <0>
+[446] GetConsoleInputExeNameA (0xa1f80) ->kernelbase.GetConsoleInputExeNameA <0>
+[447] GetConsoleInputExeNameW (0xa1fa3) ->kernelbase.GetConsoleInputExeNameW <0>
+[448] GetConsoleInputWaitHandle (0xa1fc6) ->kernelbase.GetConsoleInputWaitHandle <0>
+[449] GetConsoleKeyboardLayoutNameA (0xa1feb) ->kernelbase.GetConsoleKeyboardLayoutNameA <0>
+[450] GetConsoleKeyboardLayoutNameW (0xa2014) ->kernelbase.GetConsoleKeyboardLayoutNameW <0>
+[451] GetConsoleMode (0xa203d) ->kernelbase.GetConsoleMode <0>
+[452] GetConsoleNlsMode (0xa2057) ->kernelbase.GetConsoleNlsMode <0>
+[453] GetConsoleOriginalTitleA (0xa2074) ->kernelbase.GetConsoleOriginalTitleA <0>
+[454] GetConsoleOriginalTitleW (0xa2098) ->kernelbase.GetConsoleOriginalTitleW <0>
+[455] GetConsoleOutputCP (0xa20bc) ->kernelbase.GetConsoleOutputCP <0>
+[456] GetConsoleProcessList (0xa20da) ->kernelbase.GetConsoleProcessList <0>
+[457] GetConsoleScreenBufferInfo (0xa20fb) ->kernelbase.GetConsoleScreenBufferInfo <0>
+[458] GetConsoleScreenBufferInfoEx (0xa2121) ->kernelbase.GetConsoleScreenBufferInfoEx <0>
+[459] GetConsoleSelectionInfo (0xa2149) ->kernelbase.GetConsoleSelectionInfo <0>
+[460] GetConsoleTitleA (0xa216c) ->kernelbase.GetConsoleTitleA <0>
+[461] GetConsoleTitleW (0xa2188) ->kernelbase.GetConsoleTitleW <0>
+[462] GetConsoleWindow (0xa21a4) ->kernelbase.GetConsoleWindow <0>
+[463] GetCurrencyFormatA (0x57032) <0>
+[464] GetCurrencyFormatEx (0x564f6) <0>
+[465] GetCurrencyFormatW (0x55ed6) <0>
+[466] GetCurrentActCtx (0x19dc) <0>
+[467] GetCurrentConsoleFont (0xa21ec) ->kernelbase.GetCurrentConsoleFont <0>
+[468] GetCurrentConsoleFontEx (0xa220d) ->kernelbase.GetCurrentConsoleFontEx <0>
+[469] GetCurrentDirectoryA (0x14278) <0>
+[470] GetCurrentDirectoryW (0x1434a) <0>
+[471] GetCurrentApplicationUserModelId (0xa21c0) ->kernelbase.GetCurrentApplicationUserModelId <0>
+[472] GetCurrentPackageFamilyName (0xa2230) ->kernelbase.GetCurrentPackageFamilyName <0>
+[473] GetCurrentPackageFullName (0x5b9fa) <0>
+[474] GetCurrentPackageId (0xa2257) ->kernelbase.GetCurrentPackageId <0>
+[475] GetCurrentPackageInfo (0xa2276) ->kernelbase.GetCurrentPackageInfo <0>
+[476] GetCurrentPackagePath (0xa2297) ->kernelbase.GetCurrentPackagePath <0>
+[477] GetCurrentProcess (0x17354) <0>
+[478] GetCurrentProcessId (0x17378) <0>
+[479] GetCurrentProcessorNumber (0xa22b8) ->ntdll.RtlGetCurrentProcessorNumber <0>
+[480] GetCurrentProcessorNumberEx (0xa22db) ->ntdll.RtlGetCurrentProcessorNumberEx <0>
+[481] GetCurrentThread (0x17366) <0>
+[482] GetCurrentThreadId (0x275f4) <0>
+[483] GetCurrentThreadStackLimits (0xa2300) ->kernelbase.GetCurrentThreadStackLimits <0>
+[484] GetCurrentUmsThread (0x284f4) <0>
+[485] GetDateFormatA (0x543de) <0>
+[486] GetDateFormatEx (0x5463a) <0>
+[487] GetDateFormatW (0x5530c) <0>
+[488] GetDefaultCommConfigA (0x425b2) <0>
+[489] GetDefaultCommConfigW (0x424d8) <0>
+[490] GetDevicePowerState (0x14dde) <0>
+[491] GetDiskFreeSpaceA (0x31850) <0>
+[492] GetDiskFreeSpaceExA (0x31aac) <0>
+[493] GetDiskFreeSpaceExW (0x31b0a) <0>
+[494] GetDiskFreeSpaceW (0x318b2) <0>
+[495] GetDllDirectoryA (0x1284c) <0>
+[496] GetDllDirectoryW (0x127dc) <0>
+[497] GetDriveTypeA (0x31cf8) <0>
+[498] GetDriveTypeW (0x31d46) <0>
+[499] GetEffectivePackageStatusForUserSid (0x5d3c0) <0>
+[500] GetEnabledXStateFeatures (0x5c1b4) <0>
+[501] GetDurationFormat (0x59320) <0>
+[502] GetDurationFormatEx (0xa2327) ->kernelbase.GetDurationFormatEx <0>
+[503] GetDynamicTimeZoneInformation (0x5aed4) <0>
+[504] GetDynamicTimeZoneInformationEffectiveYears (0x5b48e) <0>
+[505] GetEnvironmentStrings (0x8022) <0>
+[506] GetEnvironmentStringsA (0x8022) <0>
+[507] GetEnvironmentStringsW (0x8140) <0>
+[508] GetEnvironmentVariableA (0x7a80) <0>
+[509] GetEnvironmentVariableW (0x7dd6) <0>
+[510] GetErrorMode (0x88a8) <0>
+[511] GetExitCodeProcess (0x173ac) <0>
+[512] GetExitCodeThread (0x27700) <0>
+[513] GetExpandedNameA (0x42be0) <0>
+[514] GetExpandedNameW (0x42ddc) <0>
+[515] GetFileAttributesA (0x329dc) <0>
+[516] GetFileAttributesExA (0x3299a) <0>
+[517] GetFileAttributesExW (0x32834) <0>
+[518] GetFileAttributesTransactedA (0x3e21c) <0>
+[519] GetFileAttributesTransactedW (0x3e1dc) <0>
+[520] GetFileAttributesW (0x32a1c) <0>
+[521] GetFileBandwidthReservation (0x5f392) <0>
+[522] GetFileInformationByHandle (0x326d8) <0>
+[523] GetFileInformationByHandleEx (0x5c2a8) <0>
+[524] GetFileMUIInfo (0xa2346) ->kernelbase.GetFileMUIInfo <0>
+[525] GetFileMUIPath (0xf094) <0>
+[526] GetFileSize (0x3258a) <0>
+[527] GetFileSizeEx (0x325ec) <0>
+[528] GetFileTime (0x32da2) <0>
+[529] GetFileType (0x324f4) <0>
+[530] GetFinalPathNameByHandleA (0x5f158) <0>
+[531] GetFinalPathNameByHandleW (0x5c4cc) <0>
+[532] GetFirmwareEnvironmentVariableA (0x21cf4) <0>
+[533] GetFirmwareEnvironmentVariableExA (0x5bc34) <0>
+[534] GetFirmwareEnvironmentVariableExW (0x5bb84) <0>
+[535] GetFirmwareEnvironmentVariableW (0x2151a) <0>
+[536] GetFirmwareType (0x5be9c) <0>
+[537] GetFullPathNameA (0x12992) <0>
+[538] GetFullPathNameTransactedA (0x3e2a0) <0>
+[539] GetFullPathNameTransactedW (0x3e25c) <0>
+[540] GetFullPathNameW (0x12b74) <0>
+[541] GetGeoInfoA (0x52a06) <0>
+[542] GetGeoInfoEx (0xa2360) ->kernelbase.GetGeoInfoEx <0>
+[543] GetGeoInfoW (0xa2378) ->kernelbase.GetGeoInfoW <0>
+[544] GetHandleInformation (0xa880) <0>
+[545] GetLargePageMinimum (0x20bc0) <0>
+[546] GetLargestConsoleWindowSize (0xa238f) ->kernelbase.GetLargestConsoleWindowSize <0>
+[547] GetLastError (0xa23b6) ->ntdll.RtlGetLastWin32Error <0>
+[548] GetLocalTime (0x22208) <0>
+[549] GetLocaleInfoA (0xa23d1) ->kernelbase.GetLocaleInfoA <0>
+[550] GetLocaleInfoEx (0xa23eb) ->kernelbase.GetLocaleInfoEx <0>
+[551] GetLocaleInfoW (0xa2406) ->kernelbase.GetLocaleInfoW <0>
+[552] GetNextUmsListItem (0x28512) <0>
+[553] GetOsSafeBootMode (0x21b42) <0>
+[554] GetPackageApplicationIds (0x5d374) <0>
+[555] GetPackageFullName (0xa2513) ->kernelbase.GetPackageFullName <0>
+[556] GetStateSettingsFolder (0x21c76) <0>
+[557] GetSystemMetadataPathForPackage (0x5d3a4) <0>
+[558] GetUmsCompletionListEvent (0x28532) <0>
+[559] IsValidLocaleName (0xa2ada) ->kernelbase.IsValidLocaleName <0>
+[560] GetLogicalDriveStringsA (0x31618) <0>
+[561] GetLogicalDriveStringsW (0x31760) <0>
+[562] GetLogicalDrives (0x31708) <0>
+[563] GetLogicalProcessorInformation (0x20e3e) <0>
+[564] GetLogicalProcessorInformationEx (0x5d014) <0>
+[565] GetLongPathNameA (0x1362a) <0>
+[566] GetLongPathNameTransactedA (0x3e324) <0>
+[567] GetLongPathNameTransactedW (0x3e2e4) <0>
+[568] GetLongPathNameW (0x1317c) <0>
+[569] GetMachineTypeAttributes (0x17f74) <0>
+[570] GetMailslotInfo (0x36d68) <0>
+[571] GetMaximumProcessorCount (0x5c0a4) <0>
+[572] GetMaximumProcessorGroupCount (0x5c162) <0>
+[573] GetModuleFileNameA (0xe322) <0>
+[574] GetModuleFileNameW (0xe43e) <0>
+[575] GetModuleHandleA (0xe752) <0>
+[576] GetModuleHandleExA (0xe856) <0>
+[577] GetModuleHandleExW (0xe7f6) <0>
+[578] GetModuleHandleW (0xe7a6) <0>
+[579] GetNLSVersion (0xa2420) ->kernelbase.GetNLSVersion <0>
+[580] GetNLSVersionEx (0xa2439) ->kernelbase.GetNLSVersionEx <0>
+[581] GetNamedPipeAttribute (0x3d0da) <0>
+[582] GetNamedPipeClientComputerNameA (0x3d00a) <0>
+[583] GetNamedPipeClientComputerNameW (0x3cea0) <0>
+[584] GetNamedPipeClientProcessId (0x5d0a8) <0>
+[585] GetNamedPipeClientSessionId (0x3ce6e) <0>
+[586] GetNamedPipeHandleStateA (0x3ca3c) <0>
+[587] GetNamedPipeHandleStateW (0x3c71a) <0>
+[588] GetNamedPipeInfo (0x3cb38) <0>
+[589] GetNamedPipeServerProcessId (0x3cd7a) <0>
+[590] GetNamedPipeServerSessionId (0x3ce3c) <0>
+[591] GetNativeSystemInfo (0x20cb4) <0>
+[592] GetNextVDMCommand (0x2a03e) <0>
+[593] GetNumaAvailableMemoryNode (0x212e8) <0>
+[594] GetNumaAvailableMemoryNodeEx (0x21494) <0>
+[595] GetNumaHighestNodeNumber (0x20eb8) <0>
+[596] GetNumaNodeNumberFromHandle (0x2143e) <0>
+[597] GetNumaNodeProcessorMask (0x20f20) <0>
+[598] GetNumaNodeProcessorMaskEx (0x20f9a) <0>
+[599] GetNumaNodeProcessorMask2 (0x2102c) <0>
+[600] GetNumaProcessorNode (0x2110e) <0>
+[601] GetNumaProcessorNodeEx (0x211e4) <0>
+[602] GetNumaProximityNode (0x21400) <0>
+[603] GetNumaProximityNodeEx (0x213aa) <0>
+[604] GetNumberFormatA (0x56df8) <0>
+[605] GetNumberFormatEx (0x55e4a) <0>
+[606] GetNumberFormatW (0x554d6) <0>
+[607] GetNumberOfConsoleFonts (0xa2454) ->kernelbase.GetNumberOfConsoleFonts <0>
+[608] GetNumberOfConsoleInputEvents (0xa2477) ->kernelbase.GetNumberOfConsoleInputEvents <0>
+[609] GetNumberOfConsoleMouseButtons (0xa24a0) ->kernelbase.GetNumberOfConsoleMouseButtons <0>
+[610] GetOEMCP (0x58846) <0>
+[611] GetOverlappedResult (0x3658e) <0>
+[612] GetOverlappedResultEx (0x5c1d0) <0>
+[613] GetPackageFamilyName (0xa24ca) ->kernelbase.GetPackageFamilyName <0>
+[614] GetPackageFamilyNameFromToken (0xa24ea) ->kernelbase.GetPackageFamilyNameFromToken <0>
+[615] GetPackageFullNameFromToken (0xa2531) ->kernelbase.GetPackageFullNameFromToken <0>
+[616] GetPackageId (0xa2558) ->kernelbase.GetPackageId <0>
+[617] GetApplicationUserModelId (0xa1bf5) ->kernelbase.GetApplicationUserModelId <0>
+[618] GetApplicationUserModelIdFromToken (0xa1c1a) ->kernelbase.GetApplicationUserModelIdFromToken <0>
+[619] GetPackagePathByFullName (0x5d33e) <0>
+[620] GetPackagesByPackageFamily (0x5d300) <0>
+[621] GetPhysicallyInstalledSystemMemory (0x2173e) <0>
+[622] GetPriorityClass (0x178c0) <0>
+[623] GetPrivateProfileIntA (0x43cd0) <0>
+[624] GetPrivateProfileIntW (0x43d94) <0>
+[625] GetPrivateProfileSectionA (0x456f8) <0>
+[626] GetPrivateProfileSectionNamesA (0x4667c) <0>
+[627] GetPrivateProfileSectionNamesW (0x44146) <0>
+[628] GetPrivateProfileSectionW (0x45676) <0>
+[629] GetPrivateProfileStringA (0x4516c) <0>
+[630] GetPrivateProfileStringW (0x43e02) <0>
+[631] GetPrivateProfileStructA (0x46a2a) <0>
+[632] GetPrivateProfileStructW (0x46784) <0>
+[633] GetProcAddress (0xe09e) <0>
+[634] GetProcessAffinityMask (0x16eda) <0>
+[635] GetProcessGroupAffinity (0x5d12c) <0>
+[636] GetProcessDEPPolicy (0x5acf0) <0>
+[637] GetProcessDefaultCpuSets (0xa258a) ->kernelbase.GetProcessDefaultCpuSets <0>
+[638] GetProcessHandleCount (0x17e3c) <0>
+[639] GetProcessHeap (0xac5c) <0>
+[640] GetProcessHeaps (0xac76) <0>
+[641] GetProcessId (0x17412) <0>
+[642] GetProcessIdOfThread (0x27bea) <0>
+[643] GetProcessIoCounters (0x17d52) <0>
+[644] GetProcessPreferredUILanguages (0xa25ae) ->kernelbase.GetProcessPreferredUILanguages <0>
+[645] GetProcessInformation (0x5d8c8) <0>
+[646] GetAppContainerNamedObjectPath (0xa1bcb) ->kernelbase.GetAppContainerNamedObjectPath <0>
+[647] GetProcessMitigationPolicy (0x5dbd8) <0>
+[648] GetProcessPriorityBoost (0x17d9c) <0>
+[649] GetProcessShutdownParameters (0x17082) <0>
+[650] GetProcessTimes (0x172d4) <0>
+[651] GetProcessVersion (0x17a66) <0>
+[652] GetProcessWorkingSetSize (0x171aa) <0>
+[653] GetProcessWorkingSetSizeEx (0x1714a) <0>
+[654] GetProductInfo (0xa25d8) ->kernelbase.GetProductInfo <0>
+[655] GetProfileIntA (0x43ca4) <0>
+[656] GetProfileIntW (0x43d68) <0>
+[657] GetProfileSectionA (0x45846) <0>
+[658] GetProfileSectionW (0x45872) <0>
+[659] GetProfileStringA (0x452ec) <0>
+[660] GetProfileStringW (0x45320) <0>
+[661] GetQueuedCompletionStatus (0x363b6) <0>
+[662] GetQueuedCompletionStatusEx (0x3648c) <0>
+[663] GetShortPathNameA (0x148a8) <0>
+[664] GetShortPathNameW (0x13844) <0>
+[665] GetStartupInfoA (0x1eb54) <0>
+[666] GetStartupInfoW (0x174e2) <0>
+[667] GetStdHandle (0xa25f2) ->kernelbase.GetStdHandle <0>
+[668] GetStringScripts (0xa260a) ->kernelbase.GetStringScripts <0>
+[669] GetStringTypeA (0xa2626) ->kernelbase.GetStringTypeA <0>
+[670] GetStringTypeExA (0x50a74) <0>
+[671] GetStringTypeExW (0xa2640) ->kernelbase.GetStringTypeExW <0>
+[672] GetStringTypeW (0xa265c) ->kernelbase.GetStringTypeW <0>
+[673] GetSystemCpuSetInformation (0xa2676) ->kernelbase.GetSystemCpuSetInformation <0>
+[674] GetSystemDEPPolicy (0x5ad9c) <0>
+[675] GetSystemDefaultLCID (0x4fdd6) <0>
+[676] GetSystemDefaultLangID (0x4fdba) <0>
+[677] GetSystemDefaultLocaleName (0xa269c) ->kernelbase.GetSystemDefaultLocaleName <0>
+[678] GetSystemDefaultUILanguage (0x4fe14) <0>
+[679] GetSystemDirectoryA (0x144da) <0>
+[680] GetSystemDirectoryW (0x1457c) <0>
+[681] GetSystemFileCacheSize (0x21a3a) <0>
+[682] GetSystemFirmwareTable (0x21714) <0>
+[683] GetSystemInfo (0x20bd8) <0>
+[684] GetSystemPowerStatus (0x14bcc) <0>
+[685] GetSystemPreferredUILanguages (0xa26c2) ->kernelbase.GetSystemPreferredUILanguages <0>
+[686] GetSystemRegistryQuota (0x20c50) <0>
+[687] GetSystemTime (0x222d8) <0>
+[688] GetSystemTimeAdjustment (0x225ac) <0>
+[689] GetSystemTimeAsFileTime (0x21f6e) <0>
+[690] GetSystemTimePreciseAsFileTime (0x21fbc) <0>
+[691] GetSystemTimes (0x22658) <0>
+[692] GetSystemWindowsDirectoryA (0x14644) <0>
+[693] GetSystemWindowsDirectoryW (0x14188) <0>
+[694] GetSystemWow64DirectoryA (0x1476e) <0>
+[695] GetSystemWow64DirectoryW (0x146e6) <0>
+[696] GetTapeParameters (0x3d9f6) <0>
+[697] GetTapePosition (0x3da9c) <0>
+[698] GetTapeStatus (0x3db00) <0>
+[699] GetTempFileNameA (0x3376c) <0>
+[700] GetTempFileNameW (0x3388c) <0>
+[701] GetTempPathA (0x13d18) <0>
+[702] GetTempPathW (0x13d9c) <0>
+[703] GetTempPath2A (0x141f4) <0>
+[704] GetTempPath2W (0x14018) <0>
+[705] GetThreadContext (0x2767c) <0>
+[706] GetThreadInformation (0xa2709) ->kernelbase.GetThreadInformation <0>
+[707] GetThreadErrorMode (0xa26eb) ->kernelbase.GetThreadErrorMode <0>
+[708] GetThreadGroupAffinity (0x5e910) <0>
+[709] GetThreadIOPendingFlag (0x27fb8) <0>
+[710] GetThreadId (0x27c3a) <0>
+[711] GetThreadLocale (0x4ff3a) <0>
+[712] GetThreadPreferredUILanguages (0xa2729) ->kernelbase.GetThreadPreferredUILanguages <0>
+[713] GetThreadPriority (0x279c8) <0>
+[714] GetThreadPriorityBoost (0x27a36) <0>
+[715] GetThreadSelectedCpuSets (0xa2752) ->kernelbase.GetThreadSelectedCpuSets <0>
+[716] GetThreadSelectorEntry (0x27ad2) <0>
+[717] GetThreadTimes (0x27614) <0>
+[718] GetThreadUILanguage (0x5f7d8) <0>
+[719] GetTickCount (0x22550) <0>
+[720] GetTickCount64 (0x5d1c0) <0>
+[721] GetTimeFormatA (0x5537c) <0>
+[722] GetTimeFormatEx (0x553ec) <0>
+[723] GetTimeFormatW (0x55466) <0>
+[724] GetTimeZoneInformation (0x4b294) <0>
+[725] GetTimeZoneInformationForYear (0x5b074) <0>
+[726] GetUILanguageInfo (0x5f8bc) <0>
+[727] GetUserDefaultGeoName (0xa2776) ->kernelbase.GetUserDefaultGeoName <0>
+[728] GetUserDefaultLCID (0x4fd9c) <0>
+[729] GetUserDefaultLangID (0x4fd80) <0>
+[730] GetUserDefaultLocaleName (0xa2797) ->kernelbase.GetUserDefaultLocaleName <0>
+[731] GetUserDefaultUILanguage (0x4fdf4) <0>
+[732] GetUserGeoID (0xa27bb) ->kernelbase.GetUserGeoID <0>
+[733] GetUserPreferredUILanguages (0xa27d3) ->kernelbase.GetUserPreferredUILanguages <0>
+[734] GetVDMCurrentDirectories (0x2a6b8) <0>
+[735] GetVersion (0xa27fa) ->kernelbase.GetVersion <0>
+[736] GetVersionExA (0xa2810) ->kernelbase.GetVersionExA <0>
+[737] GetVersionExW (0xa2829) ->kernelbase.GetVersionExW <0>
+[738] GetVolumeInformationA (0x3e528) <0>
+[739] GetVolumeInformationByHandleW (0xa2842) ->kernelbase.GetVolumeInformationByHandleW <0>
+[740] GetVolumeInformationW (0x3e71a) <0>
+[741] GetVolumeNameForVolumeMountPointA (0x3b608) <0>
+[742] GetVolumeNameForVolumeMountPointW (0x3a00e) <0>
+[743] GetVolumePathNameA (0x400ac) <0>
+[744] GetVolumePathNameW (0x3f410) <0>
+[745] GetVolumePathNamesForVolumeNameA (0x3f9b4) <0>
+[746] GetVolumePathNamesForVolumeNameW (0x3fb3c) <0>
+[747] GetWindowsDirectoryA (0x145e8) <0>
+[748] GetWindowsDirectoryW (0x13e70) <0>
+[749] GetWriteWatch (0x2b6b4) <0>
+[750] GlobalAddAtomA (0x3534) <0>
+[751] GlobalAddAtomW (0x3332) <0>
+[752] GlobalAlloc (0xb120) <0>
+[753] GlobalCompact (0xb366) <0>
+[754] GlobalDeleteAtom (0x3352) <0>
+[755] GlobalFindAtomA (0x3554) <0>
+[756] GlobalFindAtomW (0x3374) <0>
+[757] GlobalFix (0xb390) <0>
+[758] GlobalFlags (0xb518) <0>
+[759] GlobalFree (0xb6b2) <0>
+[760] GlobalGetAtomNameA (0x3394) <0>
+[761] GlobalGetAtomNameW (0x33c0) <0>
+[762] GlobalHandle (0xb8b4) <0>
+[763] GlobalLock (0xb3b8) <0>
+[764] GlobalMemoryStatus (0xc34e) <0>
+[765] GlobalMemoryStatusEx (0xc0e8) <0>
+[766] GlobalReAlloc (0xb97c) <0>
+[767] GlobalSize (0xbdae) <0>
+[768] GlobalUnWire (0xc0b0) <0>
+[769] GlobalUnfix (0xbf5c) <0>
+[770] GlobalUnlock (0xbf84) <0>
+[771] GlobalWire (0xc0cc) <0>
+[772] Heap32First (0x2318c) <0>
+[773] Heap32ListFirst (0x23564) <0>
+[774] Heap32ListNext (0x23636) <0>
+[775] Heap32Next (0x2336e) <0>
+[776] HeapAlloc (0xa286b) ->ntdll.RtlAllocateHeap <0>
+[777] HeapCompact (0xacce) <0>
+[778] HeapCreate (0xab88) <0>
+[779] HeapDestroy (0xac24) <0>
+[780] HeapFree (0xa2881) ->ntdll.RtlFreeHeap <0>
+[781] HeapLock (0xac96) <0>
+[782] HeapQueryInformation (0xb088) <0>
+[783] HeapReAlloc (0xa2893) ->ntdll.RtlReAllocateHeap <0>
+[784] HeapSetInformation (0xb0d6) <0>
+[785] HeapSize (0xa28ab) ->ntdll.RtlSizeHeap <0>
+[786] HeapSummary (0xadb0) <0>
+[787] HeapUnlock (0xacb2) <0>
+[788] HeapValidate (0xacf2) <0>
+[789] HeapWalk (0xaf1c) <0>
+[790] IdnToAscii (0xa28bd) ->kernelbase.IdnToAscii <0>
+[791] IdnToNameprepUnicode (0xa28d3) ->kernelbase.IdnToNameprepUnicode <0>
+[792] IdnToUnicode (0xa28f3) ->kernelbase.IdnToUnicode <0>
+[793] InitAtomTable (0x33ec) <0>
+[794] InitOnceBeginInitialize (0x5d262) <0>
+[795] InitOnceComplete (0x5d2b8) <0>
+[796] InitOnceExecuteOnce (0x5d234) <0>
+[797] InitOnceInitialize (0xa290b) ->ntdll.RtlRunOnceInitialize <0>
+[798] InitializeConditionVariable (0xa2926) ->ntdll.RtlInitializeConditionVariable <0>
+[799] InitializeContext (0xa294b) ->kernelbase.InitializeContext <0>
+[800] InitializeContext2 (0xa2968) ->kernelbase.InitializeContext2 <0>
+[801] InitializeCriticalSection (0x20246) <0>
+[802] InitializeCriticalSectionAndSpinCount (0x20278) <0>
+[803] InitializeCriticalSectionEx (0x5e71c) <0>
+[804] InitializeProcThreadAttributeList (0x5d3dc) <0>
+[805] InitializeSListHead (0xa2986) ->ntdll.RtlInitializeSListHead <0>
+[806] InitializeSRWLock (0xa29a3) ->ntdll.RtlInitializeSRWLock <0>
+[807] InitializeSynchronizationBarrier (0x5e5da) <0>
+[808] InterlockedFlushSList (0xa29be) ->ntdll.RtlInterlockedFlushSList <0>
+[809] InterlockedPopEntrySList (0xa29dd) ->ntdll.RtlInterlockedPopEntrySList <0>
+[810] InterlockedPushEntrySList (0xa29ff) ->ntdll.RtlInterlockedPushEntrySList <0>
+[811] InterlockedPushListSList (0xa2a22) ->ntdll.RtlInterlockedPushListSList <0>
+[812] InterlockedPushListSListEx (0xa2a44) ->ntdll.RtlInterlockedPushListSListEx <0>
+[813] InvalidateConsoleDIBits (0xa2a68) ->kernelbase.InvalidateConsoleDIBits <0>
+[814] IsBadCodePtr (0x951a) <0>
+[815] IsBadHugeReadPtr (0x94fa) <0>
+[816] IsBadHugeWritePtr (0x9650) <0>
+[817] IsBadReadPtr (0x93f2) <0>
+[818] IsBadStringPtrA (0x9758) <0>
+[819] IsBadStringPtrW (0x9670) <0>
+[820] IsBadWritePtr (0x9538) <0>
+[821] IsCalendarLeapDay (0xe7306) <0>
+[822] IsCalendarLeapMonth (0xe7370) <0>
+[823] IsCalendarLeapYear (0x4bf64) <0>
+[824] IsDBCSLeadByte (0x58950) <0>
+[825] IsDBCSLeadByteEx (0x58862) <0>
+[826] IsDebuggerPresent (0x5454) <0>
+[827] IsNLSDefinedString (0xa2a8b) ->kernelbase.IsNLSDefinedString <0>
+[828] IsNormalizedString (0xa2aa9) ->kernelbase.IsNormalizedString <0>
+[829] IsProcessCritical (0x17edc) <0>
+[830] IsProcessInJob (0xcf6e) <0>
+[831] IsProcessorFeaturePresent (0x20c34) <0>
+[832] IsSystemResumeAutomatic (0x14ef8) <0>
+[833] IsThreadAFiber (0xa6dc) <0>
+[834] IsThreadpoolTimerSet (0xa2ac7) ->ntdll.TpIsTimerSet <0>
+[835] IsTimeZoneRedirectionEnabled (0x21d48) <0>
+[836] IsValidCalDateTime (0xe73da) <0>
+[837] IsValidCodePage (0x58242) <0>
+[838] IsValidLanguageGroup (0x51e5e) <0>
+[839] IsValidLocale (0x500c4) <0>
+[840] IsValidNLSVersion (0xa2af7) ->kernelbase.IsValidNLSVersion <0>
+[841] IsWow64Process (0x17e8a) <0>
+[842] IsWow64Process2 (0x17f2e) <0>
+[843] IsWow64GuestMachineSupported (0x1809a) <0>
+[844] K32EmptyWorkingSet (0x6530c) <0>
+[845] K32EnumDeviceDrivers (0x6532e) <0>
+[846] K32EnumPageFilesA (0x667b2) <0>
+[847] K32EnumPageFilesW (0x66804) <0>
+[848] K32EnumProcessModules (0x65698) <0>
+[849] K32EnumProcessModulesEx (0x658a2) <0>
+[850] K32EnumProcesses (0x654de) <0>
+[851] K32GetDeviceDriverBaseNameA (0x6596e) <0>
+[852] K32GetDeviceDriverBaseNameW (0x65bc4) <0>
+[853] K32GetDeviceDriverFileNameA (0x65b44) <0>
+[854] K32GetDeviceDriverFileNameW (0x65c76) <0>
+[855] K32GetMappedFileNameA (0x65d28) <0>
+[856] K32GetMappedFileNameW (0x65dca) <0>
+[857] K32GetModuleBaseNameA (0x65edc) <0>
+[858] K32GetModuleBaseNameW (0x65f7a) <0>
+[859] K32GetModuleFileNameExA (0x66206) <0>
+[860] K32GetModuleFileNameExW (0x662a4) <0>
+[861] K32GetModuleInformation (0x663f0) <0>
+[862] K32GetPerformanceInfo (0x66a22) <0>
+[863] K32GetProcessImageFileNameA (0x666d2) <0>
+[864] K32GetProcessImageFileNameW (0x665f6) <0>
+[865] K32GetProcessMemoryInfo (0x66ce2) <0>
+[866] K32GetWsChanges (0x6652a) <0>
+[867] K32GetWsChangesEx (0x6657c) <0>
+[868] K32InitializeProcessForWsWatch (0x664be) <0>
+[869] K32QueryWorkingSet (0x66e64) <0>
+[870] K32QueryWorkingSetEx (0x66eba) <0>
+[871] LCIDToLocaleName (0xa2b14) ->kernelbase.LCIDToLocaleName <0>
+[872] LCMapStringA (0xa2b30) ->kernelbase.LCMapStringA <0>
+[873] LCMapStringEx (0xa2b48) ->kernelbase.LCMapStringEx <0>
+[874] LCMapStringW (0xa2b61) ->kernelbase.LCMapStringW <0>
+[875] LZClose (0x436fe) <0>
+[876] LZCloseFile (0x43a52) <0>
+[877] LZCopy (0x434b4) <0>
+[878] LZCreateFileW (0x43a6e) <0>
+[879] LZDone (0x42ba8) <0>
+[880] LZInit (0x42942) <0>
+[881] LZOpenFileA (0x437e0) <0>
+[882] LZOpenFileW (0x439c4) <0>
+[883] LZRead (0x42ec8) <0>
+[884] LZSeek (0x433b8) <0>
+[885] LZStart (0x42908) <0>
+[886] LeaveCriticalSection (0xa2b79) ->ntdll.RtlLeaveCriticalSection <0>
+[887] LeaveCriticalSectionWhenCallbackReturns (0xa2b97) ->ntdll.TpCallbackLeaveCriticalSectionOnCompletion <0>
+[888] LoadAppInitDlls (0xa2bc8) ->kernelbase.LoadAppInitDlls <0>
+[889] LoadLibraryA (0xd4a6) <0>
+[890] LoadLibraryExA (0xd59e) <0>
+[891] LoadLibraryExW (0xd5e0) <0>
+[892] LoadLibraryW (0xdb28) <0>
+[893] LoadModule (0xe8f0) <0>
+[894] LoadPackagedLibrary (0xa2be3) ->kernelbase.LoadPackagedLibrary <0>
+[895] LoadResource (0x48e50) <0>
+[896] LoadStringBaseExW (0x1eeb8) <0>
+[897] LoadStringBaseW (0x1f01e) <0>
+[898] LocalAlloc (0xc460) <0>
+[899] LocalCompact (0xc646) <0>
+[900] LocalFileTimeToFileTime (0x2218e) <0>
+[901] LocalFlags (0xc670) <0>
+[902] LocalFree (0xc7ec) <0>
+[903] LocalHandle (0xc808) <0>
+[904] LocalLock (0xc824) <0>
+[905] LocalReAlloc (0xc876) <0>
+[906] LocalShrink (0xcb06) <0>
+[907] LocalSize (0xcb32) <0>
+[908] LocalUnlock (0xcb4e) <0>
+[909] LocaleNameToLCID (0xa2c02) ->kernelbase.LocaleNameToLCID <0>
+[910] LockFile (0x368d8) <0>
+[911] LockFileEx (0x36972) <0>
+[912] LockResource (0x48ee8) <0>
+[913] LogUnexpectedCodepath (0xa2c1e) ->ntdll.RtlLogUnexpectedCodepath <0>
+[914] MapUserPhysicalPages (0x2b834) <0>
+[915] MapUserPhysicalPagesScatter (0x2b87a) <0>
+[916] MapViewOfFile (0x334a0) <0>
+[917] MapViewOfFileEx (0x33352) <0>
+[918] MapViewOfFileExNuma (0x3343e) <0>
+[919] Module32First (0x2371c) <0>
+[920] Module32FirstW (0x23814) <0>
+[921] Module32Next (0x238e6) <0>
+[922] Module32NextW (0x239de) <0>
+[923] MoveFileA (0x38fe4) <0>
+[924] MoveFileExA (0x39098) <0>
+[925] MoveFileExW (0x386ee) <0>
+[926] MoveFileTransactedA (0x3e3d2) <0>
+[927] MoveFileTransactedW (0x3e364) <0>
+[928] MoveFileW (0x386c8) <0>
+[929] MoveFileWithProgressA (0x3900a) <0>
+[930] MoveFileWithProgressW (0x37d36) <0>
+[931] MulDiv (0x43b68) <0>
+[932] MultiByteToWideChar (0xa2c5d) ->kernelbase.MultiByteToWideChar <0>
+[933] NeedCurrentDirectoryForExePathA (0x1295a) <0>
+[934] NeedCurrentDirectoryForExePathW (0x11a2c) <0>
+[935] NlsCheckPolicy (0xe7444) <0>
+[936] NlsEventDataDescCreate (0xe74ae) <0>
+[937] NlsGetCacheUpdateCount (0x5913a) <0>
+[938] NlsUpdateLocale (0xe7518) <0>
+[939] NlsUpdateSystemLocale (0xe7582) <0>
+[940] NlsWriteEtwEvent (0xe75ec) <0>
+[941] NormalizeString (0xa2c7c) ->kernelbase.NormalizeString <0>
+[942] NotifyUILanguageChange (0xe7656) <0>
+[943] OpenConsoleW (0xa2cb5) ->kernelbase.OpenConsoleW <0>
+[944] OpenEventA (0x2002e) <0>
+[945] OpenEventW (0x200d6) <0>
+[946] OpenFile (0x2f05c) <0>
+[947] OpenFileById (0x5f3dc) <0>
+[948] OpenFileMappingA (0x3359a) <0>
+[949] OpenFileMappingW (0x33642) <0>
+[950] OpenJobObjectA (0xcec6) <0>
+[951] OpenJobObjectW (0xce16) <0>
+[952] OpenMutexA (0x209e6) <0>
+[953] OpenMutexW (0x1fdd4) <0>
+[954] OpenPrivateNamespaceA (0x1582c) <0>
+[955] OpenPrivateNamespaceW (0x15790) <0>
+[956] OpenProcess (0x1745a) <0>
+[957] OpenProcessToken (0xa2cf2) ->kernelbase.OpenProcessToken <0>
+[958] OpenProfileUserMapping (0x46d04) <0>
+[959] OpenSemaphoreA (0x2093e) <0>
+[960] OpenSemaphoreW (0x1fb82) <0>
+[961] OpenStateExplicit (0x21b80) <0>
+[962] OpenThread (0x2752a) <0>
+[963] OpenThreadToken (0xa2d0e) ->kernelbase.OpenThreadToken <0>
+[964] OpenWaitableTimerA (0x207e8) <0>
+[965] OpenWaitableTimerW (0x1f818) <0>
+[966] OutputDebugStringA (0x5636) <0>
+[967] OutputDebugStringW (0x5da8) <0>
+[968] PackageFamilyNameFromFullName (0xa2d29) ->kernelbase.PackageFamilyNameFromFullName <0>
+[969] PackageFamilyNameFromId (0xa2d52) ->kernelbase.PackageFamilyNameFromId <0>
+[970] PackageIdFromFullName (0xa2d75) ->kernelbase.PackageIdFromFullName <0>
+[971] ParseApplicationUserModelId (0xa2d96) ->kernelbase.ParseApplicationUserModelId <0>
+[972] PeekConsoleInputA (0xa2dbd) ->kernelbase.PeekConsoleInputA <0>
+[973] PeekConsoleInputW (0xa2dda) ->kernelbase.PeekConsoleInputW <0>
+[974] PeekNamedPipe (0x3cbf2) <0>
+[975] PostQueuedCompletionStatus (0x36540) <0>
+[976] PrefetchVirtualMemory (0x5d770) <0>
+[977] PrepareTape (0x3db2c) <0>
+[978] PowerClearRequest (0x1524e) <0>
+[979] PowerCreateRequest (0x14f72) <0>
+[980] PowerSetRequest (0x151f6) <0>
+[981] PrivCopyFileExW (0x2e870) <0>
+[982] PrivMoveFileIdentityW (0x389e2) <0>
+[983] Process32First (0x23ac6) <0>
+[984] Process32FirstW (0x23ba0) <0>
+[985] Process32Next (0x23c72) <0>
+[986] Process32NextW (0x23d4c) <0>
+[987] ProcessIdToSessionId (0x183c2) <0>
+[988] PssCaptureSnapshot (0xa2df7) ->kernelbase.PssCaptureSnapshot <0>
+[989] PssDuplicateSnapshot (0xa2e15) ->kernelbase.PssDuplicateSnapshot <0>
+[990] PssFreeSnapshot (0xa2e35) ->kernelbase.PssFreeSnapshot <0>
+[991] PssQuerySnapshot (0xa2e50) ->kernelbase.PssQuerySnapshot <0>
+[992] PssWalkMarkerCreate (0xa2e6c) ->kernelbase.PssWalkMarkerCreate <0>
+[993] PssWalkMarkerFree (0xa2e8b) ->kernelbase.PssWalkMarkerFree <0>
+[994] PssWalkMarkerGetPosition (0xa2ea8) ->kernelbase.PssWalkMarkerGetPosition <0>
+[995] PssWalkMarkerSeekToBeginning (0xa2ecc) ->kernelbase.PssWalkMarkerSeekToBeginning <0>
+[996] PssWalkMarkerSetPosition (0xa2ef4) ->kernelbase.PssWalkMarkerSetPosition <0>
+[997] PssWalkSnapshot (0xa2f18) ->kernelbase.PssWalkSnapshot <0>
+[998] PulseEvent (0x20186) <0>
+[999] PurgeComm (0x413fa) <0>
+[1000] QueryActCtxSettingsW (0x40782) <0>
+[1001] QueryActCtxW (0x1a38) <0>
+[1002] QueryDepthSList (0xa2f33) ->ntdll.RtlQueryDepthSList <0>
+[1003] QueryDosDeviceA (0x65c6) <0>
+[1004] QueryDosDeviceW (0x679a) <0>
+[1005] QueryFullProcessImageNameA (0x5eb9e) <0>
+[1006] QueryFullProcessImageNameW (0x5ea34) <0>
+[1007] QueryIdleProcessorCycleTime (0x4cea) <0>
+[1008] QueryIdleProcessorCycleTimeEx (0x4d2c) <0>
+[1009] GetProcessorSystemCycleTime (0x4d78) <0>
+[1010] QueryInformationJobObject (0xd002) <0>
+[1011] QueryMemoryResourceNotification (0x1f126) <0>
+[1012] QueryPerformanceCounter (0x14ad8) <0>
+[1013] QueryPerformanceFrequency (0x14b4c) <0>
+[1014] QueryProcessAffinityUpdateMode (0x17026) <0>
+[1015] QueryProcessCycleTime (0x4c9a) <0>
+[1016] QueryThreadCycleTime (0x4c4c) <0>
+[1017] QueryThreadpoolStackInformation (0xa2f4c) ->kernelbase.QueryThreadpoolStackInformation <0>
+[1018] QueryUmsThreadInformation (0x28554) <0>
+[1019] QueryUnbiasedInterruptTime (0x228c6) <0>
+[1020] QueryUnbiasedInterruptTimePrecise (0x22b2c) <0>
+[1021] QueueUserAPC (0x27d9a) <0>
+[1022] QueueUserWorkItem (0x2800a) <0>
+[1023] RaiseException (0x5a014) <0>
+[1024] RaiseFailFastException (0xa2f77) ->kernelbase.RaiseFailFastException <0>
+[1025] ReOpenFile (0x2f586) <0>
+[1026] ReadConsoleA (0xa2f99) ->kernelbase.ReadConsoleA <0>
+[1027] ReadConsoleInputA (0xa2fb1) ->kernelbase.ReadConsoleInputA <0>
+[1028] ReadConsoleInputExA (0xa2fce) ->kernelbase.ReadConsoleInputExA <0>
+[1029] ReadConsoleInputExW (0xa2fed) ->kernelbase.ReadConsoleInputExW <0>
+[1030] ReadConsoleInputW (0xa300c) ->kernelbase.ReadConsoleInputW <0>
+[1031] ReadConsoleOutputA (0xa3029) ->kernelbase.ReadConsoleOutputA <0>
+[1032] ReadConsoleOutputAttribute (0xa3047) ->kernelbase.ReadConsoleOutputAttribute <0>
+[1033] ReadConsoleOutputCharacterA (0xa306d) ->kernelbase.ReadConsoleOutputCharacterA <0>
+[1034] ReadConsoleOutputCharacterW (0xa3094) ->kernelbase.ReadConsoleOutputCharacterW <0>
+[1035] ReadConsoleOutputW (0xa30bb) ->kernelbase.ReadConsoleOutputW <0>
+[1036] ReadConsoleW (0xa30d9) ->kernelbase.ReadConsoleW <0>
+[1037] ReadDirectoryChangesW (0x2dda8) <0>
+[1038] ReadFile (0x3d4ee) <0>
+[1039] ReadFileEx (0x3d714) <0>
+[1040] ReadFileScatter (0x3d788) <0>
+[1041] ReadProcessMemory (0x17cf6) <0>
+[1042] RegCloseKey (0xa3111) ->kernelbase.RegCloseKey <0>
+[1043] RegCopyTreeW (0xa3128) ->kernelbase.RegCopyTreeW <0>
+[1044] RegCreateKeyExA (0xa3140) ->kernelbase.RegCreateKeyExA <0>
+[1045] RegCreateKeyExW (0xa315b) ->kernelbase.RegCreateKeyExW <0>
+[1046] RegDeleteKeyExA (0xa3176) ->kernelbase.RegDeleteKeyExA <0>
+[1047] RegDeleteKeyExW (0xa3191) ->kernelbase.RegDeleteKeyExW <0>
+[1048] RegDeleteTreeA (0xa31ac) ->kernelbase.RegDeleteTreeA <0>
+[1049] RegDeleteTreeW (0xa31c6) ->kernelbase.RegDeleteTreeW <0>
+[1050] RegDeleteValueA (0xa31e0) ->kernelbase.RegDeleteValueA <0>
+[1051] RegDeleteValueW (0xa31fb) ->kernelbase.RegDeleteValueW <0>
+[1052] RegDisablePredefinedCacheEx (0xa3216) ->advapi32.RegDisablePredefinedCacheEx <0>
+[1053] RegEnumKeyExA (0xa323b) ->kernelbase.RegEnumKeyExA <0>
+[1054] RegEnumKeyExW (0xa3254) ->kernelbase.RegEnumKeyExW <0>
+[1055] RegEnumValueA (0xa326d) ->kernelbase.RegEnumValueA <0>
+[1056] RegEnumValueW (0xa3286) ->kernelbase.RegEnumValueW <0>
+[1057] RegFlushKey (0xa329f) ->kernelbase.RegFlushKey <0>
+[1058] RegGetKeySecurity (0xa32b6) ->kernelbase.RegGetKeySecurity <0>
+[1059] RegGetValueA (0xa32d3) ->kernelbase.RegGetValueA <0>
+[1060] RegGetValueW (0xa32eb) ->kernelbase.RegGetValueW <0>
+[1061] RegLoadKeyA (0xa3303) ->kernelbase.RegLoadKeyA <0>
+[1062] RegLoadKeyW (0xa331a) ->kernelbase.RegLoadKeyW <0>
+[1063] RegLoadMUIStringA (0xa3331) ->kernelbase.RegLoadMUIStringA <0>
+[1064] RegLoadMUIStringW (0xa334e) ->kernelbase.RegLoadMUIStringW <0>
+[1065] RegNotifyChangeKeyValue (0xa336b) ->kernelbase.RegNotifyChangeKeyValue <0>
+[1066] RegOpenCurrentUser (0xa338e) ->advapi32.RegOpenCurrentUser <0>
+[1067] RegOpenKeyExA (0xa33aa) ->kernelbase.RegOpenKeyExA <0>
+[1068] RegOpenKeyExW (0xa33c3) ->kernelbase.RegOpenKeyExW <0>
+[1069] RegOpenUserClassesRoot (0xa33dc) ->kernelbase.RegOpenUserClassesRoot <0>
+[1070] RegQueryInfoKeyA (0xa33fe) ->kernelbase.RegQueryInfoKeyA <0>
+[1071] RegQueryInfoKeyW (0xa341a) ->kernelbase.RegQueryInfoKeyW <0>
+[1072] RegQueryValueExA (0xa3436) ->kernelbase.RegQueryValueExA <0>
+[1073] RegQueryValueExW (0xa3452) ->kernelbase.RegQueryValueExW <0>
+[1074] RegRestoreKeyA (0xa346e) ->kernelbase.RegRestoreKeyA <0>
+[1075] RegRestoreKeyW (0xa3488) ->kernelbase.RegRestoreKeyW <0>
+[1076] RegSaveKeyExA (0xa34a2) ->kernelbase.RegSaveKeyExA <0>
+[1077] RegSaveKeyExW (0xa34bb) ->kernelbase.RegSaveKeyExW <0>
+[1078] RegSetKeySecurity (0xa34d4) ->kernelbase.RegSetKeySecurity <0>
+[1079] RegSetValueExA (0xa34f1) ->kernelbase.RegSetValueExA <0>
+[1080] RegSetValueExW (0xa350b) ->kernelbase.RegSetValueExW <0>
+[1081] RegUnLoadKeyA (0xa3525) ->kernelbase.RegUnLoadKeyA <0>
+[1082] RegUnLoadKeyW (0xa353e) ->kernelbase.RegUnLoadKeyW <0>
+[1083] RegisterApplicationRecoveryCallback (0x5a4b8) <0>
+[1084] RegisterApplicationRestart (0x5a9c4) <0>
+[1085] RegisterConsoleIME (0xa3557) ->kernelbase.RegisterConsoleIME <0>
+[1086] RegisterConsoleOS2 (0xa3575) ->kernelbase.RegisterConsoleOS2 <0>
+[1087] RegisterConsoleVDM (0x2a78e) <0>
+[1088] RegisterWaitForInputIdle (0x1e924) <0>
+[1089] RegisterWaitForSingleObject (0x20398) <0>
+[1090] RegisterWaitForSingleObjectEx (0x203f6) <0>
+[1091] RegisterWowBaseHandlers (0x2a7c8) <0>
+[1092] RegisterWowExec (0x2a83e) <0>
+[1093] ReleaseActCtx (0x18c4) <0>
+[1094] ReleaseMutex (0x1fe84) <0>
+[1095] ReleaseMutexWhenCallbackReturns (0xa3593) ->ntdll.TpCallbackReleaseMutexOnCompletion <0>
+[1096] ReleaseSRWLockExclusive (0xa35bc) ->ntdll.RtlReleaseSRWLockExclusive <0>
+[1097] ReleaseSRWLockShared (0xa35dd) ->ntdll.RtlReleaseSRWLockShared <0>
+[1098] ReleaseSemaphore (0x1fc32) <0>
+[1099] ReleaseSemaphoreWhenCallbackReturns (0xa35fb) ->ntdll.TpCallbackReleaseSemaphoreOnCompletion <0>
+[1100] RemoveDirectoryA (0x31032) <0>
+[1101] RemoveDirectoryTransactedA (0x3e478) <0>
+[1102] RemoveDirectoryTransactedW (0x3e440) <0>
+[1103] RemoveDirectoryW (0x3106e) <0>
+[1104] RemoveDllDirectory (0x5ae96) <0>
+[1105] RemoveLocalAlternateComputerNameA (0x4720) <0>
+[1106] RemoveLocalAlternateComputerNameW (0x479a) <0>
+[1107] RemoveSecureMemoryCacheCallback (0x2b8fe) <0>
+[1108] RemoveVectoredContinueHandler (0xa3628) ->ntdll.RtlRemoveVectoredContinueHandler <0>
+[1109] RemoveVectoredExceptionHandler (0xa364f) ->ntdll.RtlRemoveVectoredExceptionHandler <0>
+[1110] ReplaceFile (0x38716) <0>
+[1111] ReplaceFileA (0x390c0) <0>
+[1112] ReplaceFileW (0x38716) <0>
+[1113] ReplacePartitionUnit (0x1f05e) <0>
+[1114] RequestDeviceWakeup (0x14e3e) <0>
+[1115] RequestWakeupLatency (0x14e7c) <0>
+[1116] ResolveDelayLoadedAPI (0xa3696) ->ntdll.LdrResolveDelayLoadedAPI <0>
+[1117] ResolveDelayLoadsFromDll (0xa36b5) ->ntdll.LdrResolveDelayLoadsFromDll <0>
+[1118] ResetEvent (0x201c6) <0>
+[1119] ResetWriteWatch (0x2b70e) <0>
+[1120] ResizePseudoConsole (0xa3677) ->kernelbase.ResizePseudoConsole <0>
+[1121] ResolveLocaleName (0xa36d7) ->kernelbase.ResolveLocaleName <0>
+[1122] RestoreLastError (0xa36f4) ->ntdll.RtlRestoreLastWin32Error <0>
+[1123] ResumeThread (0x27750) <0>
+[1124] RtlAddFunctionTable (0xa3713) ->ntdll.RtlAddFunctionTable <0>
+[1125] RtlCaptureContext (0xa372d) ->ntdll.RtlCaptureContext <0>
+[1126] RtlCaptureStackBackTrace (0xa3745) ->ntdll.RtlCaptureStackBackTrace <0>
+[1127] RtlCompareMemory (0xa3764) ->ntdll.RtlCompareMemory <0>
+[1128] RtlCopyMemory (0xa377b) ->ntdll.memcpy <0>
+[1129] RtlDeleteFunctionTable (0xa3788) ->ntdll.RtlDeleteFunctionTable <0>
+[1130] RtlFillMemory (0xa37a5) ->ntdll.RtlFillMemory <0>
+[1131] RtlInstallFunctionTableCallback (0xa37b9) ->ntdll.RtlInstallFunctionTableCallback <0>
+[1132] RtlLookupFunctionEntry (0xa37df) ->ntdll.RtlLookupFunctionEntry <0>
+[1133] RtlMoveMemory (0xa37fc) ->ntdll.RtlMoveMemory <0>
+[1134] RtlPcToFileHeader (0xa3810) ->ntdll.RtlPcToFileHeader <0>
+[1135] RtlRaiseException (0xa3828) ->ntdll.RtlRaiseException <0>
+[1136] RtlRestoreContext (0xa3840) ->ntdll.RtlRestoreContext <0>
+[1137] RtlUnwind (0xa3858) ->ntdll.RtlUnwind <0>
+[1138] RtlUnwindEx (0xa3868) ->ntdll.RtlUnwindEx <0>
+[1139] RtlVirtualUnwind (0xa387a) ->ntdll.RtlVirtualUnwind <0>
+[1140] RtlZeroMemory (0xa3891) ->ntdll.RtlZeroMemory <0>
+[1141] ScrollConsoleScreenBufferA (0xa38a5) ->kernelbase.ScrollConsoleScreenBufferA <0>
+[1142] ScrollConsoleScreenBufferW (0xa38cb) ->kernelbase.ScrollConsoleScreenBufferW <0>
+[1143] SearchPathA (0x12ba4) <0>
+[1144] SearchPathW (0x12e5a) <0>
+[1145] SetSearchPathMode (0x130be) <0>
+[1146] SetCalendarInfoA (0x57546) <0>
+[1147] SetCalendarInfoW (0x565aa) <0>
+[1148] SetClientTimeZoneInformation (0x22850) <0>
+[1149] SetComPlusPackageInstallStatus (0x29be) <0>
+[1150] SetCommBreak (0x4129c) <0>
+[1151] SetCommConfig (0x42328) <0>
+[1152] SetCommMask (0x41644) <0>
+[1153] SetCommState (0x416a2) <0>
+[1154] SetCommTimeouts (0x41fa8) <0>
+[1155] SetComputerNameA (0x3dee) <0>
+[1156] SetComputerNameExA (0x3e0c) <0>
+[1157] SetComputerNameExW (0x3e68) <0>
+[1158] SetComputerNameW (0x3e4a) <0>
+[1159] SetConsoleActiveScreenBuffer (0xa3912) ->kernelbase.SetConsoleActiveScreenBuffer <0>
+[1160] SetConsoleCP (0xa393a) ->kernelbase.SetConsoleCP <0>
+[1161] SetConsoleCtrlHandler (0xa3952) ->kernelbase.SetConsoleCtrlHandler <0>
+[1162] SetConsoleCursor (0xa3973) ->kernelbase.SetConsoleCursor <0>
+[1163] SetConsoleCursorInfo (0xa398f) ->kernelbase.SetConsoleCursorInfo <0>
+[1164] SetConsoleCursorMode (0xa39af) ->kernelbase.SetConsoleCursorMode <0>
+[1165] SetConsoleCursorPosition (0xa39cf) ->kernelbase.SetConsoleCursorPosition <0>
+[1166] SetConsoleDisplayMode (0xa39f3) ->kernelbase.SetConsoleDisplayMode <0>
+[1167] SetConsoleFont (0xa3a14) ->kernelbase.SetConsoleFont <0>
+[1168] SetConsoleHardwareState (0xa3a2e) ->kernelbase.SetConsoleHardwareState <0>
+[1169] SetConsoleHistoryInfo (0xa3a51) ->kernelbase.SetConsoleHistoryInfo <0>
+[1170] SetConsoleIcon (0xa3a72) ->kernelbase.SetConsoleIcon <0>
+[1171] SetConsoleInputExeNameA (0xa3a8c) ->kernelbase.SetConsoleInputExeNameA <0>
+[1172] SetConsoleInputExeNameW (0xa3aaf) ->kernelbase.SetConsoleInputExeNameW <0>
+[1173] SetConsoleKeyShortcuts (0xa3ad2) ->kernelbase.SetConsoleKeyShortcuts <0>
+[1174] SetConsoleLocalEUDC (0xa3af4) ->kernelbase.SetConsoleLocalEUDC <0>
+[1175] SetConsoleMaximumWindowSize (0xa3b13) ->kernelbase.SetConsoleMaximumWindowSize <0>
+[1176] SetConsoleMenuClose (0xa3b3a) ->kernelbase.SetConsoleMenuClose <0>
+[1177] SetConsoleMode (0xa3b59) ->kernelbase.SetConsoleMode <0>
+[1178] SetConsoleNlsMode (0xa3b73) ->kernelbase.SetConsoleNlsMode <0>
+[1179] SetConsoleNumberOfCommandsA (0xa3b90) ->kernelbase.SetConsoleNumberOfCommandsA <0>
+[1180] SetConsoleNumberOfCommandsW (0xa3bb7) ->kernelbase.SetConsoleNumberOfCommandsW <0>
+[1181] SetConsoleOS2OemFormat (0xa3bde) ->kernelbase.SetConsoleOS2OemFormat <0>
+[1182] SetConsoleOutputCP (0xa3c00) ->kernelbase.SetConsoleOutputCP <0>
+[1183] SetConsolePalette (0xa3c1e) ->kernelbase.SetConsolePalette <0>
+[1184] SetConsoleScreenBufferInfoEx (0xa3c3b) ->kernelbase.SetConsoleScreenBufferInfoEx <0>
+[1185] SetConsoleScreenBufferSize (0xa3c63) ->kernelbase.SetConsoleScreenBufferSize <0>
+[1186] SetConsoleTextAttribute (0xa3c89) ->kernelbase.SetConsoleTextAttribute <0>
+[1187] SetConsoleTitleA (0xa3cac) ->kernelbase.SetConsoleTitleA <0>
+[1188] SetConsoleTitleW (0xa3cc8) ->kernelbase.SetConsoleTitleW <0>
+[1189] SetConsoleWindowInfo (0xa3ce4) ->kernelbase.SetConsoleWindowInfo <0>
+[1190] SetCriticalSectionSpinCount (0xa3d04) ->ntdll.RtlSetCriticalSectionSpinCount <0>
+[1191] SetCurrentConsoleFontEx (0xa3d29) ->kernelbase.SetCurrentConsoleFontEx <0>
+[1192] SetCurrentDirectoryA (0x14372) <0>
+[1193] SetCurrentDirectoryW (0x1445a) <0>
+[1194] SetDefaultCommConfigA (0x4241a) <0>
+[1195] SetDefaultCommConfigW (0x4237a) <0>
+[1196] SetDefaultDllDirectories (0x5e054) <0>
+[1197] SetDllDirectoryA (0x12714) <0>
+[1198] SetDllDirectoryW (0x1269e) <0>
+[1199] SetDynamicTimeZoneInformation (0x5b59a) <0>
+[1200] SetEndOfFile (0x32ec6) <0>
+[1201] SetEnvironmentStringsA (0x85a2) <0>
+[1202] SetEnvironmentStringsW (0x866e) <0>
+[1203] SetEnvironmentVariableA (0x7ece) <0>
+[1204] SetEnvironmentVariableW (0x7f94) <0>
+[1205] SetErrorMode (0x935c) <0>
+[1206] SetEvent (0x20206) <0>
+[1207] SetEventWhenCallbackReturns (0xa3d4c) ->ntdll.TpCallbackSetEventOnCompletion <0>
+[1208] SetFileApisToANSI (0x2656c) <0>
+[1209] SetFileApisToOEM (0x26504) <0>
+[1210] SetFileAttributesA (0x32b9e) <0>
+[1211] SetFileAttributesTransactedA (0x3e4ec) <0>
+[1212] SetFileAttributesTransactedW (0x3e4b0) <0>
+[1213] SetFileAttributesW (0x32bdc) <0>
+[1214] SetFileBandwidthReservation (0x5f348) <0>
+[1215] SetFileCompletionNotificationModes (0x36228) <0>
+[1216] SetFileInformationByHandle (0x5e094) <0>
+[1217] SetFileIoOverlappedRange (0x36298) <0>
+[1218] SetFilePointer (0x32220) <0>
+[1219] SetFilePointerEx (0x323dc) <0>
+[1220] SetFileShortNameA (0x33ca4) <0>
+[1221] SetFileShortNameW (0x33bd0) <0>
+[1222] SetFileTime (0x32e2c) <0>
+[1223] SetFileValidData (0x32f6c) <0>
+[1224] SetFirmwareEnvironmentVariableA (0x21d1e) <0>
+[1225] SetFirmwareEnvironmentVariableExA (0x5bdbe) <0>
+[1226] SetFirmwareEnvironmentVariableExW (0x5bd12) <0>
+[1227] SetFirmwareEnvironmentVariableW (0x21544) <0>
+[1228] SetHandleCount (0xaa68) <0>
+[1229] SetHandleInformation (0xa904) <0>
+[1230] SetInformationJobObject (0xd11e) <0>
+[1231] SetLastConsoleEventActive (0xa3d71) ->kernelbase.SetLastConsoleEventActive <0>
+[1232] SetLastError (0xa3d96) ->ntdll.RtlSetLastWin32Error <0>
+[1233] SetLocalPrimaryComputerNameA (0x4814) <0>
+[1234] SetLocalPrimaryComputerNameW (0x488c) <0>
+[1235] SetLocalTime (0x2235c) <0>
+[1236] SetLocaleInfoA (0x4fe34) <0>
+[1237] SetLocaleInfoW (0xa3db1) ->kernelbase.SetLocaleInfoW <0>
+[1238] SetMailslotInfo (0x36ebc) <0>
+[1239] SetMessageWaitingIndicator (0x14f10) <0>
+[1240] SetNamedPipeAttribute (0x3d356) <0>
+[1241] SetNamedPipeHandleState (0x3c328) <0>
+[1242] SetPriorityClass (0x17954) <0>
+[1243] SetProcessAffinityMask (0x16f5e) <0>
+[1244] SetProcessAffinityUpdateMode (0x16fa4) <0>
+[1245] SetProcessDEPPolicy (0x5acd0) <0>
+[1246] SetProcessDefaultCpuSets (0xa3dcb) ->kernelbase.SetProcessDefaultCpuSets <0>
+[1247] SetProcessInformation (0x5dafe) <0>
+[1248] SetProcessMitigationPolicy (0x5deae) <0>
+[1249] SetProcessValidCallTargets (0x5e2cc) <0>
+[1250] SetProcessPreferredUILanguages (0xa3def) ->kernelbase.SetProcessPreferredUILanguages <0>
+[1251] SetProcessPriorityBoost (0x17dee) <0>
+[1252] SetProcessShutdownParameters (0x170e4) <0>
+[1253] SetProcessWorkingSetSize (0x172ae) <0>
+[1254] SetProcessWorkingSetSizeEx (0x171d0) <0>
+[1255] SetStdHandle (0xa3e19) ->kernelbase.SetStdHandle <0>
+[1256] SetStdHandleEx (0xa3e31) ->kernelbase.SetStdHandleEx <0>
+[1257] SetSystemFileCacheSize (0x21a98) <0>
+[1258] SetSystemPowerState (0x14d76) <0>
+[1259] SetSystemTime (0x2247c) <0>
+[1260] SetSystemTimeAdjustment (0x22608) <0>
+[1261] SetTapeParameters (0x3db66) <0>
+[1262] SetTapePosition (0x3dbd0) <0>
+[1263] SetTermsrvAppInstallMode (0x2ac2) <0>
+[1264] SetThreadAffinityMask (0x278e4) <0>
+[1265] SetThreadGroupAffinity (0x5e978) <0>
+[1266] SetThreadContext (0x276be) <0>
+[1267] SetThreadErrorMode (0xa3e4b) ->kernelbase.SetThreadErrorMode <0>
+[1268] SetThreadExecutionState (0x14f32) <0>
+[1269] SetThreadIdealProcessor (0x27af6) <0>
+[1270] GetThreadIdealProcessorEx (0x27b3c) <0>
+[1271] SetThreadIdealProcessorEx (0x27b8c) <0>
+[1272] SetThreadInformation (0xa3e69) ->kernelbase.SetThreadInformation <0>
+[1273] SetThreadLocale (0x4ff8a) <0>
+[1274] SetThreadPreferredUILanguages (0xa3e89) ->kernelbase.SetThreadPreferredUILanguages <0>
+[1275] SetThreadPriority (0x2795c) <0>
+[1276] SetThreadPriorityBoost (0x27a84) <0>
+[1277] SetThreadSelectedCpuSets (0xa3eb2) ->kernelbase.SetThreadSelectedCpuSets <0>
+[1278] SetThreadStackGuarantee (0x27e6a) <0>
+[1279] SetThreadToken (0xa3ed6) ->kernelbase.SetThreadToken <0>
+[1280] SetThreadUILanguage (0x27c8a) <0>
+[1281] SetThreadpoolStackInformation (0xa3ef0) ->kernelbase.SetThreadpoolStackInformation <0>
+[1282] SetThreadpoolThreadMaximum (0xa3f19) ->ntdll.TpSetPoolMaxThreads <0>
+[1283] SetThreadpoolThreadMinimum (0xa3f33) ->ntdll.TpSetPoolMinThreads <0>
+[1284] SetThreadpoolTimer (0xa3f4d) ->ntdll.TpSetTimer <0>
+[1285] SetThreadpoolTimerEx (0xa3f5e) ->ntdll.TpSetTimerEx <0>
+[1286] SetThreadpoolWait (0xa3f71) ->ntdll.TpSetWait <0>
+[1287] SetThreadpoolWaitEx (0xa3f81) ->ntdll.TpSetWaitEx <0>
+[1288] SetTimeZoneInformation (0x4b3ee) <0>
+[1289] SetTimerQueueTimer (0x23100) <0>
+[1290] SetUmsThreadInformation (0x2857c) <0>
+[1291] SetUnhandledExceptionFilter (0x93ba) <0>
+[1292] SetUserGeoID (0xa3f93) ->kernelbase.SetUserGeoID <0>
+[1293] SetUserGeoName (0xa3fab) ->kernelbase.SetUserGeoName <0>
+[1294] SetVDMCurrentDirectories (0x2a8b4) <0>
+[1295] SetVolumeLabelA (0x3ed5c) <0>
+[1296] SetVolumeLabelW (0x3ede0) <0>
+[1297] SetVolumeMountPointA (0x3a7cc) <0>
+[1298] SetVolumeMountPointW (0x3a054) <0>
+[1299] SetWaitableTimer (0x1f8c8) <0>
+[1300] SetWaitableTimerEx (0x5b81c) <0>
+[1301] SetupComm (0x415a8) <0>
+[1302] ShowConsoleCursor (0xa3fc5) ->kernelbase.ShowConsoleCursor <0>
+[1303] SignalObjectAndWait (0x1f594) <0>
+[1304] SizeofResource (0x48f10) <0>
+[1305] Sleep (0x202ba) <0>
+[1306] SleepConditionVariableCS (0x5e3e8) <0>
+[1307] SleepConditionVariableSRW (0x5e4b8) <0>
+[1308] SleepEx (0x202d8) <0>
+[1309] StartThreadpoolIo (0xa3fe2) ->ntdll.TpStartAsyncIoOperation <0>
+[1310] SubmitThreadpoolWork (0xa4000) ->ntdll.TpPostWork <0>
+[1311] SuspendThread (0x27864) <0>
+[1312] SwitchToFiber (0x5a2dc) <0>
+[1313] SwitchToThread (0x275ce) <0>
+[1314] SystemTimeToFileTime (0x21fe4) <0>
+[1315] SystemTimeToTzSpecificLocalTime (0x4b5d6) <0>
+[1316] SystemTimeToTzSpecificLocalTimeEx (0x4b7be) <0>
+[1317] TerminateJobObject (0xd29a) <0>
+[1318] TerminateProcess (0x176e0) <0>
+[1319] TerminateThread (0x27790) <0>
+[1320] TermsrvAppInstallMode (0x2c14) <0>
+[1321] Thread32First (0x23e34) <0>
+[1322] Thread32Next (0x23f02) <0>
+[1323] TlsAlloc (0x28050) <0>
+[1324] TlsFree (0x28178) <0>
+[1325] TlsGetValue (0x28278) <0>
+[1326] TlsSetValue (0x28310) <0>
+[1327] Toolhelp32ReadProcessMemory (0x23fec) <0>
+[1328] TransactNamedPipe (0x3c55a) <0>
+[1329] TransmitCommChar (0x41ece) <0>
+[1330] TryAcquireSRWLockExclusive (0xa4011) ->ntdll.RtlTryAcquireSRWLockExclusive <0>
+[1331] TryAcquireSRWLockShared (0xa4035) ->ntdll.RtlTryAcquireSRWLockShared <0>
+[1332] TryEnterCriticalSection (0xa4056) ->ntdll.RtlTryEnterCriticalSection <0>
+[1333] TrySubmitThreadpoolCallback (0x5e9e4) <0>
+[1334] TzSpecificLocalTimeToSystemTime (0x4b712) <0>
+[1335] TzSpecificLocalTimeToSystemTimeEx (0x4b9cc) <0>
+[1336] UmsThreadYield (0x285a2) <0>
+[1337] UTRegister (0xec2c) <0>
+[1338] UTUnRegister (0xecae) <0>
+[1339] UnhandledExceptionFilter (0x890a) <0>
+[1340] UnlockFile (0x36a1a) <0>
+[1341] UnlockFileEx (0x36ab2) <0>
+[1342] UnmapViewOfFile (0x334ce) <0>
+[1343] UnmapViewOfFileEx (0x3355c) <0>
+[1344] UnregisterApplicationRecoveryCallback (0x5a650) <0>
+[1345] UnregisterApplicationRestart (0x5ab0a) <0>
+[1346] UnregisterConsoleIME (0xa4077) ->kernelbase.UnregisterConsoleIME <0>
+[1347] UnregisterWait (0x20452) <0>
+[1348] UnregisterWaitEx (0x204b4) <0>
+[1349] UpdateCalendarDayOfWeek (0x4c3a0) <0>
+[1350] UpdateProcThreadAttribute (0x5d48c) <0>
+[1351] UpdateResourceA (0x49dbe) <0>
+[1352] UpdateResourceW (0x49ac2) <0>
+[1353] VDMConsoleOperation (0x2a954) <0>
+[1354] VDMOperationStarted (0x2a9cc) <0>
+[1355] VerLanguageNameA (0x5029e) <0>
+[1356] VerLanguageNameW (0x502c8) <0>
+[1357] VerSetConditionMask (0xa4097) ->ntdll.VerSetConditionMask <0>
+[1358] VerifyConsoleIoHandle (0xa40b1) ->kernelbase.VerifyConsoleIoHandle <0>
+[1359] VerifyScripts (0xa40d2) ->kernelbase.VerifyScripts <0>
+[1360] VerifyVersionInfoA (0x2b0e8) <0>
+[1361] VerifyVersionInfoW (0x2ac44) <0>
+[1362] VirtualAlloc (0x2b310) <0>
+[1363] VirtualAllocEx (0x2b160) <0>
+[1364] VirtualAllocExNuma (0x2b29e) <0>
+[1365] VirtualFree (0x2b49e) <0>
+[1366] VirtualFreeEx (0x2b340) <0>
+[1367] VirtualLock (0x2b5a4) <0>
+[1368] VirtualProtect (0x2b4ca) <0>
+[1369] VirtualProtectEx (0x2b4fa) <0>
+[1370] VirtualQuery (0x2b5f2) <0>
+[1371] VirtualQueryEx (0x2b618) <0>
+[1372] VirtualUnlock (0x2b666) <0>
+[1373] WTSGetActiveConsoleSessionId (0x1f226) <0>
+[1374] WaitCommEvent (0x42074) <0>
+[1375] WaitForDebugEvent (0x5470) <0>
+[1376] WaitForDebugEventEx (0x5614) <0>
+[1377] WaitForMultipleObjects (0x1f3c2) <0>
+[1378] WaitForMultipleObjectsEx (0x1f3ec) <0>
+[1379] WaitForSingleObject (0x1f2da) <0>
+[1380] WaitForSingleObjectEx (0x1f2fc) <0>
+[1381] WaitForThreadpoolIoCallbacks (0xa40eb) ->ntdll.TpWaitForIoCompletion <0>
+[1382] WaitForThreadpoolTimerCallbacks (0xa4107) ->ntdll.TpWaitForTimer <0>
+[1383] WaitForThreadpoolWaitCallbacks (0xa411c) ->ntdll.TpWaitForWait <0>
+[1384] WaitForThreadpoolWorkCallbacks (0xa4130) ->ntdll.TpWaitForWork <0>
+[1385] WaitNamedPipeA (0x3bc44) <0>
+[1386] WaitNamedPipeW (0x3bc88) <0>
+[1387] WakeAllConditionVariable (0xa4144) ->ntdll.RtlWakeAllConditionVariable <0>
+[1388] WakeConditionVariable (0xa4166) ->ntdll.RtlWakeConditionVariable <0>
+[1389] WerGetFlags (0xa4185) ->kernelbase.WerGetFlags <0>
+[1390] WerRegisterFile (0xa419c) ->kernelbase.WerRegisterFile <0>
+[1391] WerRegisterMemoryBlock (0xa41b7) ->kernelbase.WerRegisterMemoryBlock <0>
+[1392] WerRegisterRuntimeExceptionModule (0xa41d9) ->kernelbase.WerRegisterRuntimeExceptionModule <0>
+[1393] WerSetFlags (0xa4206) ->kernelbase.WerSetFlags <0>
+[1394] WerUnregisterFile (0xa421d) ->kernelbase.WerUnregisterFile <0>
+[1395] WerUnregisterMemoryBlock (0xa423a) ->kernelbase.WerUnregisterMemoryBlock <0>
+[1396] WerUnregisterRuntimeExceptionModule (0xa425e) ->kernelbase.WerUnregisterRuntimeExceptionModule <0>
+[1397] WerpCleanupMessageMapping (0xe768c) <0>
+[1398] WerpInitiateRemoteRecovery (0xe76f6) <0>
+[1399] WerpNotifyLoadStringResource (0xe7760) <0>
+[1400] WerpNotifyLoadStringResourceEx (0xe77ca) <0>
+[1401] WerpNotifyUseStringResource (0xe7834) <0>
+[1402] WerpStringLookup (0xe789e) <0>
+[1403] WideCharToMultiByte (0xa428d) ->kernelbase.WideCharToMultiByte <0>
+[1404] WinExec (0x1edf2) <0>
+[1405] Wow64DisableWow64FsRedirection (0x26484) <0>
+[1406] Wow64EnableWow64FsRedirection (0x26440) <0>
+[1407] Wow64GetThreadContext (0xa42ac) ->kernelbase.Wow64GetThreadContext <0>
+[1408] Wow64RevertWow64FsRedirection (0x264c4) <0>
+[1409] Wow64SetThreadContext (0xa42cd) ->kernelbase.Wow64SetThreadContext <0>
+[1410] Wow64SuspendThread (0x278a4) <0>
+[1411] WriteConsoleA (0xa42ee) ->kernelbase.WriteConsoleA <0>
+[1412] WriteConsoleInputA (0xa4307) ->kernelbase.WriteConsoleInputA <0>
+[1413] WriteConsoleInputVDMA (0xa4325) ->kernelbase.WriteConsoleInputVDMA <0>
+[1414] WriteConsoleInputVDMW (0xa4346) ->kernelbase.WriteConsoleInputVDMW <0>
+[1415] WriteConsoleInputW (0xa4367) ->kernelbase.WriteConsoleInputW <0>
+[1416] WriteConsoleOutputA (0xa4385) ->kernelbase.WriteConsoleOutputA <0>
+[1417] WriteConsoleOutputAttribute (0xa43a4) ->kernelbase.WriteConsoleOutputAttribute <0>
+[1418] WriteConsoleOutputCharacterA (0xa43cb) ->kernelbase.WriteConsoleOutputCharacterA <0>
+[1419] WriteConsoleOutputCharacterW (0xa43f3) ->kernelbase.WriteConsoleOutputCharacterW <0>
+[1420] WriteConsoleOutputW (0xa441b) ->kernelbase.WriteConsoleOutputW <0>
+[1421] WriteConsoleW (0xa443a) ->kernelbase.WriteConsoleW <0>
+[1422] WriteFile (0x3d3ac) <0>
+[1423] WriteFileEx (0x3d6a0) <0>
+[1424] WriteFileGather (0x3d828) <0>
+[1425] WritePrivateProfileSectionA (0x4630a) <0>
+[1426] WritePrivateProfileSectionW (0x45f6a) <0>
+[1427] WritePrivateProfileStringA (0x45380) <0>
+[1428] WritePrivateProfileStringW (0x45468) <0>
+[1429] WritePrivateProfileStructA (0x46c68) <0>
+[1430] WritePrivateProfileStructW (0x46ac6) <0>
+[1431] WriteProcessMemory (0x18166) <0>
+[1432] WriteProfileSectionA (0x46414) <0>
+[1433] WriteProfileSectionW (0x4643c) <0>
+[1434] WriteProfileStringA (0x45354) <0>
+[1435] WriteProfileStringW (0x4543c) <0>
+[1436] WriteTapemark (0x3dc1c) <0>
+[1437] ZombifyActCtx (0x18e0) <0>
+[1438] __C_specific_handler (0xa4453) ->ntdll.__C_specific_handler <0>
+[1439] _hread (0x36688) <0>
+[1440] _hwrite (0x366de) <0>
+[1441] _lclose (0x3687e) <0>
+[1442] _lcreat (0x3682a) <0>
+[1443] _llseek (0x368a8) <0>
+[1444] _local_unwind (0xa446e) ->ntdll._local_unwind <0>
+[1445] _lopen (0x36740) <0>
+[1446] _lread (0x36688) <0>
+[1447] _lwrite (0x366de) <0>
+[1448] lstrcat (0x57848) <0>
+[1449] lstrcatA (0x57848) <0>
+[1450] lstrcatW (0x57b1e) <0>
+[1451] lstrcmp (0xa4482) ->kernelbase.lstrcmpA <0>
+[1452] lstrcmpA (0xa4496) ->kernelbase.lstrcmpA <0>
+[1453] lstrcmpW (0xa44aa) ->kernelbase.lstrcmpW <0>
+[1454] lstrcmpi (0xa44be) ->kernelbase.lstrcmpiA <0>
+[1455] lstrcmpiA (0xa44d3) ->kernelbase.lstrcmpiA <0>
+[1456] lstrcmpiW (0xa44e8) ->kernelbase.lstrcmpiW <0>
+[1457] lstrcpy (0x577d0) <0>
+[1458] lstrcpyA (0x577d0) <0>
+[1459] lstrcpyW (0x57ac4) <0>
+[1460] lstrcpyn (0x576f8) <0>
+[1461] lstrcpynA (0x576f8) <0>
+[1462] lstrcpynW (0x579ec) <0>
+[1463] lstrlen (0x578a2) <0>
+[1464] lstrlenA (0x578a2) <0>
+[1465] lstrlenW (0x57b78) <0>
+[1466] timeBeginPeriod (0x205e4) <0>
+[1467] timeEndPeriod (0x20630) <0>
+[1468] timeGetDevCaps (0x2056e) <0>
+[1469] timeGetSystemTime (0x2053a) <0>
+[1470] timeGetTime (0x20522) <0>
+[1471] QueryInterruptTime (0x2291c) <0>
+[1472] QueryInterruptTimePrecise (0x22946) <0>
+[1473] GetThreadDescription (0x5e76c) <0>
+[1474] SetThreadDescription (0x5e8ca) <0>
+[1475] AddResourceAttributeAce (0xa104a) ->kernelbase.AddResourceAttributeAce <0>
+[1476] AddScopedPolicyIDAce (0xa106d) ->kernelbase.AddScopedPolicyIDAce <0>
+[1477] AppPolicyGetMediaFoundationCodecLoading (0xa10ee) ->kernelbase.AppPolicyGetMediaFoundationCodecLoading <0>
+[1478] AppPolicyGetProcessTerminationMethod (0xa1121) ->kernelbase.AppPolicyGetProcessTerminationMethod <0>
+[1479] AppPolicyGetShowDeveloperDiagnostic (0xa1151) ->kernelbase.AppPolicyGetShowDeveloperDiagnostic <0>
+[1480] AppPolicyGetThreadInitializationType (0xa1180) ->kernelbase.AppPolicyGetThreadInitializationType <0>
+[1481] AppPolicyGetWindowingModel (0xa11b0) ->kernelbase.AppPolicyGetWindowingModel <0>
+[1482] CheckTokenMembershipEx (0xa12a2) ->kernelbase.CheckTokenMembershipEx <0>
+[1483] CreateFileMappingFromApp (0xa14a5) ->kernelbase.CreateFileMappingFromApp <0>
+[1484] DnsHostnameToComputerNameExW (0xa16a2) ->kernelbase.DnsHostnameToComputerNameExW <0>
+[1485] GetAppContainerAce (0xa1bad) ->kernelbase.GetAppContainerAce <0>
+[1486] MapViewOfFileFromApp (0xa2c3d) ->kernelbase.MapViewOfFileFromApp <0>
+[1487] SetCachedSigningLevel (0xa38f1) ->kernelbase.SetCachedSigningLevel <0>
+[1488] ClosePackageInfo (0xa12e2) ->kernelbase.ClosePackageInfo <0>
+[1489] GetPackageInfo (0xa2570) ->kernelbase.GetPackageInfo <0>
+[1490] OpenPackageInfoByFullName (0xa2ccd) ->kernelbase.OpenPackageInfoByFullName <0>
+[1491] OfferVirtualMemory (0xa2c97) ->kernelbase.OfferVirtualMemory <0>
+[1492] ReclaimVirtualMemory (0xa30f1) ->kernelbase.ReclaimVirtualMemory <0>

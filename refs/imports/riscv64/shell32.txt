@@ -1,0 +1,353 @@
+[2] SHChangeNotifyRegister (0x3e1b4) <0>
+[3] SHDefExtractIconA (0x6a67c) <0>
+[4] SHChangeNotifyDeregister (0x3ea92) <0>
+[6] SHDefExtractIconW (0x6a484) <0>
+[9] PifMgr_OpenProperties (0xd659c) <0>
+[10] PifMgr_GetProperties (0xd6600) <0>
+[11] PifMgr_SetProperties (0xd6666) <0>
+[13] PifMgr_CloseProperties (0xd6732) <0>
+[14] SHStartNetConnectionDialogW (0xd66cc) <0>
+[16] ILFindLastID (0x195084) <0>
+[17] ILRemoveLastID (0x1950f0) <0>
+[18] ILClone (0x195054) <0>
+[19] ILCloneFirst (0x197784) <0>
+[21] ILIsEqual (0x1950cc) <0>
+[22] DAD_DragEnterEx2 (0xd6792) <0>
+[23] ILIsParent (0x1950d8) <0>
+[24] ILFindChild (0x195078) <0>
+[25] ILCombine (0x195060) <0>
+[26] ILLoadFromStream (0x1950e4) <0>
+[27] ILSaveToStream (0x1950fc) <0>
+[28] SHILCreateFromPath (0x197cc4) <0>
+[41] IsLFNDriveA (0x197d0c) <0>
+[42] IsLFNDriveW (0x197d18) <0>
+[43] PathIsExe (0x197d24) <0>
+[47] PathMakeUniqueName (0x197d3c) <0>
+[49] PathQualify (0x197d54) <0>
+[51] PathResolve (0x197d60) <0>
+[59] RestartDialog (0x4395c) <0>
+[62] PickIconDlg (0x42b12) <0>
+[63] GetFileNameFromBrowse (0x149bbc) <0>
+[64] DriveType (0x14da7e) <0>
+[66] IsNetDrive (0xacc42) <0>
+[67] Shell_MergeMenus (0x15330e) <0>
+[68] SHGetSetSettings (0x149d46) <0>
+[71] Shell_GetImageLists (0x69738) <0>
+[72] Shell_GetCachedImageIndex (0x69d3e) <0>
+[73] SHShellFolderView_Message (0x14bbf6) <0>
+[74] SHCreateStdEnumFmtEtc (0x14e8f4) <0>
+[75] PathYetAnotherMakeUniqueName (0x195138) <0>
+[77] SHMapPIDLToSystemImageListIndex (0x69a38) <0>
+[80] SHOpenPropSheetW (0x6da62) <0>
+[81] OpenAs_RunDLL (0xa0fe6) <0>
+[85] OpenRegStream (0x268175) ->shlwapi.SHOpenRegStreamA <0>
+[88] SHDoDragDrop (0x14c006) <0>
+[89] SHCloneSpecialIDList (0x19515c) <0>
+[90] SHFindFiles (0x14e9aa) <0>
+[92] PathGetShortPath (0x197d78) <0>
+[98] SHGetRealIDL (0x81f26) <0>
+[100] SHRestricted (0x1952dc) <0>
+[102] SHCoCreateInstance (0x146b10) <0>
+[103] SignalFileOpen (0x14c10c) <0>
+[119] IsLFNDrive (0x197d90) <0>
+[121] SHFlushClipboard (0x14dbe2) <0>
+[125] OpenAs_RunDLLA (0xa0fe6) <0>
+[129] DAD_AutoScroll (0x14d46e) <0>
+[131] DAD_DragEnterEx (0x14d504) <0>
+[132] DAD_DragLeave (0x14d5c4) <0>
+[133] OpenAs_RunDLLW (0xa0f42) <0>
+[134] DAD_DragMove (0x14d58a) <0>
+[135] PrepareDiscForBurnRunDllW (0x418ce6) <0>
+[136] DAD_SetDragImage (0x14d610) <0>
+[137] DAD_ShowDragImage (0x14d69e) <0>
+[138] SHHelpShortcuts_RunDLL (0x145a42) <0>
+[139] SHHelpShortcuts_RunDLLA (0x145a42) <0>
+[147] SHCLSIDFromString (0x147110) <0>
+[148] SHMapIDListToImageListIndexAsync (0x69b12) <0>
+[149] SHFind_InitMenuPopup (0x15329c) <0>
+[150] SHHelpShortcuts_RunDLLW (0x145ab6) <0>
+[151] SHLoadOLE (0x14da1e) <0>
+[152] ILGetSize (0x1950c0) <0>
+[153] ILGetNext (0x1950b4) <0>
+[154] ILAppendID (0x197d9c) <0>
+[155] ILFree (0x195090) <0>
+[157] ILCreateFromPath (0x197db4) <0>
+[161] SHRunControlPanel (0x14d286) <0>
+[162] SHSimpleIDListFromPath (0x197dcc) <0>
+[164] Win32DeleteFile (0xaaa7e) <0>
+[165] SHCreateDirectory (0xaaaa0) <0>
+[166] CallCPLEntry16 (0x13ce86) <0>
+[167] SHAddFromPropSheetExtArray (0x14e292) <0>
+[168] SHCreatePropSheetExtArray (0x14e3c4) <0>
+[169] SHDestroyPropSheetExtArray (0x14e67e) <0>
+[170] SHReplaceFromPropSheetExtArray (0x14e722) <0>
+[171] PathCleanupSpec (0x197dd8) <0>
+[173] SHValidateUNC (0x14dcc6) <0>
+[174] SHCreateShellFolderViewEx (0xce09e) <0>
+[176] SHSetInstanceExplorer (0x26828b) ->shcore.SetProcessReference <0>
+[178] SHObjectProperties (0x14ec22) <0>
+[179] SHGetNewLinkInfoA (0x14ed3c) <0>
+[180] SHGetNewLinkInfoW (0x14ede8) <0>
+[182] ShellMessageBoxW (0x26831d) ->shlwapi.ShellMessageBoxW <0>
+[183] ShellMessageBoxA (0x268304) ->shlwapi.ShellMessageBoxA <0>
+[189] ILCreateFromPathA (0x197de4) <0>
+[190] ILCreateFromPathW (0x19506c) <0>
+[191] SHUpdateImageA (0x14eb32) <0>
+[192] SHUpdateImageW (0x14ea52) <0>
+[193] SHHandleUpdateImage (0x14eb88) <0>
+[195] SHFree (0x147248) <0>
+[196] SHAlloc (0x1471da) <0>
+[199] AppCompat_RunDLLW (0xd6916) <0>
+[207] AssocCreateForClasses (0x197e14) <0>
+[208] AssocGetDetailsOfPropKey (0x197e20) <0>
+[226] CheckEscapesW (0x15198c) <0>
+[228] CommandLineToArgvW (0x143e4c) <0>
+[229] Control_RunDLL (0x13cca8) <0>
+[238] Control_RunDLLA (0x13cca8) <0>
+[239] PathIsSlowW (0x8003c) <0>
+[240] PathIsSlowA (0x80212) <0>
+[245] SHTestTokenMembership (0x14f0ac) <0>
+[255] Control_RunDLLAsUserW (0xd6978) <0>
+[256] SHCreateShellFolderView (0xc8b72) <0>
+[263] Control_RunDLLW (0x13c512) <0>
+[267] DllCanUnloadNow (0x6f806) <0>
+[268] DllGetClassObject (0x6f826) <0>
+[269] DllGetVersion (0x6f5b2) <0>
+[271] DllInstall (0x6fabc) <0>
+[272] DllRegisterServer (0x6f956) <0>
+[273] DllUnregisterServer (0x6fa6a) <0>
+[274] DoEnvironmentSubstA (0x14dd4a) <0>
+[275] DoEnvironmentSubstW (0x14de56) <0>
+[276] DragAcceptFiles (0x1472b0) <0>
+[277] DragFinish (0x14730c) <0>
+[278] DragQueryFile (0x1473fc) <0>
+[279] DragQueryFileA (0x1473fc) <0>
+[280] DragQueryFileAorW (0xd69da) <0>
+[281] DragQueryFileW (0x14756e) <0>
+[282] DragQueryPoint (0x147372) <0>
+[283] DuplicateIcon (0x1454f8) <0>
+[284] ExtractAssociatedIconA (0x6a01e) <0>
+[285] ExtractAssociatedIconExA (0x6a3a6) <0>
+[286] ExtractAssociatedIconExW (0x6a31e) <0>
+[287] ExtractAssociatedIconW (0x6a130) <0>
+[288] ExtractIconA (0x145594) <0>
+[289] ExtractIconEx (0x69f2e) <0>
+[290] ExtractIconExA (0x69f2e) <0>
+[291] ExtractIconExW (0x69dc8) <0>
+[292] ExtractIconW (0x14568a) <0>
+[293] FindExecutableA (0x9e5d8) <0>
+[294] FindExecutableW (0x9e734) <0>
+[295] FreeIconList (0x146726) <0>
+[296] InitNetworkAddressControl (0x1536e8) <0>
+[297] InternalExtractIconListA (0xd6e7c) <0>
+[298] InternalExtractIconListW (0xd6e1a) <0>
+[299] Options_RunDLL (0x57e8c) <0>
+[300] Options_RunDLLA (0x57f9a) <0>
+[301] Options_RunDLLW (0x57fd4) <0>
+[302] PrintersGetCommand_RunDLL (0xd6354) <0>
+[303] PrintersGetCommand_RunDLLA (0xd63b6) <0>
+[304] PrintersGetCommand_RunDLLW (0xd6418) <0>
+[305] RealShellExecuteA (0xa1bee) <0>
+[306] RealShellExecuteExA (0xa187e) <0>
+[307] RealShellExecuteExW (0xa1a36) <0>
+[308] RealShellExecuteW (0xa1c42) <0>
+[309] RegenerateUserEnvironment (0x6ef4e) <0>
+[310] SHAddDefaultPropertiesByExt (0x83272) <0>
+[311] SHAddToRecentDocs (0x14c16e) <0>
+[312] SHAppBarMessage (0x13a380) <0>
+[313] SHAssocEnumHandlers (0x105384) <0>
+[314] SHAssocEnumHandlersForProtocolByApplication (0x13a98c) <0>
+[315] SHBindToFolderIDListParent (0x197e2c) <0>
+[316] SHBindToFolderIDListParentEx (0x197e38) <0>
+[317] SHBindToObject (0x157244) <0>
+[318] SHBindToParent (0x195150) <0>
+[319] SHBrowseForFolder (0x2ee70) <0>
+[320] SHBrowseForFolderA (0x2ee70) <0>
+[321] SHBrowseForFolderW (0x2efc4) <0>
+[322] SHChangeNotify (0x3ef4e) <0>
+[323] SHChangeNotifyRegisterThread (0xd7080) <0>
+[324] SHChangeNotifySuspendResume (0x3fcfe) <0>
+[325] SHCreateAssociationRegistration (0x13a952) <0>
+[326] SHCreateDataObject (0x361d4) <0>
+[327] SHCreateDefaultContextMenu (0xff566) <0>
+[328] SHCreateDefaultExtractIcon (0x62a22) <0>
+[329] SHCreateDefaultPropertiesOp (0x8361a) <0>
+[330] SHCreateDirectoryExA (0xaad04) <0>
+[331] SHCreateDirectoryExW (0xaaac2) <0>
+[332] SHCreateItemFromIDList (0x195168) <0>
+[333] SHCreateItemFromParsingName (0x195174) <0>
+[334] SHCreateItemFromRelativeName (0x197e44) <0>
+[335] SHCreateItemInKnownFolder (0x197e50) <0>
+[336] SHCreateItemWithParent (0x197e5c) <0>
+[337] SHCreateLocalServerRunDll (0x418d50) <0>
+[338] SHCreateProcessAsUserW (0xd62f6) <0>
+[339] SHCreateQueryCancelAutoPlayMoniker (0x147b4a) <0>
+[340] SHCreateShellItem (0x195180) <0>
+[341] SHCreateShellItemArray (0x19518c) <0>
+[342] SHCreateShellItemArrayFromDataObject (0x195198) <0>
+[343] SHCreateShellItemArrayFromIDLists (0x1951a4) <0>
+[344] SHCreateShellItemArrayFromShellItem (0x197e68) <0>
+[345] SHEmptyRecycleBinA (0x92ff4) <0>
+[346] SHEmptyRecycleBinW (0x93164) <0>
+[347] SHEnableServiceObject (0xd734e) <0>
+[348] SHEnumerateUnreadMailAccountsW (0x812ca) <0>
+[349] SHEvaluateSystemCommandTemplate (0x192a20) <0>
+[350] SHExtractIconsW (0x2681b7) ->user32.PrivateExtractIconsW <0>
+[351] SHFileOperation (0xaae7e) <0>
+[352] SHFileOperationA (0xaae7e) <0>
+[353] SHFileOperationW (0xab11e) <0>
+[354] SHFormatDrive (0x46438) <0>
+[355] SHFreeNameMappings (0xaca16) <0>
+[356] SHGetDataFromIDListA (0x197e74) <0>
+[357] SHGetDataFromIDListW (0x19521c) <0>
+[358] SHGetDesktopFolder (0x195228) <0>
+[359] SHGetDiskFreeSpaceA (0x268204) ->kernel32.GetDiskFreeSpaceExA <0>
+[360] SHGetDiskFreeSpaceExA (0x268221) ->kernel32.GetDiskFreeSpaceExA <0>
+[361] SHGetDiskFreeSpaceExW (0x26823e) ->kernel32.GetDiskFreeSpaceExW <0>
+[362] SHGetDriveMedia (0x831d0) <0>
+[363] SHGetFileInfo (0x14537c) <0>
+[364] SHGetFileInfoA (0x14537c) <0>
+[365] SHGetFileInfoW (0x144450) <0>
+[366] SHGetFolderLocation (0x195234) <0>
+[367] SHGetFolderPathA (0x197e80) <0>
+[368] SHGetFolderPathAndSubDirA (0x197e8c) <0>
+[369] SHGetFolderPathAndSubDirW (0x197e98) <0>
+[370] SHGetFolderPathEx (0x197ea4) <0>
+[371] SHGetFolderPathW (0x195240) <0>
+[372] SHGetIDListFromObject (0x19524c) <0>
+[373] SHGetItemFromDataObject (0x197eb0) <0>
+[374] SHGetItemFromObject (0x195258) <0>
+[375] SHGetIconOverlayIndexA (0x6a76c) <0>
+[376] SHGetIconOverlayIndexW (0x6a7e8) <0>
+[377] SHGetInstanceExplorer (0x26825b) ->shcore.GetProcessReference <0>
+[378] SHGetKnownFolderIDList (0x195264) <0>
+[379] SHGetKnownFolderItem (0x197ebc) <0>
+[380] SHGetKnownFolderPath (0x195270) <0>
+[381] SHGetLocalizedName (0x82fae) <0>
+[382] SHGetMalloc (0x147170) <0>
+[383] SHGetNameFromIDList (0x19527c) <0>
+[384] SHGetNewLinkInfo (0x14ed3c) <0>
+[385] SHGetPathFromIDList (0x195294) <0>
+[386] SHGetPathFromIDListA (0x195294) <0>
+[387] SHGetPathFromIDListEx (0x197ec8) <0>
+[388] SHGetPathFromIDListW (0x1952a0) <0>
+[389] SHGetPropertyStoreForWindow (0x40b24) <0>
+[390] SHGetPropertyStoreFromIDList (0x197ed4) <0>
+[391] SHGetPropertyStoreFromParsingName (0x197ee0) <0>
+[392] SHGetSettings (0x14bac0) <0>
+[393] SHGetSpecialFolderLocation (0x1952ac) <0>
+[394] SHGetSpecialFolderPathA (0x197eec) <0>
+[395] SHGetSpecialFolderPathW (0x1952b8) <0>
+[396] SHGetStockIconInfo (0x13a6f8) <0>
+[397] SHGetTemporaryPropertyForItem (0x197ef8) <0>
+[398] SHGetUnreadMailCountW (0x80ae8) <0>
+[399] SHInvokePrinterCommandA (0xd6290) <0>
+[400] SHInvokePrinterCommandW (0xd622a) <0>
+[401] SHIsFileAvailableOffline (0xa9dd2) <0>
+[402] SHLoadInProc (0x145b2a) <0>
+[403] SHLoadNonloadedIconOverlayIdentifiers (0x146786) <0>
+[404] SHOpenFolderAndSelectItems (0x15b36a) <0>
+[405] SHOpenWithDialog (0x101bf2) <0>
+[406] SHParseDisplayName (0x1952d0) <0>
+[407] SHPathPrepareForWriteA (0xacf08) <0>
+[408] SHPathPrepareForWriteW (0xaccb8) <0>
+[409] SHQueryRecycleBinA (0x93658) <0>
+[410] SHQueryRecycleBinW (0x929aa) <0>
+[411] SHQueryUserNotificationState (0x13ac10) <0>
+[412] SHRemoveLocalizedName (0x82e52) <0>
+[413] SHSetDefaultProperties (0x836e4) <0>
+[414] SHSetKnownFolderPath (0x197f04) <0>
+[415] SHSetLocalizedName (0x82bb0) <0>
+[416] SHSetTemporaryPropertyForItem (0x197f10) <0>
+[417] SHSetUnreadMailCountW (0x80f4e) <0>
+[418] SHUpdateRecycleBinIcon (0x92f82) <0>
+[419] SetCurrentProcessExplicitAppUserModelID (0x2682d5) ->shcore.SetCurrentProcessExplicitAppUserModelID <0>
+[420] GetCurrentProcessExplicitAppUserModelID (0x268146) ->shcore.GetCurrentProcessExplicitAppUserModelID <0>
+[421] SheChangeDirA (0xacbda) <0>
+[422] SheChangeDirExW (0xd616e) <0>
+[423] SheGetDirA (0xaca76) <0>
+[424] SheSetCurDrive (0xd5ece) <0>
+[425] ShellAboutA (0x145cac) <0>
+[426] ShellAboutW (0x145da4) <0>
+[427] ShellExec_RunDLL (0xa2156) <0>
+[428] ShellExec_RunDLLA (0xa2156) <0>
+[429] ShellExec_RunDLLW (0xa23a0) <0>
+[430] ShellExecuteA (0x9e98c) <0>
+[431] ShellExecuteEx (0x9eabe) <0>
+[432] ShellExecuteExA (0x9eabe) <0>
+[433] ShellExecuteExW (0x9ec5c) <0>
+[434] ShellExecuteW (0x9eed6) <0>
+[435] ShellHookProc (0xd5d98) <0>
+[436] Shell_GetCachedImageIndexA (0x69bae) <0>
+[437] Shell_GetCachedImageIndexW (0x69cb4) <0>
+[438] Shell_NotifyIcon (0xd8074) <0>
+[439] Shell_NotifyIconA (0xd8074) <0>
+[440] Shell_NotifyIconW (0xd82ea) <0>
+[441] Shell_NotifyIconGetRect (0xd867e) <0>
+[442] StrChrA (0x268336) ->shlwapi.StrChrA <0>
+[443] StrChrIA (0x268346) ->shlwapi.StrChrIA <0>
+[444] StrChrIW (0x268357) ->shlwapi.StrChrIW <0>
+[445] StrChrW (0x268368) ->shlwapi.StrChrW <0>
+[446] StrCmpNA (0x268378) ->shlwapi.StrCmpNA <0>
+[447] StrCmpNIA (0x268389) ->shlwapi.StrCmpNIA <0>
+[448] StrCmpNIW (0x26839b) ->shlwapi.StrCmpNIW <0>
+[449] StrCmpNW (0x2683ad) ->shlwapi.StrCmpNW <0>
+[450] StrNCmpA (0x2683be) ->shlwapi.StrCmpNA <0>
+[451] StrNCmpIA (0x2683cf) ->shlwapi.StrCmpNIA <0>
+[452] StrNCmpIW (0x2683e1) ->shlwapi.StrCmpNIW <0>
+[453] StrNCmpW (0x2683f3) ->shlwapi.StrCmpNW <0>
+[454] StrRChrA (0x268404) ->shlwapi.StrRChrA <0>
+[455] StrRChrIA (0x268415) ->shlwapi.StrRChrIA <0>
+[456] StrRChrIW (0x268427) ->shlwapi.StrRChrIW <0>
+[457] StrRChrW (0x268439) ->shlwapi.StrRChrW <0>
+[458] StrRStrA (0x7fc9e) <0>
+[459] StrRStrIA (0x26844a) ->shlwapi.StrRStrIA <0>
+[460] StrRStrIW (0x26845c) ->shlwapi.StrRStrIW <0>
+[461] StrRStrW (0x7fdc4) <0>
+[462] StrStrA (0x26846e) ->shlwapi.StrStrA <0>
+[463] StrStrIA (0x26847e) ->shlwapi.StrStrIA <0>
+[464] StrStrIW (0x26848f) ->shlwapi.StrStrIW <0>
+[465] StrStrW (0x2684a0) ->shlwapi.StrStrW <0>
+[466] WOWShellExecute (0x9ef98) <0>
+[467] WaitForExplorerRestartW (0x418dba) <0>
+[468] ParseFieldA (0x149884) <0>
+[469] ParseFieldW (0x1499ea) <0>
+[470] PathProcessCommandW (0xa1c96) <0>
+[471] StrRetToStrNW (0x1511d4) <0>
+[472] SHELL32_EnumDefaultVerbList (0xf995c) <0>
+[473] SHELL32_RunControlPanel (0x14d1f8) <0>
+[474] SIC_GetIconIndex (0x68430) <0>
+[475] _InsertMenuItemW (0xfbd84) <0>
+[476] IDataObject_Constructor (0x36184) <0>
+[477] IsDriveFloppyW (0x49470) <0>
+[478] SHELL32_GetItemOverlay (0x676bc) <0>
+[479] SHELL_SingleFileOperation (0xacf64) <0>
+[480] CFSDropTarget_CreateInstance (0x9b17a) <0>
+[481] SHELL_ShowItemIDListProperties (0x58d72) <0>
+[482] SHELL32_ShowShellExtensionProperties (0x58cf0) <0>
+[483] SHELL32_ShowFilesystemItemPropertiesDialogAsync (0x58a68) <0>
+[484] SHELL32_ShowFilesystemItemsPropertiesDialogAsync (0x58c5a) <0>
+[520] SHAllocShared (0x2681a1) ->shlwapi.SHAllocShared <0>
+[521] SHLockShared (0x268276) ->shlwapi.SHLockShared <0>
+[522] SHUnlockShared (0x2682be) ->shlwapi.SHUnlockShared <0>
+[523] SHFreeShared (0x2681d3) ->shlwapi.SHFreeShared <0>
+[524] RealDriveType (0xacc84) <0>
+[526] SHFlushSFCache (0x14f058) <0>
+[644] SHChangeNotification_Lock (0x3f946) <0>
+[645] SHChangeNotification_Unlock (0x3fbae) <0>
+[652] WriteCabinetState (0x14d8c2) <0>
+[653] PathProcessCommand (0x197dfc) <0>
+[654] ReadCabinetState (0x14d6d4) <0>
+[680] IsUserAnAdmin (0x14f15c) <0>
+[685] SHPropStgCreate (0x147760) <0>
+[688] SHPropStgReadMultiple (0x147922) <0>
+[689] SHPropStgWriteMultiple (0x147a2c) <0>
+[700] CDefFolderMenu_Create (0xd5c68) <0>
+[701] CDefFolderMenu_Create2 (0xff5fa) <0>
+[709] SHGetSetFolderCustomSettingsW (0xd5b9c) <0>
+[716] SHMultiFileProperties (0x58ca0) <0>
+[727] SHGetImageList (0x14f068) <0>
+[730] RestartDialogEx (0x4372e) <0>
+[743] SHCreateFileExtractIconW (0x62a42) <0>
+[747] SHLimitInputEdit (0x14f17a) <0>
+[846] ILLoadFromStreamEx (0x197e08) <0>

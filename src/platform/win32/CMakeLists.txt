@@ -143,6 +143,14 @@ elseif(AURA_NT_ARCH STREQUAL "alpha64")
             --refs "${CMAKE_SOURCE_DIR}/refs/imports/alpha64=Windows build 2210 (64-bit Alpha)"
             --ordinals wsock32 --ordinals comctl32 $<TARGET_FILE:Aura>
         VERBATIM)
+elseif(AURA_NT_ARCH STREQUAL "riscv64")
+    # LiberNT's lists (refs/imports/riscv64).
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    add_custom_command(TARGET Aura POST_BUILD
+        COMMAND Python3::Interpreter ${CMAKE_SOURCE_DIR}/tools/check-imports.py
+            --refs "${CMAKE_SOURCE_DIR}/refs/imports/riscv64=LiberNT (riscv64)"
+            $<TARGET_FILE:Aura>
+        VERBATIM)
 elseif(AURA_NT_RISC AND NOT AURA_NT_ARCH STREQUAL "arm")
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     add_custom_command(TARGET Aura POST_BUILD

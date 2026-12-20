@@ -30,13 +30,18 @@ endif()
 # cmake/win32-ia64.toolchain.cmake): msvcrt.dll, and import libraries of
 # the system's DLLs made now from the ARM64 toolchain's lists
 # (tools/win-implibs.py), in AURA_NT_LIBDIR, where the link looks.
-if(AURA_NT_ARCH STREQUAL "alpha64")
-    set(AURA_NT_MACHINE alpha64)
+# 64-bit RISC-V (cmake/win32-riscv64.toolchain.cmake) does as 64-bit Alpha.
+if(AURA_NT_ARCH STREQUAL "alpha64" OR AURA_NT_ARCH STREQUAL "riscv64")
+    set(AURA_NT_MACHINE ${AURA_NT_ARCH})
+    set(_aura_crt_defs --crt ${CMAKE_CURRENT_SOURCE_DIR}/crtdll.def)
+    if(AURA_NT_ARCH STREQUAL "alpha64")
+        list(APPEND _aura_crt_defs --crt ${CMAKE_CURRENT_SOURCE_DIR}/crtdll-alpha.def)
+    endif()
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     execute_process(
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/tools/win-implibs.py
-            --machine alpha64 --lib ${AURA_NT_LIB} --out ${CMAKE_CURRENT_BINARY_DIR}
-            --crt ${CMAKE_CURRENT_SOURCE_DIR}/crtdll.def --crt ${CMAKE_CURRENT_SOURCE_DIR}/crtdll-alpha.def
+            --machine ${AURA_NT_ARCH} --lib ${AURA_NT_LIB} --out ${CMAKE_CURRENT_BINARY_DIR}
+            ${_aura_crt_defs}
         RESULT_VARIABLE _aura_implibs)
     if(NOT _aura_implibs EQUAL 0)
         message(FATAL_ERROR "tools/win-implibs.py failed")
@@ -81,7 +86,7 @@ endforeach()
 add_custom_target(aura_nt_import_libs DEPENDS ${AURA_NT_IMPORT_LIBS})
 
 add_library(nt_crt STATIC nt_crt.c nt_math.c nt_int64.c nt_start_con.c nt_start_win.c)
-if(AURA_NT_ARCH STREQUAL "arm" OR AURA_NT_ARCH STREQUAL "ia64")
+if(AURA_NT_ARCH MATCHES "^(arm|ia64|riscv64)$")
     target_sources(nt_crt PRIVATE nt_${AURA_NT_ARCH}.c)
 endif()
 add_dependencies(nt_crt aura_nt_import_libs)

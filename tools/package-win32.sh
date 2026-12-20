@@ -39,8 +39,8 @@ build=${BUILD_DIR:-build/package-win32-$arch}
 case $arch in
     x86) tc=cmake/win32-i586.toolchain.cmake ;;
     alpha | alpha64 | mips | ppc) tc=cmake/winnt-$arch.toolchain.cmake ;;
-    amd64 | ia64 | arm | arm64) tc=cmake/win32-$arch.toolchain.cmake ;;
-    *) echo "usage: $0 [x86|amd64|ia64|alpha|alpha64|mips|ppc|arm|arm64] [OUTDIR]" >&2; exit 2 ;;
+    amd64 | ia64 | arm | arm64 | riscv64) tc=cmake/win32-$arch.toolchain.cmake ;;
+    *) echo "usage: $0 [x86|amd64|ia64|alpha|alpha64|mips|ppc|arm|arm64|riscv64] [OUTDIR]" >&2; exit 2 ;;
 esac
 case $arch in
     x86) defcrt=crtdll ;;

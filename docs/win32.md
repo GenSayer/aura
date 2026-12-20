@@ -327,6 +327,48 @@ For 32-bit ARM (ARMv7), use `-B build/win32-arm` and
 - Windows RT runs only signed desktop programs unless it is unlocked, and
   Windows 11 24H2 and later run no 32-bit ARM programs.
 
+## To build for RISC-V
+
+An experiment, for [LiberNT](https://github.com/LiberNT/LiberNT) only: no
+Windows runs on RISC-V. It is not in CI or a release.
+
+```sh
+tools/package-win32.sh riscv64 dist/win32
+```
+
+- It is built as 64-bit Alpha is without an SDK
+  (`cmake/win32-riscv64.toolchain.cmake`): Clang, `nt_crt` over
+  `msvcrt.dll`, and import libraries from LiberNT's export lists
+  (`refs/imports/riscv64`, build `ef53776` of 2026-12-16).
+- `-mabi=lp64` is LiberNT's calling convention. Without it, floating-point
+  arguments go in other registers than its DLLs read.
+- Two options avoid faults of Clang release 20261219.1. Try without them
+  when the compiler changes:
+  - `-march=rv64g`: with compressed instructions, it stops at some
+    functions with a large frame ("unwind codes describe 52 bytes").
+  - `-fno-optimize-sibling-calls`: a function with a frame over a page
+    that ended in a call through a pointer jumped to its frame's size
+    (`t1`) instead. Every page from the network ended Aura.
+- `nt_crt/nt_riscv64.c` holds `__chkstk`, the only helper Clang calls.
+
+To run LiberNT's riscv64 disk image in QEMU, use a throwaway overlay of it
+and these options; each is needed:
+
+| Option | Without it |
+|---|---|
+| `-M virt,acpi=off` and edk2's `edk2-riscv-code.fd` and `-vars.fd` | the loader finds no device tree |
+| `-cpu max` | an illegal instruction in `msvcrt.dll` (vector instructions) |
+| `-device ich9-ahci,id=ahci -device ide-hd,bus=ahci.0,drive=...` | NVMe requests time out, and the kernel stops |
+| `-device ramfb -device qemu-xhci -device usb-kbd -device usb-tablet` | no screen, keyboard or mouse |
+| `-netdev user,id=n0 -device e1000e,netdev=n0` | no network |
+
+It reaches the desktop in about four minutes. A `tools/fatimg.py` disk on
+`ahci.1` is F:. Tried on 2026-12-20: 2,200 checks of 64-bit arithmetic in
+script, Hacker News and Wikipedia over HTTPS, tabs, the Open and Save
+dialogs, Find, quitting. LiberNT's Save dialog does not select the name it
+suggests, so clear it before you type another. LiberNT is unstable, so a
+pass holds for that build of it only.
+
 ## To check imports
 
 Each link of an x86, RISC, alpha64 or IA-64 build runs `tools/check-imports.py`,
