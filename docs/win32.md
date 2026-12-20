@@ -78,7 +78,7 @@ The build must finish without warnings, and the tests must still pass
 | `comp/i586` | MinGW-w64 GCC 16.2.1, `--with-arch=pentium` | `Aura.exe` for x86 |
 | `comp/x64` | MinGW-w64 GCC 16.2.1 | `Aura.exe` for AMD64; the tests; tools run during a build (`jsprelude`) |
 | `comp/arm64` | MinGW-w64 GCC 16.2.1 | `Aura.exe` for ARM64; the Windows headers for 32-bit ARM, IA-64 and the builds without an SDK |
-| `comp/built-x64-PGO-ThinLTO` | Clang 24 (release 20261218.1) with Alpha, MIPS, PowerPC and IA-64 COFF, `lld`, `llvm-rc` | `Aura.exe` for Alpha (32-bit and 64-bit), MIPS, PowerPC, 32-bit ARM and IA-64 |
+| `comp/built-x64-PGO-ThinLTO` | Clang 24 (release 20261219.1) with Alpha, MIPS, PowerPC and IA-64 COFF, `lld`, `llvm-rc` | `Aura.exe` for Alpha (32-bit and 64-bit), MIPS, PowerPC, 32-bit ARM and IA-64 |
 | `comp/*_SDK` | Win32 SDK, August 1996 (no compiler) | headers and import libraries for NT on RISC, unless built without an SDK |
 | `comp/AXP64_SDK` | Platform SDK with 64-bit Alpha libraries (`MSSDK/Lib/Win64`) | the same for 64-bit Alpha |
 
@@ -93,8 +93,8 @@ tools/win-toolchains.py i586 x64 arm64 clang
 ```
 
 - It checks each download against its SHA-256, and keeps only the part of
-  Clang the builds use (7.9 GB unpacked otherwise). It
-  needs 7-Zip for Clang.
+  Clang the builds use (7.9 GB unpacked otherwise). It needs 7-Zip for a
+  release of Clang that is a `.7z`.
 - To take another MinGW-w64, set `AURA_MINGW_RELEASE` to its tag.
 - To take another Clang, which is experimental, try its builds on the old
   systems first, then change `CLANG_TAG`, `CLANG_FILE` and `CLANG_SHA256`
@@ -186,8 +186,8 @@ On Alpha only:
   lost: Aura copied half of each DNS answer and could not connect.
   After linking, `tools/check-alpha-rmw.py` disassembles `Aura.exe` and
   fails the build on any store that can be lost, or on an instruction the
-  21064 lacks. It found none among 11,883 read-modify-writes (release
-  20261218.1, 2026-12-18).
+  21064 lacks. It found none among 11,929 read-modify-writes (release
+  20261219.1, without an SDK, 2026-12-19).
 - Every thread and fiber must call `nt_fp_init` (`nt_crt`'s `math.h`)
   before it computes. Otherwise the first inexact result ends the program
   (0xC000008F).
@@ -377,7 +377,7 @@ ctest --test-dir build/win64-test -j 16 --output-on-failure
   ([`ci-and-releases.md`](ci-and-releases.md)).
 
 Then try the build on the old systems ("Test machines"). What has been
-tried by hand, up to 2026-12-18:
+tried by hand, up to 2026-12-19:
 
 | System | Tried |
 |---|---|
@@ -391,6 +391,11 @@ tried by hand, up to 2026-12-18:
 | 64-bit Windows build 2210 on Alpha (ES40), the alpha64 build | the same (2026-12-18) |
 | Windows XP 64-Bit Edition Version 2002 SP1 (QEMU `itanium-vpc`), the IA-64 Release zip | Wikipedia and Hacker News over HTTPS, a new tab, closing it with Ctrl+W, System Status, the Console, the profile (2026-12-15); with Clang release 20261218.1 also About, quitting and the arithmetic checks (2026-12-18) |
 | Windows Server 2003 SP2 for Itanium (QEMU `itanium2-vpc`), the IA-64 build | the start page, Wikipedia and Hacker News over HTTPS, opening and closing tabs, About, System Status, the Console, the profile; the Release zip, with links and Back (2026-12-14) |
+
+Built by Clang release 20261219.1 without an SDK, the Alpha, 64-bit Alpha,
+MIPS, PowerPC and IA-64 zips ran on the systems above: Hacker News over
+HTTPS, tabs, the Open dialog, Find, 2,200 checks of 64-bit arithmetic in
+script, quitting (2026-12-19). The 32-bit ARM zip was only built.
 
 ## Test machines
 

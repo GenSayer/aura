@@ -21,7 +21,8 @@ API, which answers few requests without one.
 
 Each download is checked against its SHA-256: Clang's is below, and
 GitHub lists MinGW-w64's.
-Clang's archives need 7-Zip (7z on the PATH, or in Program Files).
+Some of Clang's archives are .tar.xz and some .7z; a .7z needs 7-Zip (7z on
+the PATH, or in Program Files).
 """
 
 import argparse
@@ -39,9 +40,9 @@ import zipfile
 
 MINGW = "Alex313031/mingw-build"
 # To change the release, change all three; the release's page has the hash.
-CLANG_TAG = "20261218.1"
-CLANG_FILE = "20261218.1.7z"
-CLANG_SHA256 = "b1b6715f74308b3b83040b6cb274e371a93a4ee1679538fd89445f1494daa9c9"
+CLANG_TAG = "20261219.1"
+CLANG_FILE = "20261219.1.windows.tar.xz"
+CLANG_SHA256 = "8dcb0ef060c95ee0ee3ca44952bc45e3792289279fd69d6b58823becc6170dc6"
 CLANG_ASSET = {
     "name": CLANG_FILE,
     "digest": "sha256:" + CLANG_SHA256,
@@ -127,28 +128,41 @@ def unpack_mingw(archive, name, out):
     return os.path.join(out, name)
 
 
-def unpack_clang(archive, _name, out):
+def keep_clang(tar, root):
+    """Write the files of the tar that the builds use under ROOT."""
+    for member in tar:
+        m = CLANG_KEEP.match(member.name)
+        if not m or not member.isfile() or ".." in m.group(1).split("/"):
+            continue
+        path = os.path.join(root, *m.group(1).split("/"))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            shutil.copyfileobj(tar.extractfile(member), f, 1 << 20)
+
+
+def unpack_7z(archive, root):
     """The archive holds a tar, read here as 7-Zip writes it: the
     tar never reaches the disk."""
-    root = os.path.join(out, "clang")
     # By its bare name: 7-Zip does not know MSYS2's paths.
     p = subprocess.Popen([seven_zip(), "x", "-so", os.path.basename(archive)],
                          cwd=os.path.dirname(archive),
                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     with tarfile.open(fileobj=p.stdout, mode="r|") as tar:
-        for member in tar:
-            m = CLANG_KEEP.match(member.name)
-            if not m or not member.isfile() or ".." in m.group(1).split("/"):
-                continue
-            path = os.path.join(root, *m.group(1).split("/"))
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "wb") as f:
-                shutil.copyfileobj(tar.extractfile(member), f, 1 << 20)
+        keep_clang(tar, root)
     # What follows the tar's last entry.
     while p.stdout.read(1 << 20):
         pass
     if p.wait() != 0:
         sys.exit("7-Zip could not unpack %s" % archive)
+
+
+def unpack_clang(archive, _name, out):
+    root = os.path.join(out, "clang")
+    if CLANG_FILE.endswith(".7z"):
+        unpack_7z(archive, root)
+    else:
+        with tarfile.open(archive, "r|*") as tar:
+            keep_clang(tar, root)
     for prog in CLANG_PROGRAMS:
         if not os.path.exists(os.path.join(root, "bin", prog + ".exe")):
             sys.exit("the Clang release has no bin/%s.exe" % prog)
