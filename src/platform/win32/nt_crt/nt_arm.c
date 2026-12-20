@@ -2,8 +2,10 @@
  * docs/win32.md "To build for ARM"), under Microsoft's names: its own
  * library of them, compiler-rt, is not built for this system here.
  *
- *   __rt_sdiv, __rt_udiv, __rt_sdiv64, __rt_udiv64: the quotient, with
- *   the divisor first (Clang checks for a zero divisor before the call);
+ *   __rt_sdiv, __rt_udiv, __rt_sdiv64, __rt_udiv64: the quotient and the
+ *   remainder, with the divisor first (Clang checks for a zero divisor
+ *   before the call). The quotient is in r0 (64-bit: r0 and r1) and the
+ *   remainder in r1 (r2 and r3), where Clang takes the result of a % b;
  *   __i64tod, __u64tod, __i64tos, __u64tos: 64-bit integers to floating
  *   point, rounded once to nearest;
  *   __dtoi64, __dtou64, __stoi64, __stou64: floating point to 64-bit
@@ -16,7 +18,7 @@
  * 32-bit conversions are the floating-point unit's own instructions. */
 #include <stdint.h>
 
-static uint32_t udiv32(uint32_t n, uint32_t d)
+static uint32_t udiv32(uint32_t n, uint32_t d, uint32_t *rem)
 {
     uint32_t q = 0, r = 0;
     for (int i = 31; i >= 0; i--) {
@@ -26,13 +28,17 @@ static uint32_t udiv32(uint32_t n, uint32_t d)
             q |= 1u << i;
         }
     }
+    *rem = r;
     return q;
 }
 
-static uint64_t udiv64(uint64_t n, uint64_t d)
+static uint64_t udiv64(uint64_t n, uint64_t d, uint64_t *rem)
 {
-    if (!(n >> 32) && !(d >> 32))
-        return udiv32((uint32_t)n, (uint32_t)d);
+    if (!(n >> 32) && !(d >> 32)) {
+        uint32_t r32, q32 = udiv32((uint32_t)n, (uint32_t)d, &r32);
+        *rem = r32;
+        return q32;
+    }
     uint64_t q = 0, r = 0;
     for (int i = 63; i >= 0; i--) {
         r = r << 1 | (n >> i & 1);
@@ -41,34 +47,64 @@ static uint64_t udiv64(uint64_t n, uint64_t d)
             q |= (uint64_t)1 << i;
         }
     }
+    *rem = r;
     return q;
 }
 
-uint32_t __rt_udiv(uint32_t divisor, uint32_t dividend)
+/* A 64-bit result is returned in r0 (its low half) and r1. */
+static uint64_t pair(uint32_t q, uint32_t r)
 {
-    return udiv32(dividend, divisor);
+    return (uint64_t)r << 32 | q;
 }
 
-int32_t __rt_sdiv(int32_t divisor, int32_t dividend)
+uint64_t __rt_udiv(uint32_t divisor, uint32_t dividend)
+{
+    uint32_t r, q = udiv32(dividend, divisor, &r);
+    return pair(q, r);
+}
+
+/* The remainder has the dividend's sign. */
+uint64_t __rt_sdiv(int32_t divisor, int32_t dividend)
 {
     uint32_t n = dividend < 0 ? 0u - (uint32_t)dividend : (uint32_t)dividend;
     uint32_t d = divisor < 0 ? 0u - (uint32_t)divisor : (uint32_t)divisor;
-    uint32_t q = udiv32(n, d);
-    return (int32_t)((dividend < 0) != (divisor < 0) ? 0u - q : q);
+    uint32_t r, q = udiv32(n, d, &r);
+    return pair((dividend < 0) != (divisor < 0) ? 0u - q : q, dividend < 0 ? 0u - r : r);
 }
 
-uint64_t __rt_udiv64(uint64_t divisor, uint64_t dividend)
+/* out: the quotient, then the remainder. Called by DIV64 below. */
+__attribute__((used)) void au_rt_udiv64(uint64_t divisor, uint64_t dividend, uint64_t out[2])
 {
-    return udiv64(dividend, divisor);
+    out[0] = udiv64(dividend, divisor, &out[1]);
 }
 
-int64_t __rt_sdiv64(int64_t divisor, int64_t dividend)
+__attribute__((used)) void au_rt_sdiv64(int64_t divisor, int64_t dividend, uint64_t out[2])
 {
     uint64_t n = dividend < 0 ? 0u - (uint64_t)dividend : (uint64_t)dividend;
     uint64_t d = divisor < 0 ? 0u - (uint64_t)divisor : (uint64_t)divisor;
-    uint64_t q = udiv64(n, d);
-    return (int64_t)((dividend < 0) != (divisor < 0) ? 0u - q : q);
+    uint64_t r, q = udiv64(n, d, &r);
+    out[0] = (dividend < 0) != (divisor < 0) ? 0u - q : q;
+    out[1] = dividend < 0 ? 0u - r : r;
 }
+
+/* No C function returns four registers: call FN with a place for both
+ * results as its fifth argument (on the stack), and load them. */
+#define DIV64(name, fn)                          \
+    __attribute__((naked)) void name(void)       \
+    {                                            \
+        __asm__ volatile("push {r4, lr}\n\t"     \
+                         "sub sp, sp, #24\n\t"   \
+                         "add r4, sp, #8\n\t"    \
+                         "str r4, [sp]\n\t"      \
+                         "bl " fn "\n\t"         \
+                         "ldrd r0, r1, [sp, #8]\n\t"  \
+                         "ldrd r2, r3, [sp, #16]\n\t" \
+                         "add sp, sp, #24\n\t"   \
+                         "pop {r4, pc}\n");      \
+    }
+
+DIV64(__rt_udiv64, "au_rt_udiv64")
+DIV64(__rt_sdiv64, "au_rt_sdiv64")
 
 #define TWO32 4294967296.0
 

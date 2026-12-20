@@ -319,7 +319,11 @@ For 32-bit ARM (ARMv7), use `-B build/win32-arm` and
   its import libraries from the ARM64 toolchain's lists of exports.
 - `nt_crt/nt_arm.c` holds the helpers Clang calls on 32-bit ARM that only
   Microsoft's compiler supplies: division, conversions between 64-bit
-  integers and floating point, and the stack probe.
+  integers and floating point, and the stack probe. The division helpers
+  return the remainder too, in the registers after the quotient's: Clang
+  takes `a % b` from there. Until 2026-12-20 they did not, so remainders
+  were wrong, and closed outlines (the page icon, the star) grew stray
+  lines.
 - Windows RT runs only signed desktop programs unless it is unlocked, and
   Windows 11 24H2 and later run no 32-bit ARM programs.
 
@@ -395,7 +399,9 @@ tried by hand, up to 2026-12-19:
 Built by Clang release 20261219.1 without an SDK, the Alpha, 64-bit Alpha,
 MIPS, PowerPC and IA-64 zips ran on the systems above: Hacker News over
 HTTPS, tabs, the Open dialog, Find, 2,200 checks of 64-bit arithmetic in
-script, quitting (2026-12-19). The 32-bit ARM zip was only built.
+script, quitting (2026-12-19). The 32-bit ARM zip, with the remainders
+corrected, ran on Windows RT 8.1 (QEMU): Hacker News, tabs, the toolbar
+(2026-12-20).
 
 ## Test machines
 
