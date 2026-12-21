@@ -96,9 +96,12 @@ import check fails on those ("To check imports").
 | waiting | `WaitMessage` and the timer, which is no finer than 55 ms |
 | messages | Windows keeps 8 for a program: `WinMain` asks for up to 120 before it makes a window |
 | one Aura for a profile | the first one's window is looked for; `CreateMutex` says it works but does nothing |
-| threads and fibers | none: workers run on the page's stack, and a long script stops all of Windows |
+| threads and fibers | none: `au_win_stack_ops` (`coro_win.c`) switches between stacks of its own, for workers and page script. A long script parks as it does on NT, so the page scrolls and `WinMain` keeps giving time to other programs. Calls into 16-bit Windows accept such a stack, a message box's and the window procedure's included. 64 KB without memory lie below each stack |
+| memory | `GlobalMemoryStatus` gives 0 free once Windows swaps; `au_win_memory_free_kb` then says 1, as the model takes 0 for unknown and would allow the largest limits. `au_win_memory_low` refuses script more when memory and swap file together fall under 4 MB |
+| scroll bars | they know no page size and keep 16-bit positions: `au_win_set_scroll` and `au_win_get_scroll` leave the page out of the range and scale a page taller than 32,767 pixels |
+| choosing a folder | `SHBrowseForFolder` is a stub, so the file dialog stands in, as on NT 3.51 |
 | fonts and roots | `tools/short-fonts.py` gives the files 8.3 names, and `au_win_asset_path` cuts names to match |
-| profile names | DOS cuts a longer name without a word ("Local Storage" is `LOCAL ST`). `au_win_profile_path` gives each folder and file its name from `au_dos_name` (`dosnames_win.c`): the name itself in capitals where it fits 8 characters, else two of its letters, `~` and a hash (`LO~S9ZDQ`). Each folder keeps the long names written in it in `~NAMES`, one to a line, so a listing gives them back; the file drops removed names once they are most of it. A safe write goes through `~AURA.TMP` and `~AURA.OLD` |
+| profile names | DOS cuts a longer name without a word ("Local Storage" is `LOCAL ST`). `au_win_profile_path` gives each folder and file its name from `au_dos_name` (`dosnames_win.c`): the name itself in capitals where it fits 8 characters, else two of its letters, `~` and a hash (`LO~S9ZDQ`). Each folder keeps the long names written in it in `~NAMES`, one to a line, so a listing gives them back; the file drops removed names once they are most of it. New names are saved together after 3 seconds and on quitting (`au_win_names_flush`); a file whose name a crash lost is deleted by the next listing. A safe write goes through `~AURA.TMP` and `~AURA.OLD` |
 | downloads | in `DOWNLOAD` beside `Aura.exe`, written to `AU<id>.PRT`, then named by `au_dos_download_name`: `REPORT.PDF` as it is, `Annual Report 2026.pdf` as `ANNUAL~1.PDF`, or `~2` and on where that is taken. A save dialog offers the same kind of name |
 | network | Winsock 1.1 as it is elsewhere: `WSAAsyncSelect` and `WSAAsyncGetHostByName` need no threads, and `send` and `recv` of up to 64 KB pass through the 16-bit `WINSOCK.DLL`. The user agent says `Windows 3.1`, as Internet Explorer 5 does there (`Mozilla/4.0 (compatible; MSIE 5.0; Windows 3.1)`) |
 | keyboard shortcuts | `CreateAcceleratorTable` makes nothing, so `au_win_translate_accel` (`menus.c`) matches the key and its Ctrl, Shift and Alt itself, brings the menu up to date with `WM_INITMENU`, and takes the key without a command where the item is grey |
@@ -118,13 +121,22 @@ MHz with 64 MB, Microsoft TCP/IP-32 over SLiRP, 2026-12-21:
 | `neverssl.com` | over plain HTTP, after the HTTPS-first page |
 | the blocklist, 638 KB over HTTPS | saved |
 
-Writing to the profile is slow: the HTTP cache wrote 46 files in 6.3 s,
-about 137 ms each (each is a temporary file, a rename and a line in
-`~NAMES`).
+Writing to the profile is slow. The HTTP cache took 110 ms a file on
+2026-12-21 (43 files in 4.7 s), and 137 ms when each file also wrote its
+line in `~NAMES`. Making a file with 8 KB costs 78 ms there, adding a line
+to one 33 ms and renaming one 10 ms, with `SMARTDRV /X`, which turns
+write-behind caching off.
 
-Still to do: memory limits, file dialogs (`SHBrowseForFolder` is a stub),
-and long scripts, which stop all of Windows. In System Status, Page Down
-goes to the page behind the window.
+Also tried that day: a script busy for 45 s while the page scrolled, a
+worker busy for 15 s while the page's timer ran, a page stopped at its 20
+MB of script memory, a download, a page 60,000 pixels tall, and the Open,
+Save As and folder dialogs.
+
+Out of memory, Aura on any Windows now first drops the documents kept for
+Back and Forward, background tabs and saved web storage, then says so and
+closes (`release_caches` and `out_of_memory` in `main.c`).
+
+Still to do: Windows 95 and NT 3.51 again with this program.
 
 ## Toolchains
 
@@ -597,7 +609,7 @@ not POSIX, so the port has its own services in place of
 | sockets and DNS | `net_win.c` | Winsock 1.1; `WSAAsyncSelect` and `WSAAsyncGetHostByName` post to a hidden window |
 | files | `files_win.c` | ANSI calls; a safe write renames the old file aside, as Windows 95 cannot replace one |
 | entropy | `entropy_win.c` | the system's generator where there is one, mixed with a pool like the Mac OS 9 port's |
-| coroutines | `coro_win.c` | a thread for each worker; fibers for page script, where the system has them |
+| coroutines | `coro_win.c` | a thread for each worker; fibers for page script, where the system has them; stacks of its own on Win32s |
 | fonts | `fonts_win.c` | reads the font files itself |
 | clocks | `clock_win.c` | `GetTickCount`, `QueryPerformanceCounter` |
 

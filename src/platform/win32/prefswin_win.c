@@ -201,7 +201,7 @@ static void layout_pane(PrefsWin *p, int s)
     si.nMax = max ? total - 1 : 0;
     si.nPage = max ? (UINT)height : 0;
     si.nPos = p->scroll[s];
-    SetScrollInfo(p->pane[s], SB_VERT, &si, TRUE);
+    au_win_set_scroll(p->pane[s], SB_VERT, &si);
 }
 
 static void scroll_pane(PrefsWin *p, int to)
@@ -672,10 +672,7 @@ static LRESULT proc(AuTool *t, UINT msg, WPARAM wp, LPARAM lp, bool *done)
             return 0;
         *done = true;
         SCROLLINFO si;
-        memset(&si, 0, sizeof si);
-        si.cbSize = sizeof si;
-        si.fMask = SIF_ALL;
-        GetScrollInfo(pane, SB_VERT, &si);
+        au_win_get_scroll(pane, SB_VERT, wp, &si);
         int to = p->scroll[p->section];
         switch (LOWORD(wp)) {
         case SB_LINEUP: to -= 20; break;

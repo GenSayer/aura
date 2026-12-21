@@ -30,6 +30,8 @@
 
 /* The 8.3 name for name, which is not empty. */
 void au_dos_name(const char *name, char out[AU_DOS_NAME_MAX]);
+/* Whether dos has the form of a name made with a hash (in any case). */
+bool au_dos_name_made(const char *dos);
 
 typedef struct AuDosNamesEntry {
     char *name;

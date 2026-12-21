@@ -6,13 +6,38 @@
 #include <stdio.h>
 #include <string.h>
 
+/* Left for documents, layout and images when script is refused more. */
+#define SCRIPT_RESERVE (4u << 20)
+
 uint32_t au_win_memory_free_kb(void)
 {
     MEMORYSTATUS m;
     memset(&m, 0, sizeof m);
     m.dwLength = sizeof m;
     GlobalMemoryStatus(&m);
-    return (uint32_t)(m.dwAvailPhys / 1024);
+    /* Not 0, which the model reads as unknown: Windows 3.1 gives 0 once
+     * it swaps, and a page would then get the largest limits. */
+    return m.dwAvailPhys >= 1024 ? (uint32_t)(m.dwAvailPhys / 1024) : 1;
+}
+
+/* Memory and the swap file together (Win32s counts both in
+ * dwAvailPageFile), asked for again after every 16 calls or 1 MB. */
+bool au_win_memory_low(size_t n)
+{
+    static DWORD left;
+    static size_t used;
+    static int calls;
+    if (calls == 0 || used >= (size_t)1 << 20) {
+        MEMORYSTATUS m;
+        memset(&m, 0, sizeof m);
+        m.dwLength = sizeof m;
+        GlobalMemoryStatus(&m);
+        left = (DWORD)m.dwAvailPageFile;
+        used = 0;
+    }
+    calls = (calls + 1) % 16;
+    used += n;
+    return left < SCRIPT_RESERVE || left - SCRIPT_RESERVE < used;
 }
 
 /* MEMORYSTATUSEX, which the 1996 SDK of the RISC builds lacks. */

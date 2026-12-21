@@ -96,6 +96,7 @@ static void tick(void)
     if (!au_win.quitting) {
         au_win_tools_tick();
         au_app_save(au_win.a, false);
+        au_win_names_flush(false);
     }
     au_win.in_tick = false;
     if (au_win.quitting)
@@ -155,6 +156,7 @@ void au_win_quit(void)
     au_win.a = NULL;
     au_browser_free(au_win.browser);
     au_win.browser = NULL;
+    au_win_names_flush(true);
     au_win_chrome_fonts_free();
     au_fontset_free(au_win.fonts);
     au_win.fonts = NULL;
@@ -230,6 +232,26 @@ static void find_system(void)
     au_win.nt = au_win.explorer = false;
     au_win.win32s = true;
 #endif
+}
+
+/* Before au_alloc gives up, the documents kept for Back and Forward go,
+ * then the background tabs that can be unloaded, and the web storage
+ * that is saved. None of them is in use by code on the stack. */
+static bool release_caches(size_t wanted)
+{
+    (void)wanted;
+    bool freed = au_win.browser && au_browser_release_memory(au_win.browser) > 0;
+    return (au_win.a && au_app_release_storage(au_win.a) > 0) || freed;
+}
+
+/* Nothing is left to free. The Running file stays, so the next start
+ * offers the session. A system-modal box with this icon needs no memory
+ * on Windows 3.1. */
+static void out_of_memory(size_t wanted)
+{
+    (void)wanted;
+    MessageBoxA(NULL, "Aura has run out of memory and has to close.", "Aura", MB_OK | MB_ICONSTOP | MB_SYSTEMMODAL);
+    ExitProcess(3);
 }
 
 typedef enum { START_OK, START_FAILED, START_HANDED_OVER } Started;
@@ -340,6 +362,10 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmd, int show)
     if (au_win.win32s)
         for (int n = 120; n > 8 && !SetMessageQueue(n); n -= 16)
             ;
+    au_set_oom_handler(out_of_memory);
+    au_set_release_handler(release_caches);
+    if (au_win.win32s)
+        au_set_low_memory_check(au_win_memory_low);
     if (au_win_is_register_switch(cmd ? cmd : ""))
         return au_win_register_browser() ? 0 : 1;
     char *url = au_win_command_url(cmd ? cmd : "");

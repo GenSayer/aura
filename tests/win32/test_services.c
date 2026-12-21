@@ -305,7 +305,19 @@ static void test_files(void)
     LongList ll = {0};
     f->list(f->ctx, "Script Cache", list_long, &ll);
     CHECK(ll.n == 2 && ll.c && ll.s && !ll.other);
+    /* A made name nobody knows is of no use and goes; another stays. */
+    snprintf(tmp, sizeof tmp, "%s\\%s\\ZZ~12345", path, dos_folder);
+    CHECK(au_win_write_file(tmp, "x", 1));
+    memset(&ll, 0, sizeof ll);
+    f->list(f->ctx, "Script Cache", list_long, &ll);
+    CHECK(ll.n == 2 && !ll.other && !is_file(tmp));
     /* The names file is read again by a new run. */
+    snprintf(tmp, sizeof tmp, "%s\\%s\\%s", path, dos_folder, AU_DOS_NAMES_FILE);
+    CHECK(!is_file(tmp)); /* saved together, later */
+    au_win_names_flush(false);
+    CHECK(!is_file(tmp));
+    au_win_names_flush(true);
+    CHECK(is_file(tmp));
     for (int i = 0; i < n_names; i++)
         au_dos_names_free(&names[i].t);
     n_names = 0;
@@ -1073,6 +1085,8 @@ int main(int argc, char **argv)
     CHECK(!fibers == old_windows);
     if (fibers)
         test_coro(fibers);
+    if (au_win_stack_ops()) /* x86 */
+        test_coro(au_win_stack_ops());
     test_net();
     test_fonts();
     test_downloads();

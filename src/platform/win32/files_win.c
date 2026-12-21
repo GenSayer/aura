@@ -321,11 +321,14 @@ bool au_win_profile_path(const char *folder, const char *name, char *out, size_t
  * folder's AU_DOS_NAMES_FILE when first needed. A profile has few
  * folders; past NAME_TABLES, names in another one are not kept. */
 #define NAME_TABLES 8
+#define NAMES_SAVE_MS 3000
 static struct {
     char dir[MAX_PATH * 2];
     AuDosNames t;
+    AuBuf unsaved; /* lines the file does not have yet */
 } names[NAME_TABLES];
 static int n_names;
+static uint32_t unsaved_ms; /* when the oldest of them came, or 0 */
 
 static bool names_path(const char *dir, char *out, size_t cap)
 {
@@ -355,21 +358,41 @@ static AuDosNames *names_of(const char *folder, char *dir, size_t cap)
     return t;
 }
 
-/* Keeps name, about to be written in folder, for the listing. */
+void au_win_names_flush(bool now)
+{
+    if (!unsaved_ms || (!now && au_win_ms() - unsaved_ms < NAMES_SAVE_MS))
+        return;
+    unsaved_ms = 0;
+    for (int i = 0; i < n_names; i++) {
+        AuBuf *u = &names[i].unsaved;
+        char file[MAX_PATH * 2 + 16];
+        FILE *fp = u->len && names_path(names[i].dir, file, sizeof file) ? fopen(file, "ab") : NULL;
+        if (fp) {
+            fwrite(u->data, 1, u->len, fp);
+            fclose(fp);
+        }
+        au_buf_free(u);
+    }
+}
+
+/* Keeps name, about to be written in folder, for the listing. Opening a
+ * file costs 30 ms and more on Windows 3.1, so the names of a loading
+ * page's files are saved together (au_win_names_flush). */
 static void remember(const char *folder, const char *name)
 {
-    char dir[MAX_PATH * 2], file[MAX_PATH * 2 + 16];
+    char dir[MAX_PATH * 2];
     if (!au_win.win32s || !folder || !name)
         return;
     AuDosNames *t = names_of(folder, dir, sizeof dir);
-    if (!t || au_dos_names_has(t, name) || !names_path(dir, file, sizeof file) || !au_dos_names_add(t, name))
+    if (!t || au_dos_names_has(t, name) || !au_dos_names_add(t, name))
         return;
-    FILE *fp = fopen(file, "ab");
-    if (fp) {
-        fputs(name, fp);
-        fputs("\r\n", fp);
-        fclose(fp);
-    }
+    for (int i = 0; i < n_names; i++)
+        if (t == &names[i].t) {
+            au_buf_append(&names[i].unsaved, name, strlen(name));
+            au_buf_append(&names[i].unsaved, "\r\n", 2);
+        }
+    if (!unsaved_ms)
+        unsaved_ms = au_win_ms() | 1;
 }
 
 static bool h_read(void *ctx, const char *folder, const char *name, AuBuf *out, size_t max)
@@ -479,6 +502,14 @@ static void h_list(void *ctx, const char *folder, void (*each)(void *, const cha
         uint64_t t = ((uint64_t)fd.ftLastWriteTime.dwHighDateTime << 32) | fd.ftLastWriteTime.dwLowDateTime;
         const char *name = fd.cFileName;
         const char *full = tab ? au_dos_names_find(tab, name) : NULL;
+        if (tab && !full && au_dos_name_made(name)) {
+            /* Its long name was lost (a crash before the names were
+             * saved), so nothing can ask for it again. */
+            char path[MAX_PATH * 3];
+            if (snprintf(path, sizeof path, "%s\\%s", dir, name) < (int)sizeof path)
+                DeleteFileA(path);
+            continue;
+        }
         if (full) {
             name = full;
             au_buf_append(&known, full, strlen(full));
@@ -500,6 +531,9 @@ static void h_list(void *ctx, const char *folder, void (*each)(void *, const cha
     char file[MAX_PATH * 2 + 16];
     if (tab && tab->n > 64 && tab->n > 2 * n_known && names_path(nd, file, sizeof file) &&
         au_win_write_file(file, known.data ? known.data : "", known.len)) {
+        for (int i = 0; i < n_names; i++)
+            if (tab == &names[i].t)
+                au_buf_free(&names[i].unsaved); /* the new file has them */
         au_dos_names_free(tab);
         au_dos_names_load(tab, known.data ? known.data : "", known.len);
     }

@@ -151,27 +151,24 @@ static void sync_scroll(AuWin *w)
     si.nMax = my + (w->ph > 0 ? w->ph : 1) - 1;
     si.nPage = (UINT)(w->ph > 0 ? w->ph : 1);
     si.nPos = y;
-    SetScrollInfo(w->page, SB_VERT, &si, TRUE);
+    au_win_set_scroll(w->page, SB_VERT, &si);
     /* The horizontal bar only when the page is wider. */
     si.fMask = SIF_RANGE | SIF_PAGE | SIF_POS;
     si.nMax = mx > 0 ? mx + w->pw - 1 : 0;
     si.nPage = mx > 0 ? (UINT)w->pw : 0;
     si.nPos = mx > 0 ? x : 0;
-    SetScrollInfo(w->page, SB_HORZ, &si, TRUE);
+    au_win_set_scroll(w->page, SB_HORZ, &si);
 }
 
-static void on_scroll(AuWin *w, int bar, int code)
+static void on_scroll(AuWin *w, int bar, WPARAM wp)
 {
     if (au_win.modal)
         return;
     SCROLLINFO si;
-    memset(&si, 0, sizeof si);
-    si.cbSize = sizeof si;
-    si.fMask = SIF_ALL;
-    GetScrollInfo(w->page, bar, &si);
+    au_win_get_scroll(w->page, bar, wp, &si);
     int pos = si.nPos;
     int page = (int)si.nPage;
-    switch (code) {
+    switch (LOWORD(wp)) {
     case SB_LINEUP: pos -= LINE_STEP; break;
     case SB_LINEDOWN: pos += LINE_STEP; break;
     case SB_PAGEUP: pos -= page > 80 ? page - 40 : page; break;
@@ -1025,10 +1022,10 @@ static LRESULT CALLBACK page_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         page_resized(w, LOWORD(lp), HIWORD(lp));
         return 0;
     case WM_VSCROLL:
-        on_scroll(w, SB_VERT, LOWORD(wp));
+        on_scroll(w, SB_VERT, wp);
         return 0;
     case WM_HSCROLL:
-        on_scroll(w, SB_HORZ, LOWORD(wp));
+        on_scroll(w, SB_HORZ, wp);
         return 0;
     case WM_GETDLGCODE:
         return DLGC_WANTALLKEYS | DLGC_WANTCHARS | DLGC_WANTARROWS | DLGC_WANTTAB;

@@ -58,7 +58,7 @@ static void set_bar(HWND bar, const AuTextView *tv)
     si.nMax = (int)au_textview_max_top(tv) + page - 1;
     si.nPage = (UINT)page;
     si.nPos = (int)tv->top;
-    SetScrollInfo(bar, SB_CTL, &si, TRUE);
+    au_win_set_scroll(bar, SB_CTL, &si);
 }
 
 /* After the model changed: the scroll bars, the toggles and the pixels. */
@@ -422,19 +422,16 @@ static void on_command(DevWin *dw, int id, int code)
     }
 }
 
-static void on_scroll(DevWin *dw, HWND bar, int code)
+static void on_scroll(DevWin *dw, HWND bar, WPARAM wp)
 {
     AuDevWinPane pane = bar && bar == dw->dscroll ? AU_DEVWIN_PANE_DETAIL : AU_DEVWIN_PANE_MAIN;
     AuTextView *tv = au_devwin_view(&dw->m, pane);
     if (!tv)
         return;
     SCROLLINFO si;
-    memset(&si, 0, sizeof si);
-    si.cbSize = sizeof si;
-    si.fMask = SIF_ALL;
-    GetScrollInfo(bar, SB_CTL, &si);
+    au_win_get_scroll(bar, SB_CTL, wp, &si);
     long to = (long)tv->top, page = tv->visible_rows > 1 ? tv->visible_rows - 1 : 1;
-    switch (code) {
+    switch (LOWORD(wp)) {
     case SB_LINEUP: to -= 1; break;
     case SB_LINEDOWN: to += 1; break;
     case SB_PAGEUP: to -= page; break;
@@ -540,7 +537,7 @@ static LRESULT proc(AuTool *t, UINT msg, WPARAM wp, LPARAM lp, bool *done)
         return 0;
     case WM_VSCROLL:
         *done = true;
-        on_scroll(dw, (HWND)lp, LOWORD(wp));
+        on_scroll(dw, (HWND)lp, wp);
         return 0;
     case AU_WM_MOUSEWHEEL:
         *done = true;

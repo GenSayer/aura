@@ -69,6 +69,21 @@ void au_dos_name(const char *name, char out[AU_DOS_NAME_MAX])
     out[8] = 0;
 }
 
+bool au_dos_name_made(const char *dos)
+{
+    size_t n = strlen(dos), tilde = 0;
+    while (tilde < n && dos[tilde] != '~')
+        tilde++;
+    if (n != 8 || tilde > 2)
+        return false;
+    for (size_t i = tilde + 1; i < n; i++) {
+        unsigned char c = upper((unsigned char)dos[i]);
+        if (!(c >= '0' && c <= '9') && !(c >= 'A' && c <= 'Z'))
+            return false;
+    }
+    return true;
+}
+
 /* ---- The names of a folder ---- */
 
 static bool keepable(const char *name, size_t n)

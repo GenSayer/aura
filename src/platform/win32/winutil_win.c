@@ -539,6 +539,71 @@ void au_win_tools_close(void)
         DestroyWindow(tools->hwnd);
 }
 
+/* ---- Scroll bars ---- */
+
+/* Win32s: what each bar was last given. A window that is gone leaves its
+ * place to the next one. */
+#define BARS 32
+static struct {
+    HWND hwnd;
+    int bar;
+    SCROLLINFO si;
+    int last;  /* the greatest position: the range without the page */
+    int shift; /* the bar has positions >> shift */
+} bars[BARS];
+
+static int bar_of(HWND hwnd, int bar)
+{
+    for (int i = 0; i < BARS; i++)
+        if (bars[i].hwnd == hwnd && bars[i].bar == bar)
+            return i;
+    return -1;
+}
+
+void au_win_set_scroll(HWND hwnd, int bar, const SCROLLINFO *si)
+{
+    int i = -1;
+    if (au_win.win32s && (i = bar_of(hwnd, bar)) < 0) {
+        for (i = BARS - 1; i >= 0 && bars[i].hwnd && IsWindow(bars[i].hwnd); i--)
+            ;
+    }
+    if (i < 0) {
+        SetScrollInfo(hwnd, bar, si, TRUE);
+        return;
+    }
+    SCROLLINFO s = *si;
+    if (s.nPage && s.nMax >= (int)s.nPage - 1)
+        s.nMax -= (int)s.nPage - 1;
+    int shift = 0;
+    while (s.nMax >> shift > 0x7FFF)
+        shift++;
+    bars[i].hwnd = hwnd;
+    bars[i].bar = bar;
+    bars[i].si = *si;
+    bars[i].last = s.nMax;
+    bars[i].shift = shift;
+    s.nMax >>= shift;
+    s.nPos >>= shift;
+    s.nPage = 0;
+    SetScrollInfo(hwnd, bar, &s, TRUE);
+}
+
+void au_win_get_scroll(HWND hwnd, int bar, WPARAM wp, SCROLLINFO *si)
+{
+    int i = au_win.win32s ? bar_of(hwnd, bar) : -1;
+    memset(si, 0, sizeof *si);
+    si->cbSize = sizeof *si;
+    si->fMask = SIF_ALL;
+    if (i < 0) {
+        GetScrollInfo(hwnd, bar, si);
+        return;
+    }
+    *si = bars[i].si;
+    /* The thumb's place comes with the message; its end is the end. */
+    int to = (int)HIWORD(wp);
+    si->nTrackPos = to >= bars[i].last >> bars[i].shift ? bars[i].last : to << bars[i].shift;
+}
+
 /* ---- Dialogs ---- */
 
 typedef struct Dialog {

@@ -69,6 +69,10 @@ static void test_profile_names(void)
     CHECK(strchr(dos("con"), '~'));
     CHECK(strchr(dos(AU_APP_FOLDER_LOCAL_STORAGE), '~'));
     CHECK(!strncmp(dos(AU_APP_FOLDER_LOCAL_STORAGE), "LO~", 3));
+    CHECK(au_dos_name_made(dos("c0123456789abcdef")) && au_dos_name_made(dos("con")) && au_dos_name_made(dos("~")));
+    CHECK(au_dos_name_made("lo~s9zdq"));
+    CHECK(!au_dos_name_made("HISTORY") && !au_dos_name_made("ANNUAL~1") && !au_dos_name_made("") &&
+          !au_dos_name_made(AU_DOS_NAMES_FILE) && !au_dos_name_made("AB~1234.") && !au_dos_name_made("AB~12345.TXT"));
     /* ".tmp" and ".old" after any of them are still 8.3. */
     char tmp[AU_DOS_NAME_MAX + 4];
     snprintf(tmp, sizeof tmp, "%s.TMP", dos(AU_APP_FILE_BOOKMARKS));

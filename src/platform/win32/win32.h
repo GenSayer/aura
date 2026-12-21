@@ -36,7 +36,7 @@
  *     clock_win.c     clocks and the time zone
  *     entropy_win.c   entropy: the system's generator, else a pool
  *     files_win.c     files, the profile folder, assets, UTF-8 and ANSI paths
- *     coro_win.c      coroutines: threads for workers, fibers for page script
+ *     coro_win.c      coroutines: threads for workers, fibers or own stacks for page script
  *     fonts_win.c     bundled fonts and the system's TrueType fonts, platform.h
  *     downloads_win.c download files
  *     sysinfo_win.c   AuSysInfo from GetVersionEx, GetSystemInfo and the like */
@@ -349,6 +349,14 @@ const char *au_win_profile_dir(void);
 /* The path of name in folder of the profile (either NULL), each by its
  * 8.3 name on Win32s (dosnames_win.h). */
 bool au_win_profile_path(const char *folder, const char *name, char *out, size_t cap);
+/* Win32s: saves the long names of files written lately, when the oldest
+ * has waited a while or at once. */
+void au_win_names_flush(bool now);
+/* SetScrollInfo, and GetScrollInfo for the WM_HSCROLL or WM_VSCROLL
+ * message whose wParam is wp. Windows 3.1's bars know no page and keep
+ * 16-bit positions, so on Win32s these scale and remember. */
+void au_win_set_scroll(HWND hwnd, int bar, const SCROLLINFO *si);
+void au_win_get_scroll(HWND hwnd, int bar, WPARAM wp, SCROLLINFO *si);
 /* On Win32s, name (ANSI, for a save dialog) made a readable 8.3 name. */
 void au_win_short_suggestion(char *name, size_t cap);
 void au_win_find_assets(void);
@@ -369,6 +377,7 @@ bool au_win_make_dirs(const char *path);
 /* coro_win.c */
 const AuCoroOps *au_win_coro_ops(void);  /* threads: workers */
 const AuCoroOps *au_win_fiber_ops(void); /* fibers on the UI thread, or NULL (Windows 95) */
+const AuCoroOps *au_win_stack_ops(void); /* stacks switched here, for Win32s (x86), else NULL */
 
 /* fonts_win.c */
 void au_win_fonts_free(void);
@@ -384,5 +393,6 @@ void au_win_set_ua_platform(void); /* the user agent names this Windows; before 
 uint32_t au_win_memory_total_mb(void); /* beyond 2 GB where the system tells */
 const char *au_win_machine_name(void); /* "a Pentium PC", "an x64 PC", for the About box */
 uint32_t au_win_memory_free_kb(void);
+bool au_win_memory_low(size_t n); /* for au_set_low_memory_check, on Win32s */
 
 #endif
