@@ -133,10 +133,11 @@ MB of script memory, a download, a page 60,000 pixels tall, and the Open,
 Save As and folder dialogs.
 
 Out of memory, Aura on any Windows now first drops the documents kept for
-Back and Forward, background tabs and saved web storage, then says so and
-closes (`release_caches` and `out_of_memory` in `main.c`).
-
-Still to do: Windows 95 and NT 3.51 again with this program.
+Back and Forward, background tabs and saved web storage, then hides its
+windows, says so and closes (`release_caches` and `out_of_memory` in
+`main.c`). 256 KB kept from the start pay for the message. The next start
+offers the session. To see it, open an HTML page without an end on NT 3.51
+with 64 MB: a script that takes too much is only refused more.
 
 ## Toolchains
 
@@ -465,6 +466,7 @@ tried by hand, up to 2026-12-19:
 | Windows 95 retail | the same, but not the Cookies, Page Source, Network, Performance and Report a Problem windows |
 | NT 3.51 SP5 | as Windows 95 |
 | Windows 95 retail and NT 3.51 SP5, the x86 Release zip with these changes | Hacker News over HTTPS, quitting; on NT 3.51 also a new tab closed with Ctrl+W (QEMU, 2026-12-15) |
+| Windows 95 retail and NT 3.51 SP5, the x86 program with the Win32s code | on both: Hacker News over HTTPS, Ctrl+T and Ctrl+W, a page 60,000 pixels tall with End and a dragged thumb; on Windows 95 also a busy worker, a download, System Status, the folder chooser, quitting, and a profile that keeps its long names; on NT 3.51 also a script busy for 45 s and running out of memory (QEMU, 2026-12-21) |
 | NT 4.0 SP6 on Alpha (ES40), the build for the 21064 | Hacker News over HTTPS, a new tab, closing it with Ctrl+W, About, the default browser button, quitting, the arithmetic checks below (2026-12-18); ES40 is a 21264, so `tools/check-alpha-rmw.py` vouches for the instructions |
 | NT 4.0 SP2 on PowerPC (QEMU `40p`) and SP1 on MIPS (QEMU `sni-rm300`) | Hacker News and Wikipedia over HTTPS, a new tab, closing it with Ctrl+W, About, quitting, 2,200 checks of 64-bit arithmetic in script (2026-12-18) |
 | 64-bit Windows build 2210 on Alpha (ES40), the alpha64 build | the same (2026-12-18) |

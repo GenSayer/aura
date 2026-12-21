@@ -246,11 +246,25 @@ static bool release_caches(size_t wanted)
 
 /* Nothing is left to free. The Running file stays, so the next start
  * offers the session. A system-modal box with this icon needs no memory
- * on Windows 3.1. */
+ * on Windows 3.1. The box handles this program's messages, so nothing may
+ * tick, paint or take keys behind it: that would need memory too. Hiding
+ * the windows and showing the box take a little, kept for them from the
+ * start. If that runs out as well, the program ends without a word. */
+#define OOM_RESERVE_BYTES ((size_t)256 << 10)
+static void *oom_reserve;
+
 static void out_of_memory(size_t wanted)
 {
+    static bool told;
     (void)wanted;
-    MessageBoxA(NULL, "Aura has run out of memory and has to close.", "Aura", MB_OK | MB_ICONSTOP | MB_SYSTEMMODAL);
+    if (told)
+        ExitProcess(3);
+    told = true;
+    au_free(oom_reserve);
+    au_win.modal++;
+    au_win_hide_windows();
+    MessageBoxA(NULL, "Aura has run out of memory and has to close.", "Aura",
+                MB_OK | MB_ICONSTOP | MB_SYSTEMMODAL | (au_win.win32s ? 0 : MB_SETFOREGROUND));
     ExitProcess(3);
 }
 
@@ -362,6 +376,7 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmd, int show)
     if (au_win.win32s)
         for (int n = 120; n > 8 && !SetMessageQueue(n); n -= 16)
             ;
+    oom_reserve = au_alloc(OOM_RESERVE_BYTES);
     au_set_oom_handler(out_of_memory);
     au_set_release_handler(release_caches);
     if (au_win.win32s)

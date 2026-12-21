@@ -726,6 +726,14 @@ static void dialog_finish(Dialog *d, HWND owner, int width, int y, bool cancel)
     MoveWindow(d->hwnd, px < work.left ? work.left : px, py < work.top ? work.top : py, w, h, FALSE);
 }
 
+void au_win_hide_windows(void)
+{
+    for (AuTool *t = tools; t; t = t->next)
+        ShowWindow(t->hwnd, SW_HIDE);
+    for (AuWin *w = au_win.wins; w; w = w->next)
+        ShowWindow(w->hwnd, SW_HIDE);
+}
+
 void au_win_enable_windows(bool on)
 {
     for (AuWin *w = au_win.wins; w; w = w->next)
