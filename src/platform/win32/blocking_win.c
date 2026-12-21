@@ -36,11 +36,7 @@ static struct {
 /* The path of one of the folder's files; name NULL for the folder. */
 static bool path_of(const char *name, char *out, size_t cap)
 {
-    const char *profile = au_win_profile_dir();
-    if (!profile || !*profile)
-        return false;
-    int n = snprintf(out, cap, "%s\\%s%s%s", profile, AU_APP_FOLDER_BLOCKLISTS, name ? "\\" : "", name ? name : "");
-    return n > 0 && (size_t)n < cap;
+    return au_win_profile_path(AU_APP_FOLDER_BLOCKLISTS, name, out, cap);
 }
 
 static bool bs_read(void *ctx, const char *name, const AuBlockMem *mem, uint8_t **data, size_t *len)

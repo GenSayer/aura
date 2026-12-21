@@ -188,6 +188,24 @@ static void list_one(void *ctx, const char *name, size_t size, uint32_t mtime)
     l->mtime = mtime;
 }
 
+typedef struct LongList {
+    int n;
+    bool c, s, other;
+} LongList;
+
+static void list_long(void *ctx, const char *name, size_t size, uint32_t mtime)
+{
+    LongList *l = ctx;
+    (void)mtime;
+    l->n++;
+    if (!strcmp(name, "c0123456789abcdef") && size == 4)
+        l->c = true;
+    else if (!strcmp(name, "0123456789abcdef0123456789abcd") && size == 1)
+        l->s = true;
+    else
+        l->other = true;
+}
+
 static void test_files(void)
 {
     char path[MAX_PATH * 2], tmp[MAX_PATH * 2 + 8];
@@ -267,6 +285,37 @@ static void test_files(void)
     f->remove(f->ctx, "Cache", "two");
     CHECK(!f->exists(f->ctx, "Cache", "two"));
     CHECK(port.wall_time(port.ctx) - au_win_wall_time() <= 1 && port.utc_offset(port.ctx) == au_win_utc_offset());
+
+    /* Win32s: 8.3 names on disk, the long ones in a listing. */
+    au_win.win32s = true;
+    snprintf(path, sizeof path, "%s\\profile32s", root);
+    CHECK(au_win_files_port(path, &port));
+    static const char cname[] = "c0123456789abcdef", sname[] = "0123456789abcdef0123456789abcd";
+    CHECK(f->make_folder(f->ctx, "Script Cache") && f->write(f->ctx, "Script Cache", cname, "abc", 3));
+    CHECK(f->write(f->ctx, "Script Cache", "Index", "i", 1) && f->write(f->ctx, "Script Cache", cname, "abcd", 4));
+    CHECK(f->rename(f->ctx, "Script Cache", "Index", sname));
+    CHECK(f->write(f->ctx, NULL, "Aura Preferences", "p", 1) && f->exists(f->ctx, NULL, "Aura Preferences"));
+    char dos_folder[AU_DOS_NAME_MAX], dos_file[AU_DOS_NAME_MAX];
+    au_dos_name("Script Cache", dos_folder);
+    au_dos_name(cname, dos_file);
+    snprintf(tmp, sizeof tmp, "%s\\%s\\%s", path, dos_folder, dos_file);
+    CHECK(file_is(tmp, "abcd", 4));
+    snprintf(tmp, sizeof tmp, "%s\\%s\\~AURA.TMP", path, dos_folder);
+    CHECK(!is_file(tmp));
+    LongList ll = {0};
+    f->list(f->ctx, "Script Cache", list_long, &ll);
+    CHECK(ll.n == 2 && ll.c && ll.s && !ll.other);
+    /* The names file is read again by a new run. */
+    for (int i = 0; i < n_names; i++)
+        au_dos_names_free(&names[i].t);
+    n_names = 0;
+    memset(&ll, 0, sizeof ll);
+    f->list(f->ctx, "Script Cache", list_long, &ll);
+    CHECK(ll.n == 2 && ll.c && ll.s && !ll.other);
+    char saved[32] = "Annual Report 2026.pdf";
+    au_win_short_suggestion(saved, sizeof saved);
+    CHECK(!strcmp(saved, "ANNUAL~1.PDF"));
+    au_win.win32s = false;
 
     if (old_windows) {
         /* No SHGetSpecialFolderPath: the profile is beside the program. */

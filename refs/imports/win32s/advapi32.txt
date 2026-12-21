@@ -1,0 +1,301 @@
+[13] ElfBackupEventLogFileW (0x2748a) <0> stub
+[29] LsaRetrievePrivateData (0x2749e) <0> stub
+[30] ElfOpenEventLogA (0x2749e) <0> stub
+[31] InitiateSystemShutdownA (0x274c6) <0> stub
+[54] RegisterServiceCtrlHandlerA (0x2748a) <0> stub
+[61] FindFirstFreeAce (0x2748a) <0> stub
+[62] AreAllAccessesGranted (0x2748a) <0> stub
+[67] StartServiceCtrlDispatcherW (0x27476) <0> stub
+[68] RegReplaceKeyA (0x274be) <0>
+[77] CreatePrivateObjectSecurity (0x274da) <0> stub
+[78] RegEnumKeyW (0x274be) <0>
+[109] EnumDependentServicesW (0x274da) <0> stub
+[117] GetServiceKeyNameW (0x274b2) <0> stub
+[127] RegSetValueA (0x26f17) <0>
+[136] GetUserNameW (0x2748a) <0> stub
+[137] RegDeleteKeyA (0x26f71) <0>
+[147] ChangeServiceConfigW (0x27522) <0> stub
+[148] RegSaveKeyA (0x274aa) <0>
+[156] LsaAddAccountRights (0x27476) <0> stub
+[163] LsaQuerySecurityObject (0x2749e) <0> stub
+[164] EnumServicesStatusA (0x274fa) <0> stub
+[171] PrivilegedServiceAuditAlarmA (0x274c6) <0> stub
+[181] GetPrivateObjectSecurity (0x274c6) <0> stub
+[200] LsaICLookupSids (0x274ee) <0> stub
+[201] DeregisterEventSource (0x27476) <0> stub
+[213] ElfOpenEventLogW (0x2749e) <0> stub
+[214] RegCreateKeyW (0x274aa) <0>
+[223] OpenBackupEventLogW (0x2748a) <0> stub
+[224] RegConnectRegistryW (0x274aa) <0>
+[243] LsaEnumeratePrivilegesOfAccount (0x2748a) <0> stub
+[250] RegEnumValueW (0x27506) <0>
+[262] LsaEnumeratePrivileges (0x274c6) <0> stub
+[272] AddAccessDeniedAce (0x274b2) <0> stub
+[280] SetServiceObjectSecurity (0x2749e) <0> stub
+[301] SystemFunction010 (0x2749e) <0> stub
+[313] SystemFunction020 (0x2749e) <0> stub
+[314] SystemFunction001 (0x2749e) <0> stub
+[315] GetSidIdentifierAuthority (0x27476) <0> stub
+[323] SystemFunction030 (0x2748a) <0> stub
+[324] SystemFunction011 (0x2749e) <0> stub
+[325] LsaLookupPrivilegeName (0x2749e) <0> stub
+[335] SystemFunction021 (0x2749e) <0> stub
+[336] SystemFunction002 (0x2749e) <0> stub
+[337] LsaSetInformationTrustedDomain (0x2749e) <0> stub
+[338] RegSetValueW (0x274d2) <0>
+[344] SystemFunction031 (0x2748a) <0> stub
+[345] SystemFunction012 (0x2749e) <0> stub
+[346] NotifyBootConfigStatus (0x27476) <0> stub
+[352] SystemFunction022 (0x2749e) <0> stub
+[353] SystemFunction003 (0x2748a) <0> stub
+[360] SystemFunction032 (0x2748a) <0> stub
+[361] SystemFunction013 (0x2749e) <0> stub
+[362] MapGenericMask (0x2748a) <0> stub
+[363] RegGetKeySecurity (0x274be) <0>
+[371] SystemFunction023 (0x2749e) <0> stub
+[372] SystemFunction004 (0x2749e) <0> stub
+[379] SystemFunction033 (0x2748a) <0> stub
+[380] SystemFunction014 (0x2749e) <0> stub
+[381] PrivilegedServiceAuditAlarmW (0x274c6) <0> stub
+[382] IsValidSid (0x27476) <0> stub
+[383] CloseEventLog (0x27476) <0> stub
+[390] RegQueryMultipleValuesW (0x274d2) <0>
+[391] SystemFunction024 (0x2749e) <0> stub
+[392] SystemFunction005 (0x2749e) <0> stub
+[393] LsaICLookupNames (0x274ee) <0> stub
+[400] SystemFunction015 (0x2749e) <0> stub
+[401] ElfOldestRecord (0x2748a) <0> stub
+[402] IsValidAcl (0x27476) <0> stub
+[403] CopySid (0x2749e) <0> stub
+[409] SystemFunction025 (0x2749e) <0> stub
+[410] SystemFunction006 (0x2748a) <0> stub
+[411] SetPrivateObjectSecurity (0x274c6) <0> stub
+[417] SystemFunction016 (0x2749e) <0> stub
+[422] SystemFunction026 (0x2749e) <0> stub
+[423] SystemFunction007 (0x2748a) <0> stub
+[424] RegOpenKeyA (0x26f35) <0>
+[436] SystemFunction017 (0x2749e) <0> stub
+[437] LsaLookupNames (0x274c6) <0> stub
+[445] SystemFunction027 (0x2749e) <0> stub
+[446] SystemFunction008 (0x2749e) <0> stub
+[457] SystemFunction018 (0x2749e) <0> stub
+[458] BackupEventLogA (0x2748a) <0> stub
+[463] SystemFunction028 (0x2748a) <0> stub
+[464] SystemFunction009 (0x2749e) <0> stub
+[465] AddAce (0x274c6) <0> stub
+[474] SystemFunction019 (0x2749e) <0> stub
+[475] LsaRemovePrivilegesFromAccount (0x2749e) <0> stub
+[476] RegSetKeySecurity (0x274aa) <0>
+[481] SystemFunction029 (0x2748a) <0> stub
+[482] ObjectOpenAuditAlarmA (0x2752e) <0> stub
+[501] EqualPrefixSid (0x2748a) <0> stub
+[523] OpenSCManagerW (0x2749e) <0> stub
+[539] GetKernelObjectSecurity (0x274c6) <0> stub
+[540] RegDeleteKeyW (0x27496) <0>
+[552] InitializeAcl (0x2749e) <0> stub
+[564] ElfOpenBackupEventLogW (0x2749e) <0> stub
+[572] AreAnyAccessesGranted (0x2748a) <0> stub
+[610] CloseServiceHandle (0x27476) <0> stub
+[611] GetSecurityDescriptorDacl (0x274b2) <0> stub
+[616] GetServiceDisplayNameW (0x274b2) <0> stub
+[625] LockServiceDatabase (0x27476) <0> stub
+[626] QueryServiceConfigW (0x274b2) <0> stub
+[635] ElfRegisterEventSourceA (0x2749e) <0> stub
+[647] LsaOpenTrustedDomain (0x274b2) <0> stub
+[648] ReportEventA (0x2750e) <0> stub
+[649] GetNumberOfEventLogRecords (0x2748a) <0> stub
+[658] RegQueryValueA (0xb41e) <0>
+[668] GetAclInformation (0x274b2) <0> stub
+[677] LsaCreateSecret (0x274b2) <0> stub
+[688] LsaGetQuotasForAccount (0x2748a) <0> stub
+[695] RegNotifyChangeKeyValue (0x274d2) <0>
+[706] RegisterEventSourceA (0x2748a) <0> stub
+[717] LsaQuerySecret (0x274c6) <0> stub
+[737] I_ScSetServiceBitsW (0x274c6) <0> stub
+[738] ElfNumberOfRecords (0x2748a) <0> stub
+[739] CreateServiceA (0x27542) <0> stub
+[745] SetKernelObjectSecurity (0x2749e) <0> stub
+[756] ObjectCloseAuditAlarmW (0x2749e) <0> stub
+[766] LookupAccountSidA (0x274ee) <0> stub
+[775] StartServiceCtrlDispatcherA (0x27476) <0> stub
+[783] LsaSetQuotasForAccount (0x2748a) <0> stub
+[784] LsaOpenAccount (0x274b2) <0> stub
+[785] ElfDeregisterEventSource (0x27476) <0> stub
+[786] RegEnumKeyA (0x26f62) <0>
+[791] LogonUserA (0x274da) <0> stub
+[792] StartServiceA (0x2749e) <0> stub
+[798] SetServiceStatus (0x2748a) <0> stub
+[806] SetSecurityDescriptorDacl (0x274b2) <0> stub
+[814] ElfCloseEventLog (0x27476) <0> stub
+[825] LsaAddPrivilegesToAccount (0x2748a) <0> stub
+[826] ReportEventW (0x2750e) <0> stub
+[842] RegReplaceKeyW (0x274be) <0>
+[848] ObjectOpenAuditAlarmW (0x2752e) <0> stub
+[852] SetAclInformation (0x274b2) <0> stub
+[853] ReadEventLogA (0x274ee) <0> stub
+[877] RegisterEventSourceW (0x2748a) <0> stub
+[896] ClearEventLogA (0x2748a) <0> stub
+[921] OpenBackupEventLogA (0x2748a) <0> stub
+[922] RegConnectRegistryA (0x274aa) <0>
+[954] RegUnLoadKeyA (0x27496) <0>
+[963] DuplicateToken (0x2749e) <0> stub
+[978] LsaCreateAccount (0x274b2) <0> stub
+[1009] RegQueryInfoKeyA (0x2753a) <0>
+[1053] GetSidSubAuthorityCount (0x27476) <0> stub
+[1063] GetSecurityDescriptorControl (0x2749e) <0> stub
+[1064] RegLoadKeyW (0x274aa) <0>
+[1068] RegQueryMultipleValuesA (0x274d2) <0>
+[1069] LsaSetTrustedDomainInformation (0x274b2) <0> stub
+[1077] RegQueryValueExA (0xb4e0) <0>
+[1088] ImpersonateNamedPipeClient (0x27476) <0> stub
+[1093] GetOldestEventLogRecord (0x2748a) <0> stub
+[1106] CreateProcessAsUserA (0x27522) <0> stub
+[1107] GetSecurityDescriptorSacl (0x274b2) <0> stub
+[1108] LookupPrivilegeNameA (0x274b2) <0> stub
+[1109] RegRestoreKeyA (0x274aa) <0>
+[1123] LookupAccountSidW (0x274ee) <0> stub
+[1124] QueryServiceLockStatusW (0x274b2) <0> stub
+[1136] AllocateLocallyUniqueId (0x27476) <0> stub
+[1145] RegDeleteValueW (0x27496) <0>
+[1155] LsaFreeMemory (0x27476) <0> stub
+[1156] StartServiceW (0x2749e) <0> stub
+[1176] OpenProcessToken (0x2749e) <0> stub
+[1177] RegSetValueExA (0xb507) <0>
+[1191] LsaGetSystemAccessAccount (0x2748a) <0> stub
+[1192] ObjectPrivilegeAuditAlarmA (0x274da) <0> stub
+[1193] IsTextUnicode (0x2749e) <0> stub
+[1194] RegQueryInfoKeyW (0x2753a) <0>
+[1202] LsaEnumerateTrustedDomains (0x274c6) <0> stub
+[1203] RegOpenKeyExA (0xb531) <0>
+[1222] ReadEventLogW (0x274ee) <0> stub
+[1233] RegCreateKeyExW (0x2751a) <0>
+[1241] LsaQueryInfoTrustedDomain (0x2749e) <0> stub
+[1242] ElfReadEventLogA (0x274ee) <0> stub
+[1245] LsaNtStatusToWinError (0x27476) <0> stub
+[1252] RegQueryValueExW (0x274e6) <0>
+[1256] LsaQueryInformationPolicy (0x2749e) <0> stub
+[1263] ElfReportEventW (0x2752e) <0> stub
+[1277] CreateProcessAsUserW (0x27522) <0> stub
+[1278] LsaSetSystemAccessAccount (0x2748a) <0> stub
+[1279] AccessCheckAndAuditAlarmA (0x27522) <0> stub
+[1280] QueryServiceConfigA (0x274b2) <0> stub
+[1281] LookupPrivilegeNameW (0x274b2) <0> stub
+[1290] GetSecurityDescriptorLength (0x27476) <0> stub
+[1296] SetSecurityDescriptorSacl (0x274b2) <0> stub
+[1302] LsaEnumerateAccounts (0x274c6) <0> stub
+[1303] LookupAccountNameA (0x274ee) <0> stub
+[1308] RegUnLoadKeyW (0x27496) <0>
+[1312] LsaClearAuditLog (0x27476) <0> stub
+[1323] RevertToSelf (0x2746c) <0> stub
+[1352] LsaEnumerateAccountsWithUserRight (0x274b2) <0> stub
+[1358] MakeAbsoluteSD (0x27522) <0> stub
+[1359] RegQueryValueW (0x274be) <0>
+[1379] I_ScSetServiceBitsA (0x274c6) <0> stub
+[1389] QueryWindows31FilesMigration (0x27476) <0> stub
+[1397] LsaEnumerateAccountRights (0x274b2) <0> stub
+[1398] LookupPrivilegeDisplayNameW (0x274c6) <0> stub
+[1406] ElfReadEventLogW (0x274ee) <0> stub
+[1417] LsaOpenPolicy (0x274b2) <0> stub
+[1418] OpenServiceA (0x2749e) <0> stub
+[1428] LsaClose (0x27476) <0> stub
+[1434] ElfBackupEventLogFileA (0x2748a) <0> stub
+[1444] AllocateAndInitializeSid (0x27522) <0> stub
+[1451] NotifyChangeEventLog (0x2748a) <0> stub
+[1452] GetSidSubAuthority (0x2748a) <0> stub
+[1453] CreateServiceW (0x27542) <0> stub
+[1470] ElfClearEventLogFileA (0x2748a) <0> stub
+[1475] QueryServiceStatus (0x2748a) <0> stub
+[1496] LogonUserW (0x274da) <0> stub
+[1497] LsaOpenSecret (0x274b2) <0> stub
+[1498] OpenEventLogA (0x2748a) <0> stub
+[1503] InitiateSystemShutdownW (0x274c6) <0> stub
+[1520] RegisterServiceCtrlHandlerW (0x2748a) <0> stub
+[1521] EnumDependentServicesA (0x274da) <0> stub
+[1522] RegEnumKeyExA (0x27506) <0>
+[1530] AccessCheck (0x274fa) <0> stub
+[1532] GetServiceKeyNameA (0x274b2) <0> stub
+[1540] SynchronizeWindows31FilesAndWindowsNTRegistry (0x274b2) <0> stub
+[1541] GetSecurityDescriptorGroup (0x2749e) <0> stub
+[1542] RegOpenKeyExW (0x274d2) <0>
+[1568] SetThreadToken (0x2748a) <0> stub
+[1569] IsValidSecurityDescriptor (0x27476) <0> stub
+[1592] OpenServiceW (0x2749e) <0> stub
+[1593] MakeSelfRelativeSD (0x2749e) <0> stub
+[1608] LsaQueryTrustedDomainInfo (0x274b2) <0> stub
+[1609] ClearEventLogW (0x2748a) <0> stub
+[1620] AbortSystemShutdownA (0x27476) <0> stub
+[1621] UnlockServiceDatabase (0x27476) <0> stub
+[1622] RegSaveKeyW (0x274aa) <0>
+[1632] AccessCheckAndAuditAlarmW (0x27522) <0> stub
+[1639] EnumServicesStatusW (0x274fa) <0> stub
+[1640] GetAce (0x2749e) <0> stub
+[1641] InitializeSid (0x2749e) <0> stub
+[1657] LsaLookupPrivilegeDisplayName (0x274b2) <0> stub
+[1658] AddAccessAllowedAce (0x274b2) <0> stub
+[1690] ImpersonateLoggedOnUser (0x27476) <0> stub
+[1708] LsaLookupSids (0x274c6) <0> stub
+[1709] RegLoadKeyA (0x274aa) <0>
+[1718] LsaLookupPrivilegeValue (0x2749e) <0> stub
+[1719] AdjustTokenPrivileges (0x274da) <0> stub
+[1720] GetSidLengthRequired (0x27476) <0> stub
+[1721] LookupPrivilegeValueA (0x2749e) <0> stub
+[1733] AdjustTokenGroups (0x274da) <0> stub
+[1734] AddAuditAccessAce (0x274da) <0> stub
+[1742] SetServiceBits (0x274b2) <0> stub
+[1766] SetSecurityDescriptorGroup (0x2749e) <0> stub
+[1775] GetFileSecurityA (0x274c6) <0> stub
+[1786] LsaCreateTrustedDomain (0x274b2) <0> stub
+[1796] FreeSid (0x27476) <0> stub
+[1806] QueryServiceLockStatusA (0x274b2) <0> stub
+[1825] RegDeleteValueA (0x27496) <0>
+[1840] AbortSystemShutdownW (0x27476) <0> stub
+[1849] DeleteService (0x27476) <0> stub
+[1850] RegRestoreKeyW (0x274aa) <0>
+[1863] ElfClearEventLogFileW (0x2748a) <0> stub
+[1868] LsaRemoveAccountRights (0x274c6) <0> stub
+[1869] DeleteAce (0x2748a) <0> stub
+[1879] QueryServiceObjectSecurity (0x274c6) <0> stub
+[1890] OpenEventLogW (0x2748a) <0> stub
+[1894] RegOpenKeyW (0x274aa) <0>
+[1895] RegCreateKeyExA (0xb546) <0>
+[1905] RegSetValueExW (0x274e6) <0>
+[1906] RegCloseKey (0x26f44) <0>
+[1907] RegEnumKeyExW (0x27506) <0>
+[1915] ObjectPrivilegeAuditAlarmW (0x274da) <0> stub
+[1916] BackupEventLogW (0x2748a) <0> stub
+[1917] OpenSCManagerA (0x2749e) <0> stub
+[1937] ElfReportEventA (0x2752e) <0> stub
+[1938] GetTokenInformation (0x274c6) <0> stub
+[1951] ElfOpenBackupEventLogA (0x2749e) <0> stub
+[1952] GetFileSecurityW (0x274c6) <0> stub
+[1953] GetSecurityDescriptorOwner (0x2749e) <0> stub
+[1965] ElfChangeNotify (0x2748a) <0> stub
+[1966] DestroyPrivateObjectSecurity (0x27476) <0> stub
+[1967] ImpersonateSelf (0x27476) <0> stub
+[1975] SetFileSecurityA (0x2749e) <0> stub
+[1985] LsaStorePrivateData (0x2749e) <0> stub
+[2014] LsaSetSecret (0x2749e) <0> stub
+[2015] ControlService (0x2749e) <0> stub
+[2024] GetServiceDisplayNameA (0x274b2) <0> stub
+[2025] RegCreateKeyA (0x26f53) <0>
+[2041] EqualSid (0x2748a) <0> stub
+[2042] InitializeSecurityDescriptor (0x2748a) <0> stub
+[2052] GetLengthSid (0x27476) <0> stub
+[2061] LookupAccountNameW (0x274ee) <0> stub
+[2062] RegEnumValueA (0x27506) <0>
+[2071] PrivilegeCheck (0x2749e) <0> stub
+[2086] LsaDeleteTrustedDomain (0x2748a) <0> stub
+[2097] LookupPrivilegeDisplayNameA (0x274c6) <0> stub
+[2109] LsaSetSecurityObject (0x2749e) <0> stub
+[2110] ElfRegisterEventSourceW (0x2749e) <0> stub
+[2111] LookupPrivilegeValueW (0x2749e) <0> stub
+[2124] LsaDelete (0x27476) <0> stub
+[2131] LsaSetInformationPolicy (0x2749e) <0> stub
+[2132] GetUserNameA (0x2748a) <0> stub
+[2138] ChangeServiceConfigA (0x27522) <0> stub
+[2139] OpenThreadToken (0x274b2) <0> stub
+[2149] SetTokenInformation (0x274b2) <0> stub
+[2159] SetSecurityDescriptorOwner (0x2749e) <0> stub
+[2160] SetFileSecurityW (0x2749e) <0> stub
+[2161] ObjectCloseAuditAlarmA (0x2749e) <0> stub
+[2171] RegFlushKey (0x27482) <0>

@@ -65,8 +65,7 @@ static void add_system_fonts(AuFontSet *set)
     if (!font_folder(dir, sizeof dir))
         return;
     signature(dir, sig, sizeof sig);
-    const char *profile = au_win_profile_dir();
-    bool cache = profile && *profile && snprintf(idx, sizeof idx, "%s\\%s", profile, INDEX_NAME) < (int)sizeof idx;
+    bool cache = au_win_profile_path(NULL, INDEX_NAME, idx, sizeof idx);
     char *text = NULL;
     size_t len = 0;
     if (cache && au_platform_read_file(idx, &text, &len) && (len < strlen(sig) || memcmp(text, sig, strlen(sig)))) {

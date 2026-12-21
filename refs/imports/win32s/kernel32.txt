@@ -1,0 +1,631 @@
+[9] LockFileEx (0x27229) <0> stub
+[10] GetLocaleInfoA (0x1d33c) <0>
+[11] OpenFileMappingW (0x27205) <0> stub
+[17] HeapExtend (0x27211) <0> stub
+[18] GetTempFileNameA (0xc290) <0>
+[26] GetConsoleCP (0x271d4) <0> stub
+[27] CreateProcessA (0x3f14) <0>
+[28] GetExitCodeThread (0x1100) <0>
+[40] IsDebuggerPresent (0x271d4) <0> stub
+[41] GetTapePosition (0x2721d) <0> stub
+[42] EnumResourceLanguagesA (0x10764) <0>
+[43] GlobalUnlock (0x242bb) <0>
+[50] CreateRemoteThread (0x27235) <0> stub
+[51] DisconnectNamedPipe (0x271de) <0> stub
+[58] HeapFree (0x2da8) <0>
+[65] GetTapeStatus (0x27205) <0> stub
+[75] EnumDateFormatsA (0x1dc65) <0>
+[76] Sleep (0x24670) <0>
+[87] VDMOperationStarted (0x271de) <0> stub
+[88] SetConsoleHardwareState (0x27205) <0> stub
+[89] GetConsoleFontInfo (0x27211) <0> stub
+[90] GetConsoleAliasesW (0x27205) <0> stub
+[91] lstrcatA (0x64f9) <0>
+[95] CreateConsoleScreenBuffer (0x2721d) <0> stub
+[96] WinExec (0x4f8f) <0>
+[97] SetEndOfFile (0xc25c) <0>
+[102] lstrcpy (0x64b3) <0>
+[103] _lclose (0xc60c) <0>
+[113] GetStringTypeA (0x1dc97) <0>
+[114] GetFileInformationByHandle (0x55a2) <0>
+[115] IsBadWritePtr (0x13160) <0>
+[126] OutputDebugStringA (0x4015) <0>
+[133] RegisterWaitForInputIdle (0x271de) <0> stub
+[134] GetProcessHeaps (0x271f9) <0> stub
+[135] UnhandledExceptionFilter (0x409e) <0>
+[140] GetNextVDMCommand (0x271de) <0> stub
+[141] GetCurrentConsoleFont (0x27205) <0> stub
+[143] EnumTimeFormatsA (0x1dc4e) <0>
+[144] WriteConsoleW (0x2721d) <0> stub
+[145] lstrcmpiW (0x5770) <0>
+[146] GetVersionExA (0x56cb) <0>
+[153] ExpungeConsoleCommandHistoryW (0x271de) <0> stub
+[154] lstrlenW (0x584d) <0>
+[155] GetPrivateProfileSectionA (0x48e4) <0>
+[161] WriteConsoleInputA (0x27211) <0> stub
+[162] VirtualQueryEx (0x39c2) <0>
+[169] GenerateConsoleCtrlEvent (0x271f9) <0> stub
+[170] ContinueDebugEvent (0x2437e) <0>
+[180] GetNamedPipeInfo (0x2721d) <0> stub
+[184] DefineDosDeviceW (0x27205) <0> stub
+[185] CreateDirectoryW (0x271f9) <0> stub
+[186] CreateSemaphoreA (0x27211) <0> stub
+[187] GlobalLock (0x242ac) <0>
+[189] GetBinaryTypeW (0x271f9) <0> stub
+[192] PeekConsoleInputA (0x27211) <0> stub
+[197] GetVolumeInformationA (0xf1f8) <0>
+[198] GetTempFileNameW (0x27211) <0> stub
+[206] SetConsoleCommandHistoryMode (0x271de) <0> stub
+[209] SetLocaleInfoA (0x1d427) <0>
+[210] FindNextFileW (0x271f9) <0> stub
+[211] ExpandEnvironmentStringsA (0x27205) <0> stub
+[212] GetCurrentThreadId (0xcc10) <0>
+[221] lstrcmpA (0x5790) <0>
+[222] CreateMutexA (0x6355) <0>
+[231] LCMapStringA (0x1d191) <0>
+[232] SetConsoleCP (0x271de) <0> stub
+[233] SetConsoleTextAttribute (0x271f9) <0> stub
+[234] SetConsoleActiveScreenBuffer (0x271de) <0> stub
+[238] PrepareTape (0x27205) <0> stub
+[239] SetTapePosition (0x27229) <0> stub
+[240] CreateFileMappingA (0x12c10) <0>
+[241] VirtualProtect (0x385f) <0>
+[242] GlobalUnfix (0x24571) <0>
+[269] EnumSystemCodePagesA (0x1de97) <0>
+[270] EnumDateFormatsW (0x27205) <0> stub
+[271] _lopen (0xc474) <0>
+[277] SetConsoleNumberOfCommandsA (0x271f9) <0> stub
+[278] ReadConsoleInputW (0x27211) <0> stub
+[279] lstrcatW (0x58c5) <0>
+[286] GetSystemPowerStatus (0x2721d) <0> stub
+[294] HeapWalk (0x271f9) <0> stub
+[295] lstrcmpi (0x57ed) <0>
+[296] VirtualUnlock (0x3a97) <0>
+[297] GetFullPathNameA (0xcd8c) <0>
+[298] TlsGetValue (0xca0c) <0>
+[299] ReadFile (0xbab4) <0>
+[300] DeleteCriticalSection (0x4e39) <0>
+[309] WriteProfileStringW (0x27205) <0> stub
+[310] GetEnvironmentVariableW (0x27205) <0> stub
+[311] ExitProcess (0x6360) <0>
+[312] MulDiv (0x1146) <0>
+[322] GetTempPathA (0x125b8) <0>
+[343] WritePrivateProfileSectionA (0x4cc8) <0>
+[350] EnumTimeFormatsW (0x27205) <0> stub
+[351] MapViewOfFileEx (0x12e8c) <0>
+[358] GetEnvironmentStringsW (0x271d4) <0> stub
+[359] ClearCommBreak (0x271de) <0> stub
+[367] GetPriorityClass (0x271de) <0> stub
+[368] GetCurrentDirectoryA (0xf814) <0>
+[369] DosDateTimeToFileTime (0xe84c) <0>
+[398] GetProfileSectionW (0x27205) <0> stub
+[399] CreateSemaphoreW (0x27211) <0> stub
+[408] GetCommandLineW (0x271d4) <0> stub
+[413] FindNextChangeNotification (0x271de) <0> stub
+[414] TlsSetValue (0xca48) <0>
+[415] _lcreat (0xc52c) <0>
+[432] HeapCompact (0x271f9) <0> stub
+[433] lstrcmpW (0x5750) <0>
+[434] CreateMutexW (0x27205) <0> stub
+[442] RtlFillMemory (0x63e4) <0>
+[443] LCMapStringW (0x27229) <0> stub
+[444] GlobalMemoryStatus (0x564c) <0>
+[456] GetTickCount (0x24203) <0>
+[462] VirtualAlloc (0x371a) <0>
+[472] RtlMoveMemory (0x6454) <0>
+[473] FillConsoleOutputCharacterA (0x2721d) <0> stub
+[480] EnumSystemCodePagesW (0x271f9) <0> stub
+[488] TrimVirtualBuffer (0x6920) <0>
+[489] GetProcessAffinityMask (0xccf4) <0>
+[490] EndUpdateResourceA (0x271f9) <0> stub
+[498] FoldStringW (0x2721d) <0> stub
+[499] GetTimeZoneInformation (0x552a) <0>
+[504] WritePrivateProfileStringW (0x27211) <0> stub
+[505] LoadLibraryExA (0x4532) <0>
+[506] GetFullPathNameW (0x27211) <0> stub
+[507] CallNamedPipeW (0x27235) <0> stub
+[514] BuildCommDCBA (0x271f9) <0> stub
+[521] GetBinaryType (0x271f9) <0> stub
+[522] GetTempPathW (0x271f9) <0> stub
+[530] SetEnvironmentVariableW (0x271f9) <0> stub
+[531] OpenEventW (0x27205) <0> stub
+[538] RemoveDirectoryA (0xfaf4) <0>
+[549] WaitForDebugEvent (0x5353) <0>
+[550] SetErrorMode (0x242ca) <0>
+[551] GetVersionExW (0x271de) <0> stub
+[557] lstrcpynA (0x64c8) <0>
+[558] GetPrivateProfileSectionW (0x27211) <0> stub
+[559] GetFileAttributesA (0xbf80) <0>
+[560] OpenSemaphoreA (0x27205) <0> stub
+[561] TlsFree (0xca84) <0>
+[567] DisableThreadLibraryCalls (0x271de) <0> stub
+[569] GetCurrentDirectoryW (0x271f9) <0> stub
+[570] _llseek (0xc620) <0>
+[571] WaitForMultipleObjects (0x27211) <0> stub
+[576] SetConsoleWindowInfo (0x27205) <0> stub
+[577] ConnectNamedPipe (0x271f9) <0> stub
+[578] GetFileTime (0xeee4) <0>
+[579] ExitThread (0x6360) <0>
+[586] GetStringTypeExA (0x1dc7c) <0>
+[587] ReadConsoleOutputAttribute (0x2721d) <0> stub
+[588] SetPriorityClass (0x271f9) <0> stub
+[589] SetCurrentDirectoryA (0xf86c) <0>
+[590] GetMailslotInfo (0x27229) <0> stub
+[596] GetConsoleAliasA (0x27211) <0> stub
+[602] PeekConsoleInputW (0x27211) <0> stub
+[607] SetFileApisToANSI (0xc92c) <0>
+[608] GetPrivateProfileSectionNamesW (0x27205) <0> stub
+[609] GetVolumeInformationW (0x27250) <0> stub
+[613] SetSystemPowerState (0x271f9) <0> stub
+[614] FlushConsoleInputBuffer (0x271de) <0> stub
+[615] ExpandEnvironmentStringsW (0x27205) <0> stub
+[620] EnumSystemLocalesA (0x1de83) <0>
+[621] GetSystemDefaultLangID (0x16318) <0>
+[622] CompareStringA (0x1cf30) <0>
+[623] LocalFree (0x6158) <0>
+[631] GetConsoleInputWaitHandle (0x271d4) <0> stub
+[632] EnumResourceNamesW (0x27211) <0> stub
+[633] LocalSize (0x5f70) <0>
+[642] FreeConsole (0x271d4) <0> stub
+[643] WaitForSingleObjectEx (0x27205) <0> stub
+[644] GetProfileIntA (0x50b2) <0>
+[645] FindFirstFileA (0xd490) <0>
+[646] GlobalDeleteAtom (0x24252) <0>
+[656] AddAtomA (0x24544) <0>
+[657] TerminateThread (0x271f9) <0> stub
+[664] OpenProfileUserMapping (0x271d4) <0> stub
+[665] IsValidCodePage (0x18410) <0>
+[666] GlobalGetAtomNameA (0x24562) <0>
+[667] BeginUpdateResourceA (0x271f9) <0> stub
+[676] GetEnvironmentStrings (0x33f8) <0>
+[683] IsBadHugeReadPtr (0x1314c) <0>
+[684] PeekNamedPipe (0x27229) <0> stub
+[685] GlobalCompact (0x2458f) <0>
+[687] GetCompressedFileSizeA (0x271f9) <0> stub
+[692] MoveFileExW (0x27205) <0> stub
+[693] ScrollConsoleScreenBufferW (0x2721d) <0> stub
+[694] CompareFileTime (0xf008) <0>
+[702] WritePrivateProfileStructA (0x2721d) <0> stub
+[703] SetTimeZoneInformation (0x271de) <0> stub
+[704] SizeofResource (0x10254) <0>
+[714] WaitNamedPipeW (0x271f9) <0> stub
+[715] GetCommState (0x271f9) <0> stub
+[716] LocalLock (0x5cf0) <0>
+[720] LocalShrink (0x6294) <0>
+[727] ExitVDM (0x271f9) <0> stub
+[728] RemoveDirectoryW (0x271de) <0> stub
+[729] GetCommTimeouts (0x271f9) <0> stub
+[736] LocalCompact (0x6280) <0>
+[744] QueryDosDeviceW (0x27205) <0> stub
+[748] GetQueuedCompletionStatus (0x2721d) <0> stub
+[749] GetConsoleFontSize (0x271f9) <0> stub
+[750] GetSystemDirectoryW (0x271f9) <0> stub
+[751] LockFile (0xbd90) <0>
+[753] SetFileAttributesA (0xbedc) <0>
+[754] GlobalAddAtomW (0x271de) <0> stub
+[755] GetProfileStringA (0x24212) <0>
+[763] GetStringTypeExW (0x2721d) <0> stub
+[764] SetCurrentDirectoryW (0x271de) <0> stub
+[765] EscapeCommFunction (0x271f9) <0> stub
+[771] VDMConsoleOperation (0x271f9) <0> stub
+[772] GetConsoleAliasW (0x27211) <0> stub
+[773] CreateMailslotW (0x27211) <0> stub
+[774] SetFileTime (0xef74) <0>
+[777] HeapQueryTagW (0x2721d) <0> stub
+[778] GetNumberFormatA (0x1d774) <0>
+[779] GetLocaleInfoW (0x27211) <0> stub
+[780] SetMailslotInfo (0x271f9) <0> stub
+[781] SetVolumeLabelW (0x271f9) <0> stub
+[788] GetConsoleAliasExesLengthA (0x271d4) <0> stub
+[796] SetFileApisToOEM (0xc920) <0>
+[797] CreateProcessW (0x2725c) <0> stub
+[803] EnumResourceLanguagesW (0x2721d) <0> stub
+[804] CreateFileW (0x27241) <0> stub
+[805] WriteFile (0xbc28) <0>
+[812] WriteConsoleOutputW (0x2721d) <0> stub
+[813] GlobalFix (0x24580) <0>
+[822] ConsoleMenuControl (0x27205) <0> stub
+[824] GlobalSize (0x245ad) <0>
+[828] QueryWin31IniFilesMappedToRegistry (0x27211) <0> stub
+[829] IsBadStringPtrW (0x13308) <0>
+[830] SleepEx (0x271f9) <0> stub
+[831] GetModuleFileNameA (0x35c6) <0>
+[832] AddAtomW (0x271de) <0> stub
+[833] GetThreadSelectorEntry (0x52bc) <0>
+[836] BuildCommDCBAndTimeoutsA (0x27205) <0> stub
+[837] GetProcessTimes (0x2721d) <0> stub
+[838] WriteTapemark (0x27211) <0> stub
+[839] BeginUpdateResourceW (0x271f9) <0> stub
+[851] FormatMessageA (0x67c8) <0>
+[856] ExtendVirtualBuffer (0x68bc) <0>
+[858] SetUnhandledExceptionFilter (0x41bd) <0>
+[859] LocalUnlock (0x5e88) <0>
+[864] FindResourceExW (0x27211) <0> stub
+[873] WriteConsoleOutputAttribute (0x2721d) <0> stub
+[874] BuildCommDCBW (0x271f9) <0> stub
+[875] TransactNamedPipe (0x27235) <0> stub
+[876] SetNamedPipeHandleState (0x27211) <0> stub
+[882] GetUserDefaultLangID (0x1631f) <0>
+[883] GetStringTypeW (0x27211) <0> stub
+[884] GetNumberOfConsoleMouseButtons (0x271de) <0> stub
+[885] DeleteFileW (0x271de) <0> stub
+[886] OpenMutexA (0x27205) <0> stub
+[893] GetLargestConsoleWindowSize (0x271de) <0> stub
+[894] OutputDebugStringW (0x271de) <0> stub
+[895] VirtualQuery (0x391f) <0>
+[902] SetCommState (0x271f9) <0> stub
+[904] GlobalFlags (0x245bc) <0>
+[912] CreateIoCompletionPort (0x27211) <0> stub
+[919] lstrcpynW (0x27205) <0> stub
+[920] SetCommTimeouts (0x271f9) <0> stub
+[926] WriteConsoleInputW (0x27211) <0> stub
+[927] CreateTapePartition (0x27211) <0> stub
+[935] GetSystemTimeAdjustment (0x27205) <0> stub
+[936] GetConsoleCommandHistoryLengthW (0x271de) <0> stub
+[937] GetFileType (0xc0dc) <0>
+[943] SetConsoleMenuClose (0x271de) <0> stub
+[944] RtlZeroMemory (0x6430) <0>
+[945] IsValidLocale (0x161b0) <0>
+[946] ReadConsoleA (0x2721d) <0> stub
+[947] GetCurrentProcessId (0xccc4) <0>
+[951] lstrcpyA (0x64b3) <0>
+[952] ReadProcessMemory (0x1040) <0>
+[953] GlobalWire (0x242ac) <0>
+[961] GetNumberFormatW (0x27229) <0> stub
+[962] GetSystemTime (0x41e4) <0>
+[965] VerifyConsoleIoHandle (0x271de) <0> stub
+[966] GetDateFormatA (0x1d60e) <0>
+[972] SetLocaleInfoW (0x176a1) <0>
+[975] GetShortPathNameA (0xcd2c) <0>
+[976] SetConsoleCtrlHandler (0x271f9) <0> stub
+[977] OpenFile (0xc670) <0>
+[986] VirtualBufferExceptionHandler (0x27205) <0> stub
+[987] WriteProfileStringA (0x242d9) <0>
+[988] GetEnvironmentVariableA (0x1265c) <0>
+[989] EnumResourceTypesA (0x102ec) <0>
+[990] GetFileSize (0xc218) <0>
+[991] HeapValidate (0x3244) <0>
+[1005] GetTimeFormatA (0x1d4a8) <0>
+[1006] CreateFileMappingW (0x27229) <0> stub
+[1007] VirtualFree (0x37c4) <0>
+[1008] GlobalUnWire (0x242bb) <0>
+[1017] BackupWrite (0x27235) <0> stub
+[1022] BuildCommDCBAndTimeoutsW (0x27205) <0> stub
+[1023] GetComputerNameA (0x271f9) <0> stub
+[1024] InitializeCriticalSection (0x4e30) <0>
+[1036] GetProcessHeap (0x33a3) <0>
+[1043] ConvertDefaultLocale (0x16211) <0>
+[1044] GetSystemInfo (0x32bc) <0>
+[1050] SetLastConsoleEventActive (0x271d4) <0> stub
+[1051] ClearCommError (0x27205) <0> stub
+[1052] FindClose (0xd6d0) <0>
+[1060] UpdateResourceW (0x27229) <0> stub
+[1061] CreateDirectoryExA (0x27205) <0> stub
+[1062] HeapCreate (0x62a8) <0>
+[1067] lstrcpyn (0x64c8) <0>
+[1076] CopyFileA (0xf4c8) <0>
+[1083] InvalidateConsoleDIBits (0x271f9) <0> stub
+[1084] GetCommandLineA (0x33ec) <0>
+[1085] SystemTimeToFileTime (0xeac0) <0>
+[1086] InitAtomTable (0x24508) <0>
+[1087] FreeLibrary (0x460f) <0>
+[1091] GetThreadPriority (0x271de) <0> stub
+[1092] TerminateProcess (0x271f9) <0> stub
+[1097] IsDBCSLeadByteEx (0x18596) <0>
+[1102] GetOEMCP (0x1845f) <0>
+[1103] WriteProcessMemory (0x106c) <0>
+[1104] HeapReAlloc (0x284c) <0>
+[1117] GetProfileStringW (0x2721d) <0> stub
+[1122] ReadConsoleW (0x2721d) <0> stub
+[1130] SetSystemTimeAdjustment (0x271f9) <0> stub
+[1131] GetDefaultCommConfigA (0x27205) <0> stub
+[1134] lstrcpyW (0x582b) <0>
+[1135] GetDriveTypeA (0x24270) <0>
+[1143] FreeLibraryAndExitThread (0x271f9) <0> stub
+[1151] MultiByteToWideChar (0x18628) <0>
+[1152] SetHandleCount (0x24306) <0>
+[1160] FoldStringA (0x1dd2a) <0>
+[1161] SearchPathW (0x27229) <0> stub
+[1162] GetPrivateProfileStringA (0x24221) <0>
+[1163] FindAtomA (0x24535) <0>
+[1164] FlushFileBuffers (0xc1a8) <0>
+[1165] SetSystemTime (0x434a) <0>
+[1173] RegisterConsoleVDM (0x27268) <0> stub
+[1174] EnumCalendarInfoA (0x1dc34) <0>
+[1175] GetThreadTimes (0x2721d) <0> stub
+[1190] GetDiskFreeSpaceA (0xf37c) <0>
+[1200] IsBadHugeWritePtr (0x13230) <0>
+[1201] SetEnvironmentVariableA (0x12730) <0>
+[1208] ReadConsoleOutputCharacterW (0x2721d) <0> stub
+[1209] GetComputerNameW (0x271f9) <0> stub
+[1210] FindFirstChangeNotificationA (0x27205) <0> stub
+[1211] CreateThread (0x27229) <0> stub
+[1217] CmdBatNotification (0x271de) <0> stub
+[1218] SetComputerNameA (0x271de) <0> stub
+[1219] EndUpdateResourceW (0x271f9) <0> stub
+[1220] CreateNamedPipeA (0x27250) <0> stub
+[1237] GetCurrencyFormatA (0x1d9a9) <0>
+[1238] WriteConsoleOutputCharacterA (0x2721d) <0> stub
+[1239] GetConsoleScreenBufferInfo (0x271f9) <0> stub
+[1240] LoadLibraryExW (0x27205) <0> stub
+[1249] GetThreadContext (0x1098) <0>
+[1255] RegisterWowBaseHandlers (0x271de) <0> stub
+[1262] GetThreadLocale (0x1626a) <0>
+[1268] UnlockFileEx (0x2721d) <0> stub
+[1269] GetStartupInfoW (0x271de) <0> stub
+[1272] GetVDMCurrentDirectories (0x271f9) <0> stub
+[1273] GetNumberOfConsoleInputEvents (0x271f9) <0> stub
+[1274] GetFileAttributesW (0x271ea) <0> stub
+[1275] OpenSemaphoreW (0x27205) <0> stub
+[1276] SetThreadPriority (0x271f9) <0> stub
+[1289] CloseProfileUserMapping (0x271d4) <0> stub
+[1299] FillConsoleOutputAttribute (0x2721d) <0> stub
+[1300] GetProcAddress (0x4432) <0>
+[1306] lstrlen (0x650e) <0>
+[1307] _hwrite (0xc5f4) <0>
+[1320] SetDefaultCommConfigA (0x27205) <0> stub
+[1321] ReadConsoleOutputA (0x2721d) <0> stub
+[1322] VirtualLock (0x39da) <0>
+[1327] GetPrivateProfileStringW (0x27229) <0> stub
+[1331] GetShortPathNameW (0x27205) <0> stub
+[1332] FreeEnvironmentStringsW (0x271de) <0> stub
+[1333] MoveFileExA (0x27205) <0> stub
+[1334] EnumSystemLocalesW (0x271f9) <0> stub
+[1335] CompareStringW (0x27229) <0> stub
+[1336] InterlockedDecrement (0x53bb) <0>
+[1347] AreFileApisANSI (0xc930) <0>
+[1348] GetProfileIntW (0x27205) <0> stub
+[1349] FindFirstFileW (0x271f9) <0> stub
+[1357] SetFilePointer (0xc080) <0>
+[1366] ShowConsoleCursor (0x271f9) <0> stub
+[1367] QueryPerformanceFrequency (0x5217) <0>
+[1368] FindFirstChangeNotificationW (0x27205) <0> stub
+[1369] GlobalGetAtomNameW (0x27205) <0> stub
+[1370] LoadModule (0x4e3c) <0>
+[1383] QueryDosDeviceA (0x27205) <0> stub
+[1384] GetUserDefaultLCID (0x1632c) <0>
+[1385] SetComputerNameW (0x271de) <0> stub
+[1386] CreateNamedPipeW (0x27250) <0> stub
+[1387] HeapSize (0x3074) <0>
+[1388] GetLastError (0x1037) <0>
+[1392] GetConsoleCommandHistoryA (0x27205) <0> stub
+[1393] GetCompressedFileSizeW (0x271f9) <0> stub
+[1394] GlobalFindAtomW (0x271de) <0> stub
+[1395] GetSystemDirectoryA (0x24553) <0>
+[1396] DebugBreak (0x103e) <0>
+[1404] WriteConsoleOutputCharacterW (0x2721d) <0> stub
+[1405] LocalReAlloc (0x5acc) <0>
+[1412] WritePrivateProfileStructW (0x2721d) <0> stub
+[1413] GetCPInfo (0x18465) <0>
+[1414] VerLanguageNameA (0x16381) <0>
+[1415] GetCurrentProcess (0xd964) <0>
+[1416] LocalHandle (0x5de0) <0>
+[1425] lstrcat (0x64f9) <0>
+[1426] CreateMailslotA (0x27211) <0> stub
+[1427] CopyFileW (0x27205) <0> stub
+[1431] GetConsoleTitleA (0x271f9) <0> stub
+[1432] SetVolumeLabelA (0x271f9) <0> stub
+[1433] GlobalHandle (0x2459e) <0>
+[1439] GetHandleInformation (0x271f9) <0> stub
+[1440] WriteProfileSectionA (0x4b66) <0>
+[1441] _lwrite (0xc5a0) <0>
+[1442] SetThreadContext (0x10cc) <0>
+[1443] LocalAlloc (0x5900) <0>
+[1448] CloseConsoleHandle (0x271de) <0> stub
+[1449] GetProcessVersion (0x571b) <0>
+[1450] EnterCriticalSection (0x4e33) <0>
+[1455] MoveFileA (0xf6ac) <0>
+[1456] CreateFileA (0xb8b8) <0>
+[1457] GetLogicalDriveStringsW (0x271f9) <0> stub
+[1458] SetThreadLocale (0x16273) <0>
+[1459] GetVersion (0x52aa) <0>
+[1464] WriteConsoleOutputA (0x2721d) <0> stub
+[1465] GetCommProperties (0x271f9) <0> stub
+[1468] SetVDMCurrentDirectories (0x271f9) <0> stub
+[1469] SetFileAttributesW (0x271f9) <0> stub
+[1473] IsBadStringPtrA (0x13258) <0>
+[1474] GetNamedPipeHandleStateA (0x27235) <0> stub
+[1479] PostQueuedCompletionStatus (0x27211) <0> stub
+[1480] GetDefaultCommConfigW (0x27205) <0> stub
+[1481] DuplicateConsoleHandle (0x27211) <0> stub
+[1482] GetConsoleMode (0x271f9) <0> stub
+[1483] GetDriveTypeW (0x271de) <0> stub
+[1489] PulseEvent (0x271de) <0> stub
+[1491] GetConsoleAliasExesLengthW (0x271d4) <0> stub
+[1492] GetConsoleAliasesA (0x27205) <0> stub
+[1493] AddConsoleAliasA (0x27205) <0> stub
+[1494] WriteFileEx (0x2721d) <0> stub
+[1495] GetLocalTime (0x41e4) <0>
+[1501] FindAtomW (0x271de) <0> stub
+[1502] WaitCommEvent (0x27205) <0> stub
+[1511] FindResourceExA (0x10094) <0>
+[1517] EnumCalendarInfoW (0x27211) <0> stub
+[1518] InterlockedIncrement (0x5431) <0>
+[1519] GetCurrentThread (0xd96c) <0>
+[1527] GetDiskFreeSpaceW (0x2721d) <0> stub
+[1528] DeleteFileA (0xbe40) <0>
+[1529] DeleteAtom (0x24526) <0>
+[1539] GetModuleFileNameW (0x27205) <0> stub
+[1546] GetConsoleOutputCP (0x271d4) <0> stub
+[1547] lstrcmp (0x5790) <0>
+[1548] HeapDestroy (0x6320) <0>
+[1557] WriteConsoleInputVDMA (0x27211) <0> stub
+[1558] GetConsoleAliasesLengthA (0x271de) <0> stub
+[1565] GetNumberOfConsoleFonts (0x271d4) <0> stub
+[1566] BaseAttachCompleteThunk (0x271d4) <0> stub
+[1567] FormatMessageW (0x27235) <0> stub
+[1577] GetTapeParameters (0x27211) <0> stub
+[1578] LoadResource (0x101bc) <0>
+[1580] SetConsoleKeyShortcuts (0x27211) <0> stub
+[1581] GetProcessWorkingSetSize (0x3b42) <0>
+[1582] GetConsoleCommandHistoryLengthA (0x271de) <0> stub
+[1583] SetLastError (0x1024) <0>
+[1589] VerLanguageNameW (0x27205) <0> stub
+[1590] GetWindowsDirectoryA (0x2429d) <0>
+[1591] ResetEvent (0x271de) <0> stub
+[1597] SetConsoleCursor (0x271f9) <0> stub
+[1598] InterlockedExchange (0x54a7) <0>
+[1599] LoadLibraryA (0x45fc) <0>
+[1600] OpenMutexW (0x27205) <0> stub
+[1601] GetCommMask (0x271f9) <0> stub
+[1602] VirtualProtectEx (0x3907) <0>
+[1605] GetBinaryTypeA (0x271f9) <0> stub
+[1606] GetSystemDefaultLCID (0x16326) <0>
+[1607] GetConsoleTitleW (0x271f9) <0> stub
+[1612] GetConsoleDisplayMode (0x271de) <0> stub
+[1614] WriteProfileSectionW (0x271f9) <0> stub
+[1618] SetConsoleTitleA (0x271de) <0> stub
+[1619] CreateEventA (0x27211) <0> stub
+[1630] SetHandleInformation (0x27205) <0> stub
+[1631] FindResourceA (0xff4c) <0>
+[1638] SetConsolePalette (0x27205) <0> stub
+[1646] TransmitCommChar (0x271f9) <0> stub
+[1647] SetupComm (0x27205) <0> stub
+[1654] GetNamedPipeHandleStateW (0x27235) <0> stub
+[1655] FlushInstructionCache (0x6527) <0>
+[1673] GetSystemTimeAsFileTime (0x271de) <0> stub
+[1674] GetConsoleAliasExesA (0x271f9) <0> stub
+[1675] BackupRead (0x27235) <0> stub
+[1676] ReleaseMutex (0x6348) <0>
+[1684] SetDefaultCommConfigW (0x27205) <0> stub
+[1685] AddConsoleAliasW (0x27205) <0> stub
+[1686] GetDateFormatW (0x27229) <0> stub
+[1687] WideCharToMultiByte (0x18d43) <0>
+[1688] SetConsoleMode (0x271f9) <0> stub
+[1693] HeapSummary (0x27205) <0> stub
+[1694] RtlUnwind (0x6498) <0>
+[1701] HeapUnlock (0x271de) <0> stub
+[1703] GetCommModemStatus (0x271f9) <0> stub
+[1704] UpdateResourceA (0x27229) <0> stub
+[1705] PurgeComm (0x271f9) <0> stub
+[1706] UnmapViewOfFile (0x12ff8) <0>
+[1707] SetLocalTime (0x434a) <0>
+[1716] CommConfigDialogA (0x27205) <0> stub
+[1717] EnumResourceTypesW (0x27205) <0> stub
+[1731] GetTimeFormatW (0x27229) <0> stub
+[1732] GetStdHandle (0xd870) <0>
+[1738] GetCommConfig (0x27205) <0> stub
+[1739] GetPrivateProfileIntA (0x50f2) <0>
+[1740] GetOverlappedResult (0x27211) <0> stub
+[1752] ReadFileEx (0x2721d) <0> stub
+[1761] SystemTimeToTzSpecificLocalTime (0x27205) <0> stub
+[1762] GetConsoleAliasesLengthW (0x271de) <0> stub
+[1763] IsBadReadPtr (0x13080) <0>
+[1764] SuspendThread (0x271de) <0> stub
+[1771] SetConsoleNumberOfCommandsW (0x271f9) <0> stub
+[1772] GetEnvironmentStringsA (0x271d4) <0> stub
+[1774] SetConsoleOutputCP (0x271de) <0> stub
+[1781] GetConsoleCommandHistoryW (0x27205) <0> stub
+[1783] SetCommBreak (0x271de) <0> stub
+[1784] MapViewOfFile (0x12f84) <0>
+[1793] HeapCreateTagsW (0x27211) <0> stub
+[1794] LockResource (0x10ab4) <0>
+[1795] CreateDirectoryExW (0x27205) <0> stub
+[1801] OpenConsoleW (0x27211) <0> stub
+[1802] GetConsoleCursorInfo (0x271f9) <0> stub
+[1803] SetTapeParameters (0x27211) <0> stub
+[1804] GetWindowsDirectoryW (0x271f9) <0> stub
+[1805] FatalAppExitA (0x2436f) <0>
+[1813] SetProcessWorkingSetSize (0x3b18) <0>
+[1814] QueryPerformanceCounter (0x5249) <0>
+[1816] LoadLibraryW (0x271de) <0> stub
+[1817] GetProfileSectionA (0x4667) <0>
+[1818] GlobalReAlloc (0x245cb) <0>
+[1822] HeapUsage (0x2721d) <0> stub
+[1823] SetConsoleCursorPosition (0x271f9) <0> stub
+[1824] GlobalFree (0x242f7) <0>
+[1830] WritePrivateProfileSectionW (0x27205) <0> stub
+[1831] SetCommMask (0x271f9) <0> stub
+[1837] SetConsoleTitleW (0x271de) <0> stub
+[1838] SearchPathA (0x127d4) <0>
+[1839] CreateEventW (0x27211) <0> stub
+[1842] SetConsoleDisplayMode (0x27205) <0> stub
+[1845] MoveFileW (0x271f9) <0> stub
+[1846] FatalExit (0x636b) <0>
+[1856] SetConsoleMaximumWindowSize (0x271f9) <0> stub
+[1866] CreateVirtualBuffer (0x67ec) <0>
+[1867] GetPrivateProfileStructA (0x2721d) <0> stub
+[1872] RegisterWowExec (0x271de) <0> stub
+[1874] ReadConsoleOutputCharacterA (0x2721d) <0> stub
+[1875] FreeResource (0x10aac) <0>
+[1876] RaiseException (0xcc1c) <0>
+[1877] LocalFileTimeToFileTime (0x5290) <0>
+[1881] GetConsoleAliasExesW (0x271f9) <0> stub
+[1882] IsDBCSLeadByte (0x18540) <0>
+[1896] SetConsoleFont (0x271f9) <0> stub
+[1898] WritePrivateProfileStringA (0x24261) <0>
+[1899] CallNamedPipeA (0x27235) <0> stub
+[1904] WaitForMultipleObjectsEx (0x2721d) <0> stub
+[1913] GetProcessShutdownParameters (0x271f9) <0> stub
+[1914] FileTimeToDosDateTime (0xe72c) <0>
+[1922] GetModuleHandleA (0x34ad) <0>
+[1923] OpenEventA (0x27205) <0> stub
+[1924] DebugActiveProcess (0x271de) <0> stub
+[1925] LocalFlags (0x6068) <0>
+[1933] SetThreadAffinityMask (0xcc8c) <0>
+[1935] FillConsoleOutputCharacterW (0x2721d) <0> stub
+[1936] SetStdHandle (0xd8c8) <0>
+[1941] WriteConsoleInputVDMW (0x27211) <0> stub
+[1942] SetCommConfig (0x27205) <0> stub
+[1943] WriteConsoleA (0x2721d) <0> stub
+[1944] lstrcmpiA (0x57ed) <0>
+[1945] GetStartupInfoA (0x3403) <0>
+[1948] ExpungeConsoleCommandHistoryA (0x271de) <0> stub
+[1949] FlushViewOfFile (0x12fa4) <0>
+[1950] GetExitCodeProcess (0x1123) <0>
+[1972] GetCurrencyFormatW (0x27229) <0> stub
+[1973] IsBadCodePtr (0x13244) <0>
+[1983] GetAtomNameA (0x24517) <0>
+[1998] SetConsoleCursorInfo (0x271f9) <0> stub
+[1999] OpenFileMappingA (0x12dac) <0>
+[2010] GetPrivateProfileSectionNamesA (0x27205) <0> stub
+[2011] _hread (0xc588) <0>
+[2012] ResumeThread (0x271de) <0> stub
+[2013] SetEvent (0x271de) <0> stub
+[2019] AllocConsole (0x271d4) <0> stub
+[2020] FindNextFileA (0xd5cc) <0>
+[2021] HeapAlloc (0x20ac) <0>
+[2022] GetLogicalDrives (0xf0f8) <0>
+[2023] CloseHandle (0xd740) <0>
+[2029] FreeEnvironmentStringsA (0x271de) <0> stub
+[2030] FindResourceW (0x27205) <0> stub
+[2031] ReleaseSemaphore (0x27205) <0> stub
+[2039] EnumResourceNamesA (0x10508) <0>
+[2049] GetACP (0x18459) <0>
+[2058] GetPrivateProfileStructW (0x2721d) <0> stub
+[2059] WaitForSingleObject (0x6350) <0>
+[2060] OpenProcess (0x5135) <0>
+[2067] GetConsoleHardwareState (0x27205) <0> stub
+[2068] FreeVirtualBuffer (0x6940) <0>
+[2069] DuplicateHandle (0xd974) <0>
+[2075] BackupSeek (0x27229) <0> stub
+[2076] SetConsoleScreenBufferSize (0x271f9) <0> stub
+[2077] EraseTape (0x27211) <0> stub
+[2078] UnlockFile (0xbde8) <0>
+[2082] ReadConsoleOutputW (0x2721d) <0> stub
+[2083] ReadConsoleInputA (0x27211) <0> stub
+[2084] LeaveCriticalSection (0x4e36) <0>
+[2094] Beep (0x41d6) <0>
+[2095] GlobalFindAtomA (0x2428e) <0>
+[2096] FileTimeToLocalFileTime (0x5276) <0>
+[2101] ScrollConsoleScreenBufferA (0x2721d) <0> stub
+[2102] GlobalAlloc (0x242e8) <0>
+[2108] CommConfigDialogW (0x27205) <0> stub
+[2118] WaitNamedPipeA (0x271f9) <0> stub
+[2122] GetPrivateProfileIntW (0x27211) <0> stub
+[2123] GetModuleHandleW (0x271de) <0> stub
+[2129] SetProcessShutdownParameters (0x271f9) <0> stub
+[2130] FindCloseChangeNotification (0x271de) <0> stub
+[2137] CreatePipe (0x27211) <0> stub
+[2143] HeapLock (0x271de) <0> stub
+[2144] lstrlenA (0x650e) <0>
+[2145] GetLogicalDriveStringsA (0x271f9) <0> stub
+[2146] _lread (0xc554) <0>
+[2147] FileTimeToSystemTime (0xedd4) <0>
+[2148] DeviceIoControl (0x27250) <0> stub
+[2154] TlsAlloc (0xc964) <0>
+[2157] GlobalAddAtomA (0x24243) <0>
+[2169] GetAtomNameW (0x27205) <0> stub
+[2170] FatalAppExitW (0x271f9) <0> stub
+[2176] DefineDosDeviceA (0x27205) <0> stub
+[2177] CreateDirectoryA (0xfa68) <0>

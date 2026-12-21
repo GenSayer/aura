@@ -1,0 +1,25 @@
+[1] WEP (0x818b) <0>
+[2] ReplaceTextA (0x7564) <0>
+[3] dwLBSubclass (0x817c) <0>
+[4] ReplaceTextW (0x832c) <0> stub
+[5] ChooseFontA (0x7588) <0>
+[6] dwOKSubclass (0x8347) <0> stub
+[7] CommDlgExtendedError (0x75d0) <0>
+[8] PrintDlgA (0x75ac) <0>
+[9] WIN32SYSDLL (0x8203) <0>
+[10] LoadAlterBitmap (0x7660) <0>
+[11] PrintDlgW (0x832c) <0> stub
+[12] PageSetupDlgA (0x1588) <0>
+[13] WantArrows (0x8347) <0> stub
+[14] GetFileTitleA (0x818b) <0>
+[15] FindTextA (0x7540) <0>
+[16] PageSetupDlgW (0x832c) <0> stub
+[17] GetSaveFileNameA (0x74f8) <0>
+[18] ChooseFontW (0x832c) <0> stub
+[19] GetSaveFileNameW (0x832c) <0> stub
+[20] ChooseColorA (0x751c) <0>
+[21] GetOpenFileNameA (0x74d4) <0>
+[22] GetFileTitleW (0x8338) <0> stub
+[23] FindTextW (0x832c) <0> stub
+[24] ChooseColorW (0x832c) <0> stub
+[25] GetOpenFileNameW (0x832c) <0> stub

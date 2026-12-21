@@ -445,7 +445,8 @@ void au_win_browser_host(AuBrowserHost *h)
     h->notice = h_notice;
     h->scroll_area = h_scroll_area;
     h->random = h_random;
-    h->coro = au_win_coro_ops();
+    /* Win32s has no threads: a worker runs its tasks on this stack. */
+    h->coro = au_win.win32s ? NULL : au_win_coro_ops();
     /* Fibers on the UI thread where the system has them: a long task
      * parks and the window scrolls meanwhile. */
     h->script_coro = au_win_fiber_ops();

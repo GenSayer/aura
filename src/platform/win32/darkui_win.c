@@ -260,7 +260,7 @@ static void paint_group(HWND h, HDC dc)
     GetWindowTextA(h, s, sizeof s);
     HFONT font = (HFONT)SendMessageA(h, WM_GETFONT, 0, 0);
     HGDIOBJ old = font ? SelectObject(dc, font) : NULL;
-    GetTextExtentPoint32A(dc, s, (int)strlen(s), &sz);
+    au_win_text_extent(dc, s, (int)strlen(s), &sz);
     r.top += sz.cy / 2;
     FrameRect(dc, &r, au_win_sys_brush(COLOR_BTNSHADOW));
     RECT t = {r.left + 7, 0, r.left + 11 + sz.cx, sz.cy};

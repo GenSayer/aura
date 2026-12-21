@@ -107,6 +107,19 @@ AuWinInstance au_win_instance_claim(const char *url)
     snprintf(name, sizeof name, "AuraProfile-%08lx%08lx", (unsigned long)h1, (unsigned long)h2);
 
     uint32_t t0 = au_win_ms();
+    /* Win32s makes no mutexes, though it says it does. Programs there run
+     * one at a time and give way only when they wait, so the window is
+     * enough. SendMessageTimeout is missing too. */
+    if (au_win.win32s) {
+        HWND w = FindWindowA(AU_WIN_MSG_CLASS, au_win_profile_dir());
+        if (!w)
+            return AU_WIN_INSTANCE_FIRST;
+        COPYDATASTRUCT c;
+        c.dwData = COPY_TAG;
+        c.cbData = url ? (DWORD)strlen(url) : 0;
+        c.lpData = c.cbData ? (void *)(uintptr_t)url : NULL;
+        return SendMessageA(w, WM_COPYDATA, 0, (LPARAM)&c) ? AU_WIN_INSTANCE_SENT : AU_WIN_INSTANCE_STUCK;
+    }
     for (;;) {
         SetLastError(0);
         HANDLE m = CreateMutexA(NULL, FALSE, name);

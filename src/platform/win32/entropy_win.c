@@ -84,7 +84,7 @@ static void mix_clocks(void)
     memset(&c, 0, sizeof c);
     QueryPerformanceCounter(&c.pc);
     c.tick = GetTickCount();
-    GetSystemTimeAsFileTime(&c.ft);
+    au_win_file_time(&c.ft);
     c.pid = GetCurrentProcessId();
     c.tid = GetCurrentThreadId();
     c.mem.dwLength = sizeof c.mem;
@@ -103,8 +103,7 @@ static bool jitter_sample(uint32_t t)
 
 static bool seed_path(char *out, size_t cap)
 {
-    const char *dir = au_win_profile_dir();
-    return dir && *dir && snprintf(out, cap, "%s\\%s", dir, AU_APP_FILE_RANDOM_SEED) < (int)cap;
+    return au_win_profile_path(NULL, AU_APP_FILE_RANDOM_SEED, out, cap);
 }
 
 static void read_seed(void)
@@ -179,7 +178,7 @@ void au_win_entropy_start(void)
     /* A start-up jitter run: the performance counter read in a loop. */
     unsigned startup = 0;
     for (int i = 0; i < kStartupSamples && startup < kStartupMax; i++) {
-        LARGE_INTEGER pc;
+        LARGE_INTEGER pc = {0};
         QueryPerformanceCounter(&pc);
         uint32_t t = (uint32_t)pc.QuadPart ^ GetTickCount();
         mix(&t, sizeof t);
@@ -204,6 +203,7 @@ void au_win_entropy_event(UINT msg, WPARAM wp, LPARAM lp)
         LARGE_INTEGER pc;
         DWORD time;
     } m;
+    memset(&m, 0, sizeof m);
     m.msg = msg;
     m.wp = wp;
     m.lp = lp;

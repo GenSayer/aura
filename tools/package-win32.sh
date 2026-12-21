@@ -8,6 +8,8 @@
 # amd64 (64-bit Windows XP and later), ia64 (64-bit Windows XP and Server
 # 2003 on Itanium), arm (Windows RT and Windows 10 on 32-bit ARM) or arm64
 # (Windows 10 and 11 on ARM64).
+# win32s is the x86 program with file names Windows 3.1 can hold (Win32s
+# 1.30c; docs/win32.md, "Win32s").
 # Writes OUTDIR/Aura-VERSION-win32-ARCH.zip: a folder Aura with Aura.exe,
 # its assets (fonts, the root certificates), the licences and a read-me.
 # The same commit and toolchain give the same zip.
@@ -37,13 +39,13 @@ arch=${1:-x86}
 out=${2:-dist/win32}
 build=${BUILD_DIR:-build/package-win32-$arch}
 case $arch in
-    x86) tc=cmake/win32-i586.toolchain.cmake ;;
+    x86 | win32s) tc=cmake/win32-i586.toolchain.cmake ;;
     alpha | alpha64 | mips | ppc) tc=cmake/winnt-$arch.toolchain.cmake ;;
     amd64 | ia64 | arm | arm64) tc=cmake/win32-$arch.toolchain.cmake ;;
-    *) echo "usage: $0 [x86|amd64|ia64|alpha|alpha64|mips|ppc|arm|arm64] [OUTDIR]" >&2; exit 2 ;;
+    *) echo "usage: $0 [x86|win32s|amd64|ia64|alpha|alpha64|mips|ppc|arm|arm64] [OUTDIR]" >&2; exit 2 ;;
 esac
 case $arch in
-    x86) defcrt=crtdll ;;
+    x86 | win32s) defcrt=crtdll ;;
     amd64) defcrt=msvcrt ;;
     arm64) defcrt=ucrt ;;
     *) defcrt= ;;
@@ -82,15 +84,21 @@ rm -rf "$build/dist"
 mkdir -p "$d/assets/net" "$d/Licences"
 cp "$build/src/platform/win32/Aura.exe" "$d/"
 case $arch in
-    x86) "${AURA_I586:-comp/i586}/bin/i586-w64-mingw32-strip.exe" "$d/Aura.exe" ;;
+    x86 | win32s) "${AURA_I586:-comp/i586}/bin/i586-w64-mingw32-strip.exe" "$d/Aura.exe" ;;
     amd64) "${AURA_AMD64:-comp/x64}/bin/x86_64-w64-mingw32-strip.exe" "$d/Aura.exe" ;;
     arm64) "${AURA_ARM64:-comp/arm64}/bin/aarch64-w64-mingw32-strip.exe" "$d/Aura.exe" ;;
 esac
-cp -R assets/fonts "$d/assets/fonts"
-cp assets/net/aura-roots.bin "$d/assets/net/"
+if [ "$arch" = win32s ]; then
+    python3 tools/short-fonts.py assets/fonts "$d/assets/fonts"
+    cp assets/net/aura-roots.bin "$d/assets/net/aura-roo.bin"
+else
+    cp -R assets/fonts "$d/assets/fonts"
+    cp assets/net/aura-roots.bin "$d/assets/net/"
+fi
 cp LICENSE "$d/Licences/Aura.txt"
 cp third_party/mbedtls/LICENSE "$d/Licences/MbedTLS.txt"
-cp third_party/quickjs/LICENSE "$d/Licences/QuickJS-ng.txt"
+if [ "$arch" = win32s ]; then qjs=QuickJS; else qjs=QuickJS-ng; fi
+cp third_party/quickjs/LICENSE "$d/Licences/$qjs.txt"
 sed "s/@VERSION@/$version/" packaging/win32/README.txt >"$d/README.txt"
 # Notepad of the time shows a file without carriage returns as one line.
 for f in "$d"/README.txt "$d"/Licences/*.txt; do

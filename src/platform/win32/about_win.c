@@ -109,7 +109,7 @@ static int layout(About *a, HDC dc)
     y = a->tagline.bottom + 8;
     HGDIOBJ old = SelectObject(dc, a->link);
     SIZE sz;
-    GetTextExtentPoint32A(dc, k_url, (int)strlen(k_url), &sz);
+    au_win_text_extent(dc, k_url, (int)strlen(k_url), &sz);
     SelectObject(dc, old);
     set_rect(&a->url, x, y, sz.cx, sz.cy);
     y = a->url.bottom;

@@ -4,7 +4,8 @@
 
     tools/check-imports.py [--refs DIR[=LABEL]]... [--objdump OBJDUMP]
                            [--ordinals DLL] [--skip PATTERN]... EXE
-    tools/check-imports.py --exports DLL > refs/imports/NAME.txt
+                           [--stub-ok NAME]...
+    tools/check-imports.py --exports DLL [--only LIST] > refs/imports/NAME.txt
 
 The first form reads EXE's import table and fails (exit 1) on:
   - an import from a DLL that has no list in a --refs folder
@@ -14,6 +15,9 @@ The first form reads EXE's import table and fails (exit 1) on:
   - delay-load imports, which the check does not cover;
   - with --objdump, an instruction a Pentium (P5) lacks: cmov, fcomi,
     fucomi, MMX, SSE and later, rdtsc, cpuid and the like.
+  - a function a list marks "stub": Win32s exports it, but it only sets
+    ERROR_CALL_NOT_IMPLEMENTED. --stub-ok NAME allows one that Aura calls
+    only where au_win.win32s is false.
 Every import must be in every --refs folder (one per minimum system).
 --skip leaves out the DLLs whose names (lower case, no .dll) match a
 pattern with * and ?: the C runtime of a build for newer systems
@@ -22,7 +26,9 @@ The default is refs/imports, labelled "NT 3.51 SP5".
 
 The second form prints a DLL's named exports in the format of the lists
 in refs/imports: "[ordinal] Name (0xRVA) <0>", with " ->DLL.Name" before
-"<0>" for a forwarder.
+"<0>" for a forwarder and " stub" after it for a function that only sets
+ERROR_CALL_NOT_IMPLEMENTED. --only keeps the names that are in another
+list: Win32s has kernel32, user32, gdi32 and advapi32 in one W32SCOMB.DLL.
 """
 import fnmatch
 import os
@@ -49,7 +55,7 @@ class PE:
         optsize, = struct.unpack_from("<H", d, pe + 20)
         opt = pe + 24
         magic, = struct.unpack_from("<H", d, opt)
-        if magic == 0x10B:
+        if magic in (0x10B, 0):  # the linker of Win32s' own DLLs wrote 0
             self.pe32plus, ndir_off = False, 92
         elif magic == 0x20B:
             self.pe32plus, ndir_off = True, 108
@@ -75,6 +81,14 @@ class PE:
                     raise ValueError("RVA 0x%x has no file data" % rva)
                 return rptr + rva - va
         raise ValueError("RVA 0x%x outside every section" % rva)
+
+    def is_stub(self, rva):
+        """push 120; call SetLastError: Win32s's way to not implement a call."""
+        try:
+            o = self.off(rva)
+        except ValueError:
+            return False
+        return self.data[o:o + 3] == b"\x6a\x78\xe8"
 
     def u16(self, rva):
         return struct.unpack_from("<H", self.data, self.off(rva))[0]
@@ -139,7 +153,7 @@ class PE:
         return out
 
 
-LINE = re.compile(r"^\[(\d+)\] (\S+) \(")
+LINE = re.compile(r"^\[(\d+)\] (\S+) \(.*?(?: <0>( stub)?)?$")
 
 
 def shown(path):
@@ -153,12 +167,24 @@ def shown(path):
     return rel.replace(os.sep, "/")
 
 
+class Names(dict):
+    """A list's {name: ordinal}, and which of the names are stubs."""
+    stubs = frozenset()
+
+
+def load_list(path):
+    with open(path, encoding="latin-1") as f:
+        found = [m for m in map(LINE.match, f.read().splitlines()) if m]
+    names = Names((m.group(2), int(m.group(1))) for m in found)
+    names.stubs = frozenset(m.group(2) for m in found if m.group(3))
+    return names
+
+
 def load_refs(folder):
     refs = {}
     for fn in os.listdir(folder):
         if fn.lower().endswith(".txt"):
-            with open(os.path.join(folder, fn), encoding="latin-1") as f:
-                refs[fn[:-4].lower()] = {m.group(2): int(m.group(1)) for m in map(LINE.match, f) if m}
+            refs[fn[:-4].lower()] = load_list(os.path.join(folder, fn))
     if not refs:
         raise ValueError("no export lists (*.txt) in %s" % folder)
     return refs
@@ -200,7 +226,7 @@ def scan_instructions(objdump, exe):
     return bad
 
 
-def check(exe, refsets, objdump, ordinals=(), skip=()):
+def check(exe, refsets, objdump, ordinals=(), skip=(), stub_ok=()):
     pe = PE(exe)
     prog = "check-imports"
     errors = []
@@ -233,6 +259,8 @@ def check(exe, refsets, objdump, ordinals=(), skip=()):
             elif name not in refs[key]:
                 errors.append("%s is not in %s (%s); look it up with GetProcAddress"
                               % (what, label, shown(os.path.join(folder, key + ".txt"))))
+            elif name in refs[key].stubs and name not in stub_ok:
+                errors.append("%s always fails on %s; avoid it there, then allow it with --stub-ok" % (what, label))
     if pe.dir(13)[0]:
         errors.append("the executable has delay-load imports, which this check does not cover")
     if objdump:
@@ -256,11 +284,11 @@ def check(exe, refsets, objdump, ordinals=(), skip=()):
 
 
 def main(argv):
-    refsets, objdump, exports, ordinals, skip, args = [], None, None, set(), [], []
+    refsets, objdump, exports, only, ordinals, skip, stub_ok, args = [], None, None, None, set(), [], set(), []
     i = 0
     while i < len(argv):
         a = argv[i]
-        if a in ("--refs", "--objdump", "--exports", "--ordinals", "--skip") and i + 1 < len(argv):
+        if a in ("--refs", "--objdump", "--exports", "--ordinals", "--skip", "--stub-ok", "--only") and i + 1 < len(argv):
             v = argv[i + 1]
             i += 2
             if a == "--refs":
@@ -272,6 +300,10 @@ def main(argv):
                 ordinals.add(v.lower())
             elif a == "--skip":
                 skip.append(v.lower())
+            elif a == "--stub-ok":
+                stub_ok.add(v)
+            elif a == "--only":
+                only = load_list(v)
             else:
                 exports = v
         elif a in ("-h", "--help"):
@@ -282,8 +314,12 @@ def main(argv):
             i += 1
     try:
         if exports:
-            for ordinal, name, rva, fwd in PE(exports).exports():
-                print("[%d] %s (0x%x)%s <0>" % (ordinal, name, rva, " ->" + fwd if fwd else ""))
+            pe = PE(exports)
+            for ordinal, name, rva, fwd in pe.exports():
+                if only is not None and name not in only:
+                    continue
+                print("[%d] %s (0x%x)%s <0>%s" % (ordinal, name, rva, " ->" + fwd if fwd else "",
+                                                  "" if fwd or not pe.is_stub(rva) else " stub"))
             return 0
         if len(args) != 1:
             print(__doc__, file=sys.stderr)
@@ -291,7 +327,7 @@ def main(argv):
         if not refsets:
             refsets = [DEFAULT_REFS]
         loaded = [(folder, label, load_refs(folder)) for folder, label in refsets]
-        return check(args[0], loaded, objdump, ordinals, skip)
+        return check(args[0], loaded, objdump, ordinals, skip, stub_ok)
     except (OSError, ValueError, RuntimeError, struct.error) as e:
         print("check-imports: %s: %s" % (exports or (args[0] if args else "?"), e), file=sys.stderr)
         return 1

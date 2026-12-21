@@ -349,14 +349,14 @@ static void draw_row(ListWin *lw, const DRAWITEMSTRUCT *di)
         size_t len = strlen(a);
         /* DrawText's own "..." (DT_END_ELLIPSIS) came after NT 3.51. */
         SIZE sz;
-        GetTextExtentPoint32A(dc, a, (int)len, &sz);
+        au_win_text_extent(dc, a, (int)len, &sz);
         if (sz.cx > cell.right - cell.left) {
             SIZE dots;
-            GetTextExtentPoint32A(dc, "...", 3, &dots);
+            au_win_text_extent(dc, "...", 3, &dots);
             while (len && sz.cx + dots.cx > cell.right - cell.left) {
                 len = (size_t)(CharPrevA(a, a + len) - a); /* whole DBCS characters */
                 a[len] = 0;
-                GetTextExtentPoint32A(dc, a, (int)len, &sz);
+                au_win_text_extent(dc, a, (int)len, &sz);
             }
             char *s = au_alloc(len + 4);
             snprintf(s, len + 4, "%s...", a);

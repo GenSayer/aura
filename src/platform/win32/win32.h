@@ -8,6 +8,10 @@
  * whether it is enabled come from commands.h, what a control shows from
  * the au_bw_* accessors, and every user action calls an au_bw_* action.
  *
+ * It also runs on Win32s, on Windows 3.1 (docs/win32.md, "Win32s"), which
+ * exports most calls but leaves many of them failing: au_win.win32s says
+ * so, and is set before anything else runs.
+ *
  * Only calls that NT 3.51 SP5 and Windows 95 retail export are imported
  * (refs/imports); newer ones are looked up with GetProcAddress. ANSI
  * calls throughout: text crosses as UTF-8 inside Aura and in the ANSI
@@ -159,6 +163,7 @@ typedef struct AuWin32 {
     bool show_downloads; /* a download started: show its window at the next flush */
     bool explorer; /* Windows 95 or NT 4 and later: the Explorer and its folder dialog */
     bool nt;       /* Windows NT (Unicode clipboard, its font folder) */
+    bool win32s;   /* Win32s on Windows 3.1: no threads, events, long file names or 32-bit images */
     char exe_dir[MAX_PATH];
     char assets[MAX_PATH]; /* "" when none was found */
 } AuWin32;
@@ -211,6 +216,8 @@ bool au_win_dark_erase(HWND hwnd, HDC dc); /* WM_ERASEBKGND */
 /* winutil_win.c (the rest of it is in windows_win.h) */
 void au_win_fit(HWND hwnd); /* moves and shrinks a window into the screen less the taskbar */
 int au_win_text_width(HWND hwnd, const char *ansi); /* in the controls' font */
+/* GetTextExtentPoint32, which Win32s lacks. */
+void au_win_text_extent(HDC dc, const char *ansi, int len, SIZE *out);
 int au_win_line_height(HWND hwnd);
 int au_win_text_height(HWND hwnd, const char *ansi, int width); /* wrapped to width */
 /* Draws area of a width by height image of 32-bit pixels, rows from the
@@ -231,6 +238,8 @@ uint32_t au_win_char(char *lead, WPARAM wp);
 
 /* menus.c */
 void au_win_menus_init(void);
+/* The shortcuts for a key message to hwnd: true when one took it. */
+bool au_win_translate_accel(HWND hwnd, MSG *m);
 HMENU au_win_menu_copy(void);
 void au_win_menu_popup(HMENU menu); /* WM_INITMENUPOPUP */
 void au_win_command(AuWin *w, int id); /* WM_COMMAND from a menu or accelerator */
@@ -315,6 +324,7 @@ bool au_win_is_register_switch(const char *cmd);
 bool au_win_register_browser(void); /* does nothing but on Windows Vista and 7 */
 
 /* clock_win.c */
+void au_win_file_time(FILETIME *ft); /* now, in UTC */
 uint32_t au_win_ms(void);
 uint32_t au_win_us(void);
 int64_t au_win_wall_time(void);
@@ -336,6 +346,11 @@ bool au_win_files_init(AuAppPort *out);
  * for the host tool and the tests. False when it cannot be made. */
 bool au_win_files_port(const char *root, AuAppPort *out);
 const char *au_win_profile_dir(void);
+/* The path of name in folder of the profile (either NULL), each by its
+ * 8.3 name on Win32s (dosnames_win.h). */
+bool au_win_profile_path(const char *folder, const char *name, char *out, size_t cap);
+/* On Win32s, name (ANSI, for a save dialog) made a readable 8.3 name. */
+void au_win_short_suggestion(char *name, size_t cap);
 void au_win_find_assets(void);
 bool au_win_asset_path(const char *rel, char *out, size_t cap);
 /* UTF-8 to and from the ANSI code page (au_free the result). */

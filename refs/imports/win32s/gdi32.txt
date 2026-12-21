@@ -1,0 +1,383 @@
+[3] EnumFontFamiliesExA (0x273a7) <0> stub
+[5] GetWindowExtEx (0x2613c) <0>
+[6] CombineRgn (0x26196) <0>
+[14] PlayEnhMetaFile (0x273b6) <0> stub
+[20] ModifyWorldTransform (0x273b6) <0> stub
+[33] SetWindowOrgEx (0x26100) <0>
+[34] SetViewportOrgEx (0x26410) <0>
+[35] GetEnhMetaFilePaletteEntries (0x273b6) <0> stub
+[44] GdiCreateLocalPalette (0x27391) <0> stub
+[45] GetGlyphOutlineW (0x27401) <0> stub
+[55] GdiConvertBitmap (0x273a0) <0>
+[56] SetMiterLimit (0x273b6) <0> stub
+[69] WidenPath (0x27391) <0> stub
+[80] GetETM (0x273a7) <0> stub
+[81] GetTextFaceA (0x262c2) <0>
+[82] CreateICA (0x267d9) <0>
+[98] GetFontResourceInfoW (0x273c5) <0> stub
+[99] GdiConvertEnhMetaFile (0x273a0) <0>
+[104] AddFontResourceA (0x2644c) <0>
+[110] SelectPalette (0x2637a) <0>
+[111] CreateDCW (0x273c5) <0> stub
+[118] GdiDciEndAccess (0x27391) <0> stub
+[119] SetStretchBltMode (0x263d4) <0>
+[120] EnumFontFamiliesA (0x266cb) <0>
+[128] CreateEnhMetaFileW (0x273c5) <0> stub
+[138] GdiDciBeginAccess (0x273d4) <0> stub
+[157] CreateHatchBrush (0x267e8) <0>
+[165] GetMetaRgn (0x273a7) <0> stub
+[172] PatBlt (0x26001) <0>
+[188] SetDIBColorTable (0x273c5) <0> stub
+[202] GetBoundsRect (0x2660f) <0>
+[203] SetWindowExtEx (0x2645b) <0>
+[204] BitBlt (0x26097) <0>
+[216] GetTextMetricsW (0x273a7) <0> stub
+[226] StartPage (0x264e2) <0>
+[227] CopyMetaFileW (0x273a7) <0> stub
+[252] Chord (0x268d8) <0>
+[263] GdiComment (0x273b6) <0> stub
+[264] Ellipse (0x268e7) <0>
+[273] GetFontLanguageInfo (0x27391) <0> stub
+[274] GetCharWidth32W (0x273c5) <0> stub
+[275] PtInRegion (0x2686f) <0>
+[276] GetTextFaceW (0x273b6) <0> stub
+[281] GdiWinWatchGetClipList (0x273c5) <0> stub
+[287] GdiCreateLocalFont (0x27391) <0> stub
+[289] CreateDIBitmap (0x262fe) <0>
+[290] GetViewportExtEx (0x2612d) <0>
+[302] GetTextCharset (0x27391) <0> stub
+[303] CreateDIBPatternBrush (0x267f7) <0>
+[304] GetPolyFillMode (0x26725) <0>
+[305] CancelDC (0x27391) <0> stub
+[306] AddFontResourceW (0x27391) <0> stub
+[316] GetMetaFileBitsEx (0x267bb) <0>
+[317] GetNearestColor (0x2611e) <0>
+[339] GdiCreateLocalRegion (0x27391) <0> stub
+[340] GetCharWidthW (0x273c5) <0> stub
+[347] UpdateICMRegKeyA (0x273c5) <0> stub
+[364] DeleteDC (0x26088) <0>
+[373] GetOutlineTextMetricsW (0x273b6) <0> stub
+[384] GdiDciCreatePrimarySurface (0x273a7) <0> stub
+[394] SetMetaRgn (0x27391) <0> stub
+[395] GetTextCharacterExtra (0x26752) <0>
+[404] CreateBitmap (0x26358) <0>
+[419] GetMapMode (0x2632b) <0>
+[425] GetObjectType (0x27391) <0> stub
+[426] InvertRgn (0x26295) <0>
+[438] GdiDciCreateOffscreenSurface (0x273b6) <0> stub
+[439] SetBoundsRect (0x2661e) <0>
+[447] AbortPath (0x27391) <0> stub
+[448] FlattenPath (0x27391) <0> stub
+[466] IntersectClipRect (0x2601f) <0>
+[467] FillRgn (0x26932) <0>
+[478] OffsetViewportOrgEx (0x265c4) <0>
+[484] GetColorAdjustment (0x273a7) <0> stub
+[485] LPtoDP (0x26268) <0>
+[486] DPtoLP (0x261c3) <0>
+[487] CreateICW (0x273c5) <0> stub
+[491] GdiDciInitialize (0x27391) <0> stub
+[492] GdiCleanCacheDC (0x27391) <0> stub
+[493] GetObjectW (0x273b6) <0> stub
+[508] GetEnhMetaFileA (0x27391) <0> stub
+[515] SetViewportExtEx (0x2641f) <0>
+[516] ScaleViewportExtEx (0x265e2) <0>
+[517] ResizePalette (0x268ab) <0>
+[518] GetCharABCWidthsA (0x26669) <0>
+[524] SetICMMode (0x273a7) <0> stub
+[525] PlayMetaFileRecord (0x264a6) <0>
+[526] SetPolyFillMode (0x266f8) <0>
+[527] EnumFontFamiliesW (0x273c5) <0> stub
+[533] GdiConvertMetaFilePict (0x273a0) <0>
+[534] SetMetaFileBitsEx (0x264c4) <0>
+[542] UpdateICMRegKeyW (0x273c5) <0> stub
+[543] RectVisible (0x2610f) <0>
+[544] DeleteEnhMetaFile (0x27391) <0> stub
+[553] GetCharABCWidthsFloatA (0x273c5) <0> stub
+[573] CreatePolygonRgn (0x269ae) <0>
+[580] RemoveFontResourceA (0x2653d) <0>
+[604] SetTextCharacterExtra (0x26707) <0>
+[612] ExtTextOutA (0x260a6) <0>
+[628] SetMapMode (0x261f0) <0>
+[636] GetRelAbs (0x273a7) <0> stub
+[637] PolyPolyline (0x273c5) <0> stub
+[638] EnumMetaFile (0x26770) <0>
+[651] GetRegionData (0x273b6) <0> stub
+[659] GdiReleaseLocalDC (0x27391) <0> stub
+[660] FrameRgn (0x26941) <0>
+[670] GdiGetLocalBrush (0x27391) <0> stub
+[671] GetEnhMetaFileDescriptionW (0x273b6) <0> stub
+[678] GdiWinWatchDidStatusChange (0x27391) <0> stub
+[679] GetPath (0x273c5) <0> stub
+[680] CreateBitmapIndirect (0x2646a) <0>
+[681] CloseEnhMetaFile (0x27391) <0> stub
+[690] SetColorAdjustment (0x273a7) <0> stub
+[696] SetDIBitsToDevice (0x26398) <0>
+[697] StartDocA (0x26517) <0>
+[707] GdiCreateLocalBrush (0x27391) <0> stub
+[708] GetTextAlign (0x26743) <0>
+[709] CreateScalableFontResourceA (0x266da) <0>
+[722] GetTextExtentPoint32A (0x273c5) <0> stub
+[731] GetTransform (0x273b6) <0> stub
+[732] CombineTransform (0x273b6) <0> stub
+[740] ScaleWindowExtEx (0x265f1) <0>
+[746] GdiDllInitialize (0x273b6) <0> stub
+[752] GetCharWidthFloatW (0x273c5) <0> stub
+[757] CreateFontIndirectW (0x27391) <0> stub
+[767] GdiGetLocalDC (0x27391) <0> stub
+[768] CloseFigure (0x27391) <0> stub
+[776] FloodFill (0x26914) <0>
+[793] GetBkColor (0x260e2) <0>
+[799] GetStockObject (0x261b4) <0>
+[807] GetWorldTransform (0x273a7) <0> stub
+[808] GetBrushOrgEx (0x2663c) <0>
+[809] CreateCompatibleBitmap (0x2624a) <0>
+[815] GetICMProfileA (0x273b6) <0> stub
+[816] ExtSelectClipRgn (0x273b6) <0> stub
+[817] CreatePen (0x261ff) <0>
+[834] SetRelAbs (0x273a7) <0> stub
+[843] gdiPlaySpoolStream (0x273e3) <0> stub
+[844] UnloadNetworkFonts (0x27391) <0> stub
+[845] GetEnhMetaFileBits (0x273b6) <0> stub
+[846] CreateSolidBrush (0x2602e) <0>
+[847] CloseMetaFile (0x2679d) <0>
+[854] ChoosePixelFormat (0x273a7) <0> stub
+[855] SelectClipPath (0x273a7) <0> stub
+[860] CreateHalftonePalette (0xb348) <0>
+[861] GetClipRgn (0x273a7) <0> stub
+[865] GetTextCharsetInfo (0x273e3) <0> stub
+[866] GetTextExtentExPointA (0x273f2) <0> stub
+[878] CreateColorSpaceA (0x27391) <0> stub
+[879] GdiCreateLocalBitmap (0x27384) <0> stub
+[880] GetCharABCWidthsW (0x273c5) <0> stub
+[888] CreateEllipticRgnIndirect (0x26815) <0>
+[897] GdiDciDestroySurface (0x27391) <0> stub
+[898] GdiDciSetDestination (0x273b6) <0> stub
+[899] SetTextAlign (0x2604c) <0>
+[900] AngleArc (0x273e3) <0> stub
+[906] DescribePixelFormat (0x273c5) <0> stub
+[907] ExtFloodFill (0x26905) <0>
+[913] PathToRegion (0x27391) <0> stub
+[914] GetTextMetricsA (0x26187) <0>
+[928] GetCharacterPlacementA (0x273a7) <0> stub
+[929] GdiCreateLocalEnhMetaFile (0x273a0) <0>
+[930] GetDIBits (0x26579) <0>
+[931] TextOutA (0x26169) <0>
+[940] ExtEscape (0xb2ea) <0>
+[949] GetArcDirection (0x27391) <0> stub
+[956] ResetDCA (0x2654c) <0>
+[964] GetCharWidth32A (0x273c5) <0> stub
+[967] SetTextJustification (0x265b5) <0>
+[979] SetBkColor (0x25fee) <0>
+[980] GetRgnBox (0x2622c) <0>
+[981] GetKerningPairs (0x266ad) <0>
+[993] GdiDciDrawSurface (0x27391) <0> stub
+[995] StretchBlt (0x2623b) <0>
+[996] OffsetWindowOrgEx (0x265d3) <0>
+[1011] PolylineTo (0x273b6) <0> stub
+[1012] SetWorldTransform (0x273a7) <0> stub
+[1013] SetBrushOrgEx (0x26277) <0>
+[1014] GetDeviceCaps (0x2603d) <0>
+[1019] SetICMProfileA (0x273a7) <0> stub
+[1027] Polygon (0x263c5) <0>
+[1028] EndDoc (0x26508) <0>
+[1038] GdiDciEnumSurface (0x273d4) <0> stub
+[1039] EnumFontsA (0x2643d) <0>
+[1040] DeleteObject (0x26010) <0>
+[1045] GdiWinWatchClose (0x27391) <0> stub
+[1046] SetEnhMetaFileBits (0x273a7) <0> stub
+[1047] PaintRgn (0x26923) <0>
+[1065] GdiDeleteLocalDC (0x27391) <0> stub
+[1066] StartDocW (0x273a7) <0> stub
+[1070] EnumICMProfilesA (0x273b6) <0> stub
+[1071] GetTextExtentPointW (0x273c5) <0> stub
+[1078] MaskBlt (0x2743d) <0> stub
+[1089] GetTextExtentPoint32W (0x273c5) <0> stub
+[1110] GetWinMetaFileBits (0x273d4) <0> stub
+[1114] PlayEnhMetaFileRecord (0x273c5) <0> stub
+[1115] TextOutW (0x273d4) <0> stub
+[1119] GdiSetAttrs (0x27391) <0> stub
+[1125] SetDIBits (0x263a7) <0>
+[1137] CreateDIBPatternBrushPt (0x273a7) <0> stub
+[1138] SetRectRgn (0x26178) <0>
+[1139] ResetDCW (0x273a7) <0> stub
+[1140] GetCurrentPositionEx (0x2642e) <0>
+[1146] SetArcDirection (0x273a7) <0> stub
+[1147] RestoreDC (0x262b3) <0>
+[1166] EnumEnhMetaFile (0x273d4) <0> stub
+[1179] GetDeviceGammaRamp (0x273a7) <0> stub
+[1180] Escape (0x2630d) <0>
+[1195] FixBrushOrgEx (0x26277) <0>
+[1196] GdiGetBatchLimit (0x27384) <0> stub
+[1205] GetClipBox (0x2614b) <0>
+[1206] CreateRectRgnIndirect (0x26824) <0>
+[1212] PolyDraw (0x273c5) <0> stub
+[1213] GetGlyphOutline (0x2668b) <0>
+[1223] SetAbortProc (0x2652a) <0>
+[1224] GetSystemPaletteEntries (0x26990) <0>
+[1225] GetMetaFileA (0x2677f) <0>
+[1234] OffsetRgn (0x2689c) <0>
+[1235] AbortDoc (0x2695f) <0>
+[1243] GetTextExtentExPointW (0x273f2) <0> stub
+[1246] CreateColorSpaceW (0x27391) <0> stub
+[1247] EnumICMProfilesW (0x273b6) <0> stub
+[1253] StrokePath (0x27391) <0> stub
+[1257] GetFontResourceInfo (0x273c5) <0> stub
+[1259] GetDCOrgEx (0x262d1) <0>
+[1270] GetCharABCWidthsFloatW (0x273c5) <0> stub
+[1283] GetCurrentObject (0x273a7) <0> stub
+[1284] GdiSetBatchLimit (0x27391) <0> stub
+[1291] CheckColorsInGamut (0x273c5) <0> stub
+[1297] SetWinMetaFileBits (0x273c5) <0> stub
+[1298] CreateMetaFileW (0x27391) <0> stub
+[1313] GetCharWidthWOW (0x273c5) <0> stub
+[1314] GdiCreateLocalMetaFilePict (0x273a0) <0>
+[1325] DrawEscape (0x273c5) <0> stub
+[1328] SwapBuffers (0x27391) <0> stub
+[1329] GetBkMode (0x260f1) <0>
+[1338] StrokeAndFillPath (0x27391) <0> stub
+[1341] EndPage (0x264f5) <0>
+[1360] SetDeviceGammaRamp (0x273a7) <0> stub
+[1361] CreateFontW (0x2744c) <0> stub
+[1374] PolyBezier (0x273b6) <0> stub
+[1375] PtVisible (0x2688d) <0>
+[1380] SetVirtualResolution (0x273d4) <0> stub
+[1381] CreateBrushIndirect (0x261a5) <0>
+[1382] GetRasterizerCaps (0x266e9) <0>
+[1390] GdiConvertPalette (0x27391) <0> stub
+[1391] GetMetaFileW (0x27391) <0> stub
+[1399] Arc (0x268c9) <0>
+[1408] ExcludeClipRect (0x263b6) <0>
+[1409] CreateFontIndirectA (0x26259) <0>
+[1420] SelectBrushLocal (0x273a7) <0> stub
+[1421] GetTextColor (0x260d3) <0>
+[1422] GetFontData (0x26678) <0>
+[1429] SelectFontLocal (0x273a7) <0> stub
+[1435] OffsetClipRgn (0x26597) <0>
+[1436] GetROP2 (0x26716) <0>
+[1462] DeleteColorSpace (0x27391) <0> stub
+[1476] SelectObject (0x25fdf) <0>
+[1477] Pie (0x26479) <0>
+[1484] EnumFontFamiliesExW (0x273a7) <0> stub
+[1486] FillPath (0x27391) <0> stub
+[1490] SetFontEnumeration (0x27391) <0> stub
+[1499] GdiAssociateObject (0x273a7) <0> stub
+[1505] PolyBezierTo (0x273b6) <0> stub
+[1523] GetICMProfileW (0x273b6) <0> stub
+[1524] SetBkMode (0x260b5) <0>
+[1525] CreateCompatibleDC (0x26079) <0>
+[1543] DeviceCapabilitiesExA (0x273e3) <0> stub
+[1544] CreateEnhMetaFileA (0x273c5) <0> stub
+[1550] TranslateCharsetInfo (0x273b6) <0> stub
+[1551] LineDDA (0x26761) <0>
+[1560] CreateDIBSection (0x273e3) <0> stub
+[1570] GetLogColorSpaceA (0x273b6) <0> stub
+[1571] pstackConnect (0x27384) <0> stub
+[1572] GdiSetServerAttr (0x273a7) <0> stub
+[1610] SetTextColor (0x2606a) <0>
+[1615] GetGlyphOutlineWow (0x273f2) <0> stub
+[1616] GetPixel (0x26488) <0>
+[1617] GdiFlush (0xb2e4) <0>
+[1623] GdiConvertFont (0x27391) <0> stub
+[1624] GetGraphicsMode (0xb339) <0>
+[1625] SetROP2 (0x261e1) <0>
+[1626] PlayMetaFile (0x26497) <0>
+[1627] GetBitmapDimensionEx (0x26851) <0>
+[1633] RoundRect (0x268f6) <0>
+[1642] GetCharacterPlacementW (0x273a7) <0> stub
+[1660] GetColorSpace (0x27391) <0> stub
+[1661] GdiConvertRegion (0x27391) <0> stub
+[1662] SetPixelV (0x273c5) <0> stub
+[1668] GetEnhMetaFileHeader (0x273b6) <0> stub
+[1669] CreateRoundRectRgn (0x26833) <0>
+[1678] CreatePatternBrush (0x26349) <0>
+[1696] GdiDeleteLocalObject (0x27391) <0> stub
+[1722] GdiGetLocalFont (0x27391) <0> stub
+[1723] CreatePalette (0x2655b) <0>
+[1724] SelectClipRgn (0x2615a) <0>
+[1725] GetTextExtentPointA (0x260c4) <0>
+[1735] StretchDIBits (0x26588) <0>
+[1736] GetNearestPaletteIndex (0x26860) <0>
+[1743] SetICMProfileW (0x273a7) <0> stub
+[1744] ExtCreatePen (0x273d4) <0> stub
+[1745] CopyEnhMetaFileA (0x273a7) <0> stub
+[1754] Polyline (0x2605b) <0>
+[1768] ExtCreateRegion (0x273b6) <0> stub
+[1769] EnumFontsW (0x273c5) <0> stub
+[1776] UnrealizeObject (0x266bc) <0>
+[1787] GetRandomRgn (0x273b6) <0> stub
+[1789] UpdateColors (0x26950) <0>
+[1790] GetOutlineTextMetricsA (0x2669e) <0>
+[1807] AddFontResourceTracking (0x273a7) <0> stub
+[1808] SetMapperFlags (0x26401) <0>
+[1809] CreateDiscardableBitmap (0xb305) <0>
+[1819] GdiIsMetaFileDC (0x27391) <0> stub
+[1820] GdiPlayJournal (0x273c5) <0> stub
+[1821] GetKerningPairsA (0x266ad) <0>
+[1832] GdiWinWatchOpen (0x27391) <0> stub
+[1833] RealizePalette (0x26600) <0>
+[1834] GetSystemPaletteUse (0x2665a) <0>
+[1851] RemoveFontResourceTracking (0x273a7) <0> stub
+[1852] SetPixel (0x26367) <0>
+[1853] PlgBlt (0x2742e) <0> stub
+[1857] SetGraphicsMode (0xb31a) <0>
+[1858] SetBitmapDimensionEx (0x268ba) <0>
+[1859] SaveDC (0x262a4) <0>
+[1860] CreateEllipticRgn (0x26806) <0>
+[1883] SetColorSpace (0x273a7) <0> stub
+[1884] GetPixelFormat (0x27391) <0> stub
+[1891] GdiGetLocalBitmap (0x27391) <0> stub
+[1892] GetObjectA (0x261d2) <0>
+[1901] GdiConvertAndCheckDC (0x27391) <0> stub
+[1908] CreateDCA (0x267ca) <0>
+[1927] DeviceCapabilitiesExW (0x273e3) <0> stub
+[1928] CopyEnhMetaFileW (0x273a7) <0> stub
+[1939] PolyTextOutA (0x273b6) <0> stub
+[1946] EqualRgn (0x26842) <0>
+[1954] GetLogColorSpaceW (0x273b6) <0> stub
+[1957] GetPaletteEntries (0x26981) <0>
+[1958] GetBitmapBits (0x2631c) <0>
+[1969] RectInRegion (0x2687e) <0>
+[1976] GdiPlayScript (0x273f2) <0> stub
+[1977] GetEnhMetaFileW (0x27391) <0> stub
+[1978] CreateMetaFileA (0x2678e) <0>
+[1986] ColorMatchToTarget (0x273b6) <0> stub
+[1987] GetAspectRatioFilterEx (0x2662d) <0>
+[1988] DeleteMetaFile (0x264b5) <0>
+[1994] BeginPath (0x27391) <0> stub
+[1995] GetKerningPairsW (0x273f2) <0> stub
+[1996] CreatePenIndirect (0x264d3) <0>
+[2001] EndPath (0x27391) <0> stub
+[2002] GetWindowOrgEx (0x262e0) <0>
+[2003] GetViewportOrgEx (0x2664b) <0>
+[2004] EnumObjects (0x263f2) <0>
+[2026] GetMiterLimit (0x273a7) <0> stub
+[2033] CreatePolyPolygonRgn (0x269bd) <0>
+[2034] SetSystemPaletteUse (0x265a6) <0>
+[2035] GetGlyphOutlineA (0x2668b) <0>
+[2036] CopyMetaFileA (0x267ac) <0>
+[2043] GdiDciCreateOverlaySurface (0x273b6) <0> stub
+[2044] GdiConvertBrush (0x27391) <0> stub
+[2046] PolyPolygon (0x2699f) <0>
+[2053] RemoveFontResourceW (0x27391) <0> stub
+[2063] AnimatePalette (0x26972) <0>
+[2064] CreateFontA (0x263e3) <0>
+[2072] GdiDciSetClipList (0x273a7) <0> stub
+[2073] GetEnhMetaFileDescriptionA (0x273b6) <0> stub
+[2088] ExtTextOutW (0x27410) <0> stub
+[2089] DeviceCapabilitiesEx (0x273e3) <0> stub
+[2098] SetPixelFormat (0x273b6) <0> stub
+[2099] Rectangle (0x262ef) <0>
+[2103] GetStretchBltMode (0x26734) <0>
+[2113] GdiConvertDC (0x27391) <0> stub
+[2115] MoveToEx (0x2620e) <0>
+[2125] GetCharWidthA (0x26389) <0>
+[2126] ArcTo (0x2741f) <0> stub
+[2133] PolyTextOutW (0x273b6) <0> stub
+[2140] GdiPlayDCScript (0x273e3) <0> stub
+[2141] LineTo (0x2621d) <0>
+[2156] GetCharWidthFloatA (0x273c5) <0> stub
+[2162] GetDIBColorTable (0x273c5) <0> stub
+[2163] SetPaletteEntries (0x2656a) <0>
+[2164] SetBitmapBits (0x26286) <0>
+[2165] CreateRectRgn (0x2633a) <0>
+[2172] CreateScalableFontResourceW (0x273c5) <0> stub

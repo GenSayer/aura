@@ -21,6 +21,8 @@
 static struct {
     AuMenuList list[3]; /* history, bookmarks, windows: as last shown */
     bool built;
+    ACCEL acc[AU_CMD_COUNT + 4]; /* the shortcuts, for au_win_translate_accel */
+    int n_acc;
 } M;
 
 /* ---- State and running ---- */
@@ -269,6 +271,46 @@ void au_win_menus_init(void)
         }
     }
     au_win.accel = n ? CreateAcceleratorTableA(acc, n) : NULL;
+#ifdef AURA_FAKE_WIN32S
+    if (au_win.accel)
+        DestroyAcceleratorTable(au_win.accel); /* as Win32s gives none */
+    au_win.accel = NULL;
+#endif
+    memcpy(M.acc, acc, (size_t)n * sizeof *acc);
+    M.n_acc = n;
+}
+
+/* TranslateAccelerator, and its work done here where Windows made no
+ * table: Win32s exports CreateAcceleratorTable without making it work.
+ * As Windows does, the menu is brought up to date first (WM_INITMENU),
+ * and a grey item's key is taken without its command. */
+bool au_win_translate_accel(HWND hwnd, MSG *m)
+{
+    if (au_win.accel)
+        return TranslateAcceleratorA(hwnd, au_win.accel, m) != 0;
+    if (!M.n_acc || (m->message != WM_KEYDOWN && m->message != WM_SYSKEYDOWN))
+        return false;
+    BYTE mods = FVIRTKEY;
+    if (GetKeyState(VK_CONTROL) < 0)
+        mods |= FCONTROL;
+    if (GetKeyState(VK_SHIFT) < 0)
+        mods |= FSHIFT;
+    if (GetKeyState(VK_MENU) < 0)
+        mods |= FALT;
+    for (int i = 0; i < M.n_acc; i++) {
+        if (M.acc[i].key != (WORD)m->wParam || M.acc[i].fVirt != mods)
+            continue;
+        HMENU menu = GetMenu(hwnd);
+        if (menu) {
+            SendMessageA(hwnd, WM_INITMENU, (WPARAM)menu, 0);
+            UINT state = GetMenuState(menu, M.acc[i].cmd, MF_BYCOMMAND);
+            if (state != 0xFFFFFFFF && (state & (MF_GRAYED | MF_DISABLED)))
+                return true;
+        }
+        SendMessageA(hwnd, WM_COMMAND, MAKEWPARAM(M.acc[i].cmd, 1), 0);
+        return true;
+    }
+    return false;
 }
 
 /* ---- Dynamic lists ---- */
@@ -467,6 +509,7 @@ static void h_save_page(void *ctx, AuBrowserWindow *bw)
     for (char *p = buf; *p; p++)
         if (strchr("\\/:*?\"<>|", *p))
             *p = '_';
+    au_win_short_suggestion(buf, sizeof buf);
     OPENFILENAMEA ofn;
     memset(&ofn, 0, sizeof ofn);
     ofn.lStructSize = OPENFILENAME_SIZE_VERSION_400A;

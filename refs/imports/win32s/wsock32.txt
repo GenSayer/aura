@@ -1,0 +1,73 @@
+[1] accept (0x1bf0) <0>
+[2] bind (0x1be1) <0>
+[3] closesocket (0x1bd2) <0>
+[4] connect (0x1bc3) <0>
+[5] getpeername (0x1bb4) <0>
+[6] getsockname (0x1ba5) <0>
+[7] getsockopt (0x12df) <0>
+[8] htonl (0x1b87) <0>
+[9] htons (0x1b78) <0>
+[10] inet_addr (0x1b69) <0>
+[11] inet_ntoa (0x1b5a) <0>
+[12] ioctlsocket (0x1b4b) <0>
+[13] listen (0x1b3c) <0>
+[14] ntohl (0x1b2d) <0>
+[15] ntohs (0x1b1e) <0>
+[16] recv (0x1b0f) <0>
+[17] recvfrom (0x1b00) <0>
+[18] select (0x1af1) <0>
+[19] send (0x1ae2) <0>
+[20] sendto (0x1ad3) <0>
+[21] setsockopt (0x1332) <0>
+[22] shutdown (0x1ab5) <0>
+[23] socket (0x1aa6) <0>
+[24] WIN32SYSDLL (0x1bf0) <0>
+[51] gethostbyaddr (0x119f) <0>
+[52] gethostbyname (0x11d8) <0>
+[53] getprotobyname (0x120b) <0>
+[54] getprotobynumber (0x123e) <0>
+[55] getservbyname (0x1271) <0>
+[56] getservbyport (0x12a8) <0>
+[57] gethostname (0x19a7) <0>
+[101] WSAAsyncSelect (0x1a4c) <0>
+[102] WSAAsyncGetHostByAddr (0x16ee) <0>
+[103] WSAAsyncGetHostByName (0x16b0) <0>
+[104] WSAAsyncGetProtoByNumber (0x1770) <0>
+[105] WSAAsyncGetProtoByName (0x1732) <0>
+[106] WSAAsyncGetServByPort (0x17ef) <0>
+[107] WSAAsyncGetServByName (0x17ae) <0>
+[108] WSACancelAsyncRequest (0x1a3d) <0>
+[109] WSASetBlockingHook (0x1158) <0>
+[110] WSAUnhookBlockingHook (0x117e) <0>
+[111] WSAGetLastError (0x1c1d) <0>
+[112] WSASetLastError (0x1c2c) <0>
+[113] WSACancelBlockingCall (0x1a2e) <0>
+[114] WSAIsBlocking (0x1a1f) <0>
+[115] WSAStartup (0x1c4a) <0>
+[116] WSACleanup (0x1c3b) <0>
+[151] __WSAFDIsSet (0x1a10) <0>
+[500] WEP (0x1d18) <0> stub
+[1000] WSApSetPostRoutine (0x1d25) <0> stub
+[1100] inet_network (0x1d25) <0> stub
+[1101] getnetbyname (0x1d25) <0> stub
+[1102] rcmd (0x1d70) <0> stub
+[1103] rexec (0x1d70) <0> stub
+[1104] rresvport (0x1d25) <0> stub
+[1105] sethostname (0x1d34) <0> stub
+[1106] dn_expand (0x1d61) <0> stub
+[1107] WSARecvEx (0x1d52) <0> stub
+[1108] s_perror (0x1d34) <0> stub
+[1109] GetAddressByNameA (0x1d8e) <0> stub
+[1110] GetAddressByNameW (0x1d8e) <0> stub
+[1111] EnumProtocolsA (0x1d43) <0> stub
+[1112] EnumProtocolsW (0x1d43) <0> stub
+[1113] GetTypeByNameA (0x1d34) <0> stub
+[1114] GetTypeByNameW (0x1d34) <0> stub
+[1115] GetNameByTypeA (0x1d43) <0> stub
+[1116] GetNameByTypeW (0x1d43) <0> stub
+[1117] SetServiceA (0x1d70) <0> stub
+[1118] SetServiceW (0x1d70) <0> stub
+[1119] GetServiceA (0x1d7f) <0> stub
+[1120] GetServiceW (0x1d7f) <0> stub
+[1130] NPLoadNameSpaces (0x1d43) <0> stub
+[1140] TransmitFile (0x1d70) <0> stub

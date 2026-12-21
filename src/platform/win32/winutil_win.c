@@ -26,12 +26,21 @@ static AuTool *tools;
 
 /* ---- Text and pixels ---- */
 
+void au_win_text_extent(HDC dc, const char *ansi, int len, SIZE *out)
+{
+    out->cx = out->cy = 0;
+    if (au_win.win32s)
+        GetTextExtentPointA(dc, ansi, len, out);
+    else
+        GetTextExtentPoint32A(dc, ansi, len, out);
+}
+
 int au_win_text_width(HWND hwnd, const char *ansi)
 {
     HDC dc = GetDC(hwnd);
     HFONT old = au_win.ui_font ? SelectObject(dc, au_win.ui_font) : NULL;
     SIZE sz = {0, 0};
-    GetTextExtentPoint32A(dc, ansi, (int)strlen(ansi), &sz);
+    au_win_text_extent(dc, ansi, (int)strlen(ansi), &sz);
     if (old)
         SelectObject(dc, old);
     ReleaseDC(hwnd, dc);
@@ -181,13 +190,75 @@ static void blit_dithered(HDC dc, const uint32_t *px, int stride, int w, int h, 
     au_free(out);
 }
 
+/* For Windows 3.1, whose GDI draws neither 32-bit images nor rows from the
+ * top, and Win32s, which refuses DIB_PAL_COLORS: 24-bit images, or 8-bit
+ * ones with the palette's own colours on a 256-colour display, with rows
+ * from the bottom. px is the first pixel of a w by h part drawn at (x, y).
+ * Each image stays under 64 KB, a segment of the 16-bit GDI. */
+static void blit_win32s(HDC dc, bool dithered, const uint32_t *px, int stride, int w, int h, int x, int y)
+{
+    struct {
+        BITMAPINFOHEADER h;
+        RGBQUAD colour[256];
+    } bmi;
+    memset(&bmi, 0, sizeof bmi);
+    size_t row = ((size_t)w * (dithered ? 1 : 3) + 3) & ~(size_t)3;
+    int band = (int)(0xF000 / row);
+    band = band < 1 ? 1 : band > h ? h : band;
+    bmi.h.biSize = sizeof bmi.h;
+    bmi.h.biWidth = w;
+    bmi.h.biPlanes = 1;
+    bmi.h.biBitCount = dithered ? 8 : 24;
+    bmi.h.biCompression = BI_RGB;
+    HPALETTE old = NULL;
+    if (dithered) {
+        for (int i = 0; i < 256; i++) {
+            const uint8_t *c = au_dither_colour(dither, i);
+            bmi.colour[i].rgbRed = c[0];
+            bmi.colour[i].rgbGreen = c[1];
+            bmi.colour[i].rgbBlue = c[2];
+        }
+        old = SelectPalette(dc, palette, FALSE);
+        RealizePalette(dc);
+    }
+    uint8_t *out = au_calloc(row * (size_t)band);
+    for (int at = 0; at < h; at += band) {
+        int n = h - at < band ? h - at : band;
+        for (int j = 0; j < n; j++) {
+            const uint32_t *in = px + (size_t)(at + j) * (size_t)stride;
+            uint8_t *o = out + (size_t)(n - 1 - j) * row;
+            if (dithered) {
+                au_dither_row(dither, in, w, x, y + at + j, o);
+                continue;
+            }
+            for (int i = 0; i < w; i++, o += 3) {
+                o[0] = (uint8_t)in[i];
+                o[1] = (uint8_t)(in[i] >> 8);
+                o[2] = (uint8_t)(in[i] >> 16);
+            }
+        }
+        bmi.h.biHeight = n;
+        SetDIBitsToDevice(dc, x, y + at, (DWORD)w, (DWORD)n, 0, 0, 0, (UINT)n, out,
+                          (const BITMAPINFO *)(const void *)&bmi, DIB_RGB_COLORS);
+    }
+    au_free(out);
+    if (dithered)
+        SelectPalette(dc, old, TRUE);
+}
+
 void au_win_blit(HDC dc, const void *bits, int width, int height, const RECT *area)
 {
     int x0 = area->left > 0 ? area->left : 0, y0 = area->top > 0 ? area->top : 0;
     int x1 = area->right < width ? area->right : width, y1 = area->bottom < height ? area->bottom : height;
     if (x1 <= x0 || y1 <= y0)
         return;
-    if (palette_ready(dc)) {
+    bool dithered = palette_ready(dc);
+    if (au_win.win32s) {
+        blit_win32s(dc, dithered, (const uint32_t *)bits + (size_t)y0 * (size_t)width + x0, width, x1 - x0, y1 - y0,
+                    x0, y0);
+        return;
+    }
+    if (dithered) {
         blit_dithered(dc, (const uint32_t *)bits + (size_t)y0 * (size_t)width + x0, width, x1 - x0, y1 - y0, x0, y0);
         return;
     }
@@ -444,7 +515,7 @@ bool au_win_tool_filter(MSG *m)
     AuTool *t = m->hwnd ? au_win_tool_of(m->hwnd) : NULL;
     if (!t || au_win.modal)
         return false;
-    if (au_win.accel && TranslateAcceleratorA(t->hwnd, au_win.accel, m))
+    if (au_win_translate_accel(t->hwnd, m))
         return true;
     return t->filter && t->filter(t, m);
 }
@@ -842,6 +913,7 @@ void au_win_save_text(HWND owner, const char *title, const char *name, const cha
         return;
     char *ta = au_win_to_ansi(title ? title : "Save"), *na = au_win_to_ansi(name ? name : "");
     snprintf(path, sizeof path, "%s", na);
+    au_win_short_suggestion(path, sizeof path);
     OPENFILENAMEA ofn;
     memset(&ofn, 0, sizeof ofn);
     ofn.lStructSize = OPENFILENAME_SIZE_VERSION_400A;

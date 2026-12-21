@@ -6,7 +6,8 @@
 
 The image has a master boot record and one FAT16 partition (type 6)
 from sector 63, with long file names, which Windows 95 and NT 3.51
-(and NT 3.5 up) read. Each argument goes into the partition's root
+(and NT 3.5 up) read; a name that fits 8.3 keeps it, so DOS and
+Windows 3.1 see it too. Each argument goes into the partition's root
 folder under its own name; folders keep their tree. Nothing here boots.
 """
 import os
@@ -38,11 +39,12 @@ def short_name(name, used):
         base, ext = name, ""
     clean = lambda s: "".join(c for c in s.upper() if c in SHORT_OK)
     b, e = clean(base), clean(ext)[:3]
-    exact = b == base and e == ext and 0 < len(b) <= 8 and "." not in base
-    if exact:
+    # A name that fits 8.3 keeps it, so DOS and Windows 3.1 see it; one in
+    # lower or mixed case gets a long name too, to keep its case.
+    if b == base.upper() and e == ext.upper() and 0 < len(b) <= 8 and "." not in base:
         s = (b.ljust(8) + e.ljust(3)).encode("ascii")
         if s not in used:
-            return s, True
+            return s, b == base and e == ext
     b = b or "FILE"
     for n in range(1, 1000000):
         tail = "~%d" % n

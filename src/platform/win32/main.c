@@ -216,16 +216,26 @@ static LRESULT CALLBACK msg_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
     }
 }
 
-typedef enum { START_OK, START_FAILED, START_HANDED_OVER } Started;
-
-static Started start(const char *url)
+static void find_system(void)
 {
     OSVERSIONINFOA v;
     memset(&v, 0, sizeof v);
     v.dwOSVersionInfoSize = sizeof v;
-    GetVersionExA(&v);
+    if (!GetVersionExA(&v))
+        return;
     au_win.nt = v.dwPlatformId == VER_PLATFORM_WIN32_NT;
     au_win.explorer = v.dwMajorVersion >= 4;
+    au_win.win32s = v.dwPlatformId == VER_PLATFORM_WIN32s;
+#ifdef AURA_FAKE_WIN32S /* to try its code on another Windows (docs/win32.md) */
+    au_win.nt = au_win.explorer = false;
+    au_win.win32s = true;
+#endif
+}
+
+typedef enum { START_OK, START_FAILED, START_HANDED_OVER } Started;
+
+static Started start(const char *url)
+{
     au_win_set_ua_platform();
     InitCommonControls();
     au_win.ui_font = control_font();
@@ -313,7 +323,7 @@ static void dispatch(MSG *m)
     if (au_win_tool_filter(m))
         return;
     AuWin *w = m->hwnd ? au_win_from_hwnd(m->hwnd) : NULL;
-    if (w && au_win.accel && !au_win.modal && TranslateAcceleratorA(w->hwnd, au_win.accel, m))
+    if (w && !au_win.modal && au_win_translate_accel(w->hwnd, m))
         return;
     TranslateMessage(m);
     DispatchMessageA(m);
@@ -324,6 +334,12 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmd, int show)
     (void)prev;
     (void)show;
     au_win.inst = inst;
+    find_system();
+    /* Windows 3.1 keeps 8 messages for a program and drops the rest, a
+     * finished DNS lookup's among them. Before any window is made. */
+    if (au_win.win32s)
+        for (int n = 120; n > 8 && !SetMessageQueue(n); n -= 16)
+            ;
     if (au_win_is_register_switch(cmd ? cmd : ""))
         return au_win_register_browser() ? 0 : 1;
     char *url = au_win_command_url(cmd ? cmd : "");
@@ -355,6 +371,12 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR cmd, int show)
         int32_t wait = (int32_t)(next_tick - now);
         if (au_win.kicked || wait <= 0)
             continue;
+        /* Win32s has no MsgWaitForMultipleObjects. The timer's message ends
+         * the wait, every 55 ms at best; other programs run meanwhile. */
+        if (au_win.win32s) {
+            WaitMessage();
+            continue;
+        }
         MsgWaitForMultipleObjects(0, NULL, FALSE, (DWORD)wait, QS_ALLINPUT);
     }
 }

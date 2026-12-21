@@ -8,6 +8,7 @@ if(AURA_PLATFORM STREQUAL "host")
         clock_win.c
         entropy_win.c
         files_win.c
+        dosnames_win.c
         coro_win.c
         net_win.c
         downloads_win.c
@@ -35,6 +36,7 @@ add_executable(Aura WIN32
     clock_win.c
     entropy_win.c
     files_win.c
+    dosnames_win.c
     coro_win.c
     fonts_win.c
     downloads_win.c
@@ -93,9 +95,21 @@ target_link_libraries(Aura PRIVATE aura_engine wsock32 comctl32 comdlg32 shell32
 if(NOT CMAKE_BUILD_TYPE STREQUAL "Release")
     target_compile_definitions(Aura PRIVATE AURA_SOURCE_ASSETS="${CMAKE_SOURCE_DIR}/assets")
 endif()
+option(AURA_FAKE_WIN32S "Aura.exe takes any Windows for Win32s (docs/win32.md)" OFF)
+if(AURA_FAKE_WIN32S)
+    target_compile_definitions(Aura PRIVATE AURA_FAKE_WIN32S=1)
+endif()
 target_compile_definitions(Aura PRIVATE
     # The shell's blocks live as long as the program (src/core/core.h, "Zones").
     AU_HEAP_ZONE=1)
+
+# No runtime pseudo-relocations: Win32s cannot apply them, and Aura.exe
+# would quit before WinMain without a word. A link that needs one fails;
+# crtdll_win.c gives atan and asin the jump stubs libcrtdll.a lacks.
+if(AURA_WIN32_CRT STREQUAL "crtdll" AND NOT AURA_NT_RISC)
+    target_sources(Aura PRIVATE crtdll_win.c)
+    target_link_options(Aura PRIVATE -Wl,--disable-runtime-pseudo-reloc)
+endif()
 
 # NT on Alpha (64-bit too), MIPS and PowerPC, 32-bit ARM and IA-64: the C
 # runtime of those builds, linked by everything through QuickJS-ng's "m".
@@ -116,9 +130,25 @@ if(CMAKE_SYSTEM_PROCESSOR STREQUAL "i586")
     elseif(AURA_WIN32_CRT STREQUAL "ucrt")
         set(_aura_crt_skip --skip ucrtbase --skip api-ms-win-crt-*)
     endif()
+    # Win32s exports these but they do nothing there (refs/imports/win32s).
+    # Allow one only when Aura does without it where au_win.win32s is set,
+    # or copes with its failure.
+    set(_aura_stub_ok)
+    foreach(_f
+            GetSystemTimeAsFileTime     # au_win_file_time; the C runtime's start
+            GetTextExtentPoint32A       # au_win_text_extent
+            MsgWaitForMultipleObjects   # main.c: WaitMessage
+            SendMessageTimeoutA         # instance_win.c: SendMessage
+            CreateThread CreateEventA SetEvent # coro_win.c, not used there
+            SHBrowseForFolderA SHGetMalloc SHGetPathFromIDListA # au_win.explorer
+            ShellExecuteExA             # defbrowser_win.c, Windows Vista and 7
+            CreateAcceleratorTableA)    # menus.c: no shortcuts yet
+        list(APPEND _aura_stub_ok --stub-ok ${_f})
+    endforeach()
     add_custom_command(TARGET Aura POST_BUILD
         COMMAND Python3::Interpreter ${CMAKE_SOURCE_DIR}/tools/check-imports.py
             --refs "${CMAKE_SOURCE_DIR}/refs/imports=NT 3.51 SP5"
+            --refs "${CMAKE_SOURCE_DIR}/refs/imports/win32s=Win32s 1.30c" ${_aura_stub_ok}
             ${_aura_crt_skip}
             --objdump ${CMAKE_OBJDUMP} $<TARGET_FILE:Aura>
         VERBATIM)

@@ -69,6 +69,43 @@ The build must finish without warnings, and the tests must still pass
 - Test `au_win.explorer` (Windows 95 and NT 4.0 up) before using the
   Explorer or its folder dialog.
 
+## Win32s
+
+The x86 program is being made to run on Windows 3.1 with Win32s 1.30c.
+On 2026-12-21 it started on Windows for Workgroups 3.11 in 86Box (Pentium
+100 MHz, 64 MB), painted the start page, kept the time with `TZ` set and
+quit cleanly. It also fetched its blocklist over HTTPS and loaded
+`https://frogfind.com/`, kept its profile and cache in 8.3 names, and
+took its keyboard shortcuts; other pages from the network are not tried
+yet.
+
+| To | Run |
+|---|---|
+| make the zip, with 8.3 file names | `tools/package-win32.sh win32s` |
+| give a Windows 3.1 machine the build | `tools/fatimg.py aura.img DIR`, then attach `aura.img` as a second IDE disk: a FAT16 image of DIR, where names that fit 8.3 keep them so that DOS sees them |
+| try the Win32s code on another Windows | configure with `-DAURA_FAKE_WIN32S=ON`, and use the assets of that zip |
+
+Test `au_win.win32s` where Windows 3.1 needs something else. Win32s
+exports most calls, but many only set `ERROR_CALL_NOT_IMPLEMENTED`: the
+import check fails on those ("To check imports").
+
+| Part | On Win32s |
+|---|---|
+| start | no runtime pseudo-relocations: the C runtime applies them with `VirtualProtect`, which Win32s refuses on an image's code, and the program quits before `WinMain` with no message. The crtdll link refuses them (`--disable-runtime-pseudo-reloc`), and `crtdll_win.c` gives `atan` and `asin` the stubs that `libcrtdll.a` lacks |
+| clock | `GetSystemTime` gives the local time and there is no time zone, so `clock_win.c` takes the zone from the `TZ` variable (`SET TZ=PST8PDT` in `AUTOEXEC.BAT`). Without it, the PC's clock counts as UTC |
+| images | `blit_win32s` draws 24-bit images, or 8-bit ones on a 256-colour display, with the rows from the bottom, each under 64 KB |
+| waiting | `WaitMessage` and the timer, which is no finer than 55 ms |
+| messages | Windows keeps 8 for a program: `WinMain` asks for up to 120 before it makes a window |
+| one Aura for a profile | the first one's window is looked for; `CreateMutex` says it works but does nothing |
+| threads and fibers | none: workers run on the page's stack, and a long script stops all of Windows |
+| fonts and roots | `tools/short-fonts.py` gives the files 8.3 names, and `au_win_asset_path` cuts names to match |
+| profile names | DOS cuts a longer name without a word ("Local Storage" is `LOCAL ST`). `au_win_profile_path` gives each folder and file its name from `au_dos_name` (`dosnames_win.c`): the name itself in capitals where it fits 8 characters, else two of its letters, `~` and a hash (`LO~S9ZDQ`). Each folder keeps the long names written in it in `~NAMES`, one to a line, so a listing gives them back; the file drops removed names once they are most of it. A safe write goes through `~AURA.TMP` and `~AURA.OLD` |
+| downloads | in `DOWNLOAD` beside `Aura.exe`, written to `AU<id>.PRT`, then named by `au_dos_download_name`: `REPORT.PDF` as it is, `Annual Report 2026.pdf` as `ANNUAL~1.PDF`, or `~2` and on where that is taken. A save dialog offers the same kind of name |
+| keyboard shortcuts | `CreateAcceleratorTable` makes nothing, so `au_win_translate_accel` (`menus.c`) matches the key and its Ctrl, Shift and Alt itself, brings the menu up to date with `WM_INITMENU`, and takes the key without a command where the item is grey |
+
+Test the names with `test_win32_dosnames`, and the profile over them with
+`test_win32_services` (both in `./build.sh test` on Windows).
+
 ## Toolchains
 
 `comp/` is not in the repository. Put the compilers there:
@@ -337,10 +374,16 @@ which fails the build and deletes `Aura.exe` when:
   through `GetProcAddress`;
 - an import is by ordinal, except from `wsock32` and `comctl32` on RISC and
   alpha64, where the SDK's libraries use fixed ordinals;
+- an import is one that Win32s exports but does not implement (marked
+  `stub` in `refs/imports/win32s`), for x86. Avoid the call where
+  `au_win.win32s` is set, then add it to the list in
+  `src/platform/win32/CMakeLists.txt`;
 - the image has delay-load imports;
 - the x86 code holds an instruction a Pentium lacks.
 
-The lists are `refs/imports/DLL.txt` for x86 (NT 3.51 SP5),
+The lists are `refs/imports/DLL.txt` for x86 (NT 3.51 SP5) and
+`refs/imports/win32s/DLL.txt` (Win32s 1.30c, whose `W32SCOMB.DLL` stands
+for kernel32, user32, gdi32 and advapi32: make those with `--only`),
 `refs/imports/ARCH/DLL.txt` for RISC, `refs/imports/alpha64/DLL.txt`
 (Windows build 2210) and `refs/imports/ia64/DLL.txt` (Windows XP 64-Bit
 Edition Version 2002 SP1). Keep only these lists in

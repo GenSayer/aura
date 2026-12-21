@@ -1,0 +1,128 @@
+[1] StrChrW (0x1290) <0> stub
+[2] SheGetDirW (0x1290) <0> stub
+[3] ShellExecuteEx (0x1281) <0> stub
+[4] Control_FillCache_RunDLL (0x12ae) <0> stub
+[5] SHFileOperationW (0x1281) <0> stub
+[6] Control_RunDLL (0x12ae) <0> stub
+[7] StrChrIW (0x1290) <0> stub
+[8] SHGetPathFromIDList (0x1290) <0> stub
+[9] RealShellExecuteA (0x12f9) <0> stub
+[10] SHGetFileInfoA (0x12bd) <0> stub
+[11] ShellExecuteExA (0x1281) <0> stub
+[12] DoEnvironmentSubstW (0x1290) <0> stub
+[13] StrRChrIW (0x129f) <0> stub
+[14] StrNCmpIW (0x129f) <0> stub
+[15] ExtractIcon (0x10fe) <0>
+[16] SheChangeDirExA (0x1281) <0> stub
+[17] StrCmpNIW (0x129f) <0> stub
+[18] ExtractIconResInfoW (0x12bd) <0> stub
+[19] StrRChrA (0x129f) <0> stub
+[20] StrNCmpA (0x129f) <0> stub
+[21] FindExecutable (0x110d) <0>
+[22] Shell_NotifyIconA (0x1290) <0> stub
+[23] ExtractVersionResource16W (0x1290) <0> stub
+[24] ShellExecuteA (0x111c) <0>
+[25] StrStrIA (0x1290) <0> stub
+[26] StrCmpNA (0x129f) <0> stub
+[27] SheChangeDirA (0x1281) <0> stub
+[28] FindExecutableA (0x110d) <0>
+[29] SHBrowseForFolderW (0x1281) <0> stub
+[30] DragAcceptFiles (0x1158) <0>
+[31] SHObjectProperties (0x12ae) <0> stub
+[32] StrStrW (0x1290) <0> stub
+[33] SheGetPathOffsetW (0x1281) <0> stub
+[34] WOWShellExecute (0x12db) <0> stub
+[35] StrRChrW (0x129f) <0> stub
+[36] StrNCmpW (0x129f) <0> stub
+[37] StrStrIW (0x1290) <0> stub
+[38] StrRStrIA (0x129f) <0> stub
+[39] StrCmpNW (0x129f) <0> stub
+[40] RealShellExecuteW (0x12f9) <0> stub
+[41] SheGetCurDrive (0x1274) <0> stub
+[42] OpenAs_RunDLL (0x12ae) <0> stub
+[43] DuplicateIcon (0x1290) <0> stub
+[44] DragQueryFileW (0x12ae) <0> stub
+[45] CheckEscapesA (0x1290) <0> stub
+[46] SheSetCurDrive (0x1281) <0> stub
+[47] ExtractIconExW (0x12bd) <0> stub
+[48] Shell_NotifyIconW (0x1290) <0> stub
+[49] SHBrowseForFolder (0x1281) <0> stub
+[50] ShellExecuteW (0x12cc) <0> stub
+[51] StrCpyNA (0x129f) <0> stub
+[52] SHGetSpecialFolderLocation (0x129f) <0> stub
+[53] SheChangeDirW (0x1281) <0> stub
+[54] StrChrA (0x1290) <0> stub
+[55] Shell_NotifyIcon (0x1290) <0> stub
+[56] ShellExecute (0x111c) <0>
+[57] FindExeDlgProc (0x12ae) <0> stub
+[58] StrCpyNW (0x129f) <0> stub
+[59] ExtractAssociatedIconA (0x129f) <0> stub
+[60] DoEnvironmentSubstA (0x1290) <0> stub
+[61] SHFormatDrive (0x12ae) <0> stub
+[62] StrRStrIW (0x129f) <0> stub
+[63] SHGetFileInfoW (0x12bd) <0> stub
+[64] SheShortenPathW (0x1290) <0> stub
+[65] DragQueryFile (0x1149) <0>
+[66] ExtractIconResInfoA (0x12bd) <0> stub
+[67] SHHelpShortcuts_RunDLL (0x12ae) <0> stub
+[68] ExtractIconEx (0x12bd) <0> stub
+[69] StrRStrA (0x129f) <0> stub
+[70] SHGetPathFromIDListA (0x1290) <0> stub
+[71] StrNCpyA (0x129f) <0> stub
+[72] CheckEscapesW (0x1290) <0> stub
+[73] ShellAboutW (0x12ae) <0> stub
+[74] ExtractIconA (0x10fe) <0>
+[75] StrStrA (0x1290) <0> stub
+[76] SHChangeNotify (0x12ae) <0> stub
+[77] StrRStrW (0x129f) <0> stub
+[78] SHGetPathFromIDListW (0x1290) <0> stub
+[79] StrNCpyW (0x129f) <0> stub
+[80] WIN32SYSDLL (0x1158) <0>
+[81] SHGetFileInfo (0x12bd) <0> stub
+[82] ExtractIconW (0x129f) <0> stub
+[83] SHFileOperation (0x1281) <0> stub
+[84] ExtractAssociatedIconExA (0x12ae) <0> stub
+[85] SHFreeNameMappings (0x1281) <0> stub
+[86] PrintersGetCommand_RunDLL (0x12ae) <0> stub
+[87] DragQueryPoint (0x112b) <0>
+[88] SheConvertPathW (0x129f) <0> stub
+[89] ExtractAssociatedIconExW (0x12ae) <0> stub
+[90] SheGetDirA (0x1290) <0> stub
+[91] SHAddToRecentDocs (0x1290) <0> stub
+[92] RealShellExecuteExW (0x1308) <0> stub
+[93] SheShortenPathA (0x1290) <0> stub
+[94] SHGetDesktopFolder (0x1281) <0> stub
+[95] ExtractAssociatedIconW (0x129f) <0> stub
+[96] CommandLineToArgvW (0x1290) <0> stub
+[97] SheRemoveQuotesA (0x1281) <0> stub
+[98] ShellAbout (0x10ef) <0>
+[99] ShellExecuteExW (0x1281) <0> stub
+[100] SheFullPathA (0x129f) <0> stub
+[101] SheChangeDirExW (0x1281) <0> stub
+[102] ShellAboutA (0x10ef) <0>
+[103] DragQueryFileAorW (0x12cc) <0> stub
+[104] InternalExtractIconListA (0x129f) <0> stub
+[105] RegisterShellHook (0x1290) <0> stub
+[106] SHBrowseForFolderA (0x1281) <0> stub
+[107] SheRemoveQuotesW (0x1281) <0> stub
+[108] FindExecutableW (0x129f) <0> stub
+[109] SheFullPathW (0x129f) <0> stub
+[110] DragFinish (0x113a) <0>
+[111] InternalExtractIconListW (0x129f) <0> stub
+[112] SHGetInstanceExplorer (0x1290) <0> stub
+[113] ShellHookProc (0x129f) <0> stub
+[114] DllGetClassObject (0x129f) <0> stub
+[115] StrRChrIA (0x129f) <0> stub
+[116] StrNCmpIA (0x129f) <0> stub
+[117] StrCmpNIA (0x129f) <0> stub
+[118] DragQueryFileA (0x1149) <0>
+[119] SHGetMalloc (0x1281) <0> stub
+[120] RegenerateUserEnvironment (0x1290) <0> stub
+[121] ExtractIconExA (0x12bd) <0> stub
+[122] SHLoadInProc (0x1281) <0> stub
+[123] SHAppBarMessage (0x1290) <0> stub
+[124] SHFileOperationA (0x1281) <0> stub
+[125] StrChrIA (0x1290) <0> stub
+[126] SheGetDirExW (0x129f) <0> stub
+[127] FreeIconList (0x1290) <0> stub
+[128] RealShellExecuteExA (0x1308) <0> stub

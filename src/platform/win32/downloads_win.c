@@ -4,8 +4,11 @@
  * profile. As on Linux, a download is written to "<id> <name>.part" and
  * renamed to its final name, made unique, when it completes. Nothing is
  * ever opened automatically. Names are UTF-8 inside Aura and ANSI on
- * disk. */
+ * disk. On Win32s the folder is DOWNLOAD, the partial file AU<id>.PRT
+ * and the final name a readable 8.3 one (dosnames_win.h). */
 #include "win32.h"
+
+#include "dosnames_win.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -27,7 +30,7 @@ void au_win_download_folder(char *out, size_t cap)
     } else if (home && *home) {
         n = snprintf(out, cap, "%s\\Downloads", home);
     } else {
-        n = snprintf(out, cap, "%s\\Downloads", au_win.exe_dir);
+        n = snprintf(out, cap, "%s\\%s", au_win.exe_dir, au_win.win32s ? "DOWNLOAD" : "Downloads");
     }
     if (n < 0 || (size_t)n >= cap)
         out[0] = 0; /* cut off, it would name another folder */
@@ -40,6 +43,10 @@ static void partial_path(const AuDownload *d, char *out, size_t cap)
     au_win_download_folder(dir, sizeof dir);
     if (!dir[0])
         return;
+    if (au_win.win32s) {
+        snprintf(out, cap, "%s\\AU%06lu.PRT", dir, (unsigned long)(d->id % 1000000));
+        return;
+    }
     char *name = au_win_to_ansi(d->filename ? d->filename : "download");
     snprintf(out, cap, "%s\\%lu %s.part", dir, (unsigned long)d->id, name);
     au_free(name);
@@ -123,6 +130,13 @@ static bool name_taken(void *ctx, const char *name)
     return GetFileAttributesA(path) != 0xFFFFFFFF;
 }
 
+static bool dos_taken(void *ctx, const char *dos)
+{
+    char path[MAX_PATH * 2];
+    snprintf(path, sizeof path, "%s\\%s", (const char *)ctx, dos);
+    return GetFileAttributesA(path) != 0xFFFFFFFF;
+}
+
 static bool f_close(void *ctx, void *file, AuDownload *d, bool complete, char **error)
 {
     DlFile *f = file;
@@ -144,7 +158,15 @@ static bool f_close(void *ctx, void *file, AuDownload *d, bool complete, char **
         return false;
     }
     partial_path(d, part, sizeof part);
-    au_hfs_sanitize(d->filename, name_taken, dir, unique, sizeof unique);
+    if (au_win.win32s) {
+        if (!au_dos_download_name(d->filename, dos_taken, dir, unique)) {
+            if (error)
+                *error = au_strndup("Every short name for the file is taken", 38);
+            return false;
+        }
+    } else {
+        au_hfs_sanitize(d->filename, name_taken, dir, unique, sizeof unique);
+    }
     char *a = au_win_to_ansi(unique);
     snprintf(done, sizeof done, "%s\\%s", dir, a);
     au_free(a);

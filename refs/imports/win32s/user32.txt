@@ -1,0 +1,589 @@
+[7] DragDetect (0x272df) <0> stub
+[15] GrayStringW (0x27339) <0> stub
+[16] UnhookWindowsHookEx (0x24fe2) <0>
+[22] DdeInitializeA (0x25573) <0>
+[23] LoadKeyboardLayoutW (0x272d0) <0> stub
+[24] EndDialog (0x24e3e) <0>
+[36] EndTask (0x272df) <0> stub
+[37] CharLowerA (0xa780) <0>
+[38] SetCaretBlinkTime (0x25456) <0>
+[39] IsZoomed (0x24b84) <0>
+[47] GetProcessWindowStation (0x272b4) <0> stub
+[48] SetClipboardViewer (0x25078) <0>
+[49] CloseWindow (0x25285) <0>
+[53] RegisterClassExA (0x730b) <0>
+[57] GetUserObjectInformationA (0x272fd) <0> stub
+[59] LoadCursorW (0x272d0) <0> stub
+[60] GetClassLongA (0x24ec5) <0>
+[63] DrawIconEx (0xb034) <0>
+[64] wsprintfA (0xb01e) <0>
+[70] GetSysColorBrush (0xa72e) <0>
+[71] ReuseDDElParam (0x255af) <0>
+[72] ChildWindowFromPoint (0x25267) <0>
+[73] SetDlgItemTextA (0x24d86) <0>
+[74] EndDeferWindowPos (0x24bb5) <0>
+[83] InsertMenuItemA (0x272ee) <0> stub
+[84] CheckMenuRadioItem (0x272fd) <0> stub
+[85] AdjustWindowRectEx (0x24aea) <0>
+[92] LoadBitmapA (0x24d77) <0>
+[100] DdeUnaccessData (0x255fa) <0>
+[101] GetCursor (0x25690) <0>
+[105] IsCharLowerW (0x272c1) <0> stub
+[106] IsWindowUnicode (0x6df3) <0>
+[107] DispatchMessageW (0x272c1) <0> stub
+[112] SetFocus (0x24a3d) <0>
+[121] DrawEdge (0x939d) <0>
+[122] DlgDirSelectComboBoxExA (0x2550a) <0>
+[124] MapVirtualKeyW (0x272d0) <0> stub
+[129] EditWndProc (0x272ee) <0> stub
+[130] ModifyMenuW (0x272fd) <0> stub
+[131] PackDDElParam (0x25000) <0>
+[132] LoadIconA (0x24e11) <0>
+[139] SetWindowsHookExA (0x6cb4) <0>
+[150] SetSystemCursor (0x272d0) <0> stub
+[151] IsCharAlphaA (0xaaea) <0>
+[152] GetPropW (0x272d0) <0> stub
+[158] SetWindowRgn (0x272df) <0> stub
+[159] DdeNameService (0x25591) <0>
+[166] AppendMenuW (0x272ee) <0> stub
+[167] DdeCreateStringHandleA (0x25618) <0>
+[168] SetPropA (0x25096) <0>
+[174] TileWindows (0x272fd) <0> stub
+[175] DlgDirSelectExW (0x272ee) <0> stub
+[176] GetKeyboardLayoutNameW (0x272c1) <0> stub
+[177] SetForegroundWindow (0x25447) <0>
+[178] PostMessageA (0x25943) <0>
+[182] SendMessageCallbackW (0x2730c) <0> stub
+[183] SystemParametersInfoW (0x272ee) <0> stub
+[193] CascadeWindows (0x272fd) <0> stub
+[194] FrameRect (0x24c2d) <0>
+[205] DdeGetQualityOfService (0x272df) <0> stub
+[219] DdeQueryConvInfo (0x256bd) <0>
+[220] ActivateKeyboardLayout (0x272d0) <0> stub
+[229] CreateMenu (0x24ed4) <0>
+[235] RegisterClassExW (0x272c1) <0> stub
+[236] OpenWindowStationA (0x272df) <0> stub
+[237] GetWindowWord (0x24899) <0>
+[246] DdeSetUserHandle (0x256cc) <0>
+[248] SetProcessWindowStation (0x272c1) <0> stub
+[253] ToUnicodeEx (0x2731b) <0> stub
+[254] SetUserObjectInformationA (0x272ee) <0> stub
+[255] ScrollChildren (0x272df) <0> stub
+[256] CharPrevW (0x272d0) <0> stub
+[257] DdeDisconnect (0x251d1) <0>
+[258] EnableMenuItem (0x24ba2) <0>
+[259] DialogBoxIndirectParamA (0x25177) <0>
+[260] PostThreadMessageW (0x272ee) <0> stub
+[266] GetDlgItem (0x24998) <0>
+[267] LoadMenuA (0x24e4d) <0>
+[268] SetClassLongA (0x24c78) <0>
+[283] DefMDIChildProcA (0x2589e) <0>
+[284] GetMessageExtraInfo (0x2520d) <0>
+[291] IsMenu (0x2569f) <0>
+[292] CharToOemW (0x272d0) <0> stub
+[293] DefWindowProcA (0x25925) <0>
+[307] RemovePropW (0x272d0) <0> stub
+[308] IsWindow (0x24821) <0>
+[318] keybd_event (0x272ee) <0> stub
+[319] OemToCharW (0x272d0) <0> stub
+[320] SetCursor (0x248b7) <0>
+[321] GetMessageW (0x272ee) <0> stub
+[328] GetScrollInfo (0x90ef) <0>
+[329] DdeSetQualityOfService (0x272df) <0> stub
+[330] ClientThreadConnect (0x272b4) <0> stub
+[331] OpenDesktopA (0x272ee) <0> stub
+[332] DeleteMenu (0x24cb4) <0>
+[333] GetMenuItemID (0x24b35) <0>
+[341] LoadLocalFonts (0x272b4) <0> stub
+[342] CascadeChildWindows (0x272d0) <0> stub
+[348] ReleaseDC (0x247d6) <0>
+[349] GetAsyncKeyState (0x2496b) <0>
+[354] IsCharAlphaW (0x8818) <0>
+[355] FindWindowW (0x272d0) <0> stub
+[356] DdeCmpStringHandles (0x25654) <0>
+[365] GetThreadDesktop (0x272c1) <0> stub
+[366] PostQuitMessage (0x24f10) <0>
+[374] VkKeyScanExA (0x272d0) <0> stub
+[375] SetPropW (0x272df) <0> stub
+[377] HideCaret (0x24911) <0>
+[378] CreateIconFromResource (0x272ee) <0> stub
+[385] UserRealizePalette (0x272c1) <0> stub
+[387] RegisterClassW (0x272c1) <0> stub
+[388] GetMenuStringW (0x272fd) <0> stub
+[389] PostMessageW (0x272ee) <0> stub
+[396] CreateDesktopA (0x2730c) <0> stub
+[405] CreateDialogIndirectParamAorW (0x2730c) <0> stub
+[406] DrawTextExW (0x2730c) <0> stub
+[407] GetInputState (0x2493e) <0>
+[412] ScrollWindowEx (0x25438) <0>
+[421] SetDebugErrorLevel (0x272c1) <0> stub
+[428] ToAsciiEx (0x2730c) <0> stub
+[429] CharToOemBuffA (0x2446e) <0>
+[430] CreateCaret (0x24c96) <0>
+[431] UpdateWindow (0x2486c) <0>
+[440] DdeAddData (0x255cd) <0>
+[441] RedrawWindow (0x254ce) <0>
+[449] GetUserObjectInformationW (0x272fd) <0> stub
+[450] OemToCharBuffA (0x2445f) <0>
+[451] IsCharUpperA (0xaa58) <0>
+[452] GetDC (0x247c7) <0>
+[453] CopyAcceleratorTableA (0x8b22) <0>
+[455] OpenClipboard (0x24d0e) <0>
+[459] MessageBoxA (0x6e08) <0>
+[460] CreateDialogParamA (0x2503c) <0>
+[461] GetClassLongW (0x272d0) <0> stub
+[468] wsprintfW (0x27375) <0> stub
+[469] RegisterWindowMessageW (0x272c1) <0> stub
+[470] GetWindowDC (0x2513b) <0>
+[471] SetWindowWord (0x24a4c) <0>
+[494] DdeReconnect (0x251b3) <0>
+[495] DefMDIChildProcW (0x272ee) <0> stub
+[496] DestroyIcon (0x24eb6) <0>
+[497] GetKeyNameTextA (0x25528) <0>
+[503] DdeClientTransaction (0x256ae) <0>
+[509] SetMessageExtraInfo (0x272c1) <0> stub
+[510] DdeCreateDataHandle (0x255be) <0>
+[511] GetKeyboardState (0x25357) <0>
+[512] CountClipboardFormats (0x25294) <0>
+[513] WaitMessage (0x2488a) <0>
+[519] CharUpperW (0x85d0) <0>
+[520] DdeKeepStringHandle (0x25645) <0>
+[528] OpenDesktopW (0x272ee) <0> stub
+[529] LoadStringA (0x8a9c) <0>
+[535] SetWindowStationUser (0x272d0) <0> stub
+[536] LoadIconW (0x272d0) <0> stub
+[545] GetKeyboardLayout (0x272c1) <0> stub
+[546] SetScrollInfo (0x8e6e) <0>
+[547] SetWindowsHookExW (0x272ee) <0> stub
+[548] SetWindowFullScreenState (0x272d0) <0> stub
+[554] DdeEnableCallback (0x250b4) <0>
+[555] CreateAcceleratorTableA (0x272d0) <0> stub
+[556] LoadMenuIndirectA (0x25168) <0>
+[566] GetClipboardFormatNameW (0x272df) <0> stub
+[574] VkKeyScanExW (0x272d0) <0> stub
+[575] DdeUninitialize (0x25582) <0>
+[581] DialogBoxParamW (0x272fd) <0> stub
+[582] DdeQueryNextServer (0x251c2) <0>
+[583] DlgDirListA (0x254dd) <0>
+[584] SetThreadDesktop (0x272c1) <0> stub
+[585] EndMenu (0x25375) <0>
+[593] CharNextExA (0x272df) <0> stub
+[594] EnumDisplayDevicesW (0x272d0) <0> stub
+[595] IsRectEmpty (0x73c6) <0>
+[598] mouse_event (0x272fd) <0> stub
+[599] SubtractRect (0x75bd) <0>
+[600] CalcChildScroll (0x272d0) <0> stub
+[601] GetMessagePos (0x25393) <0>
+[605] CopyImage (0x8432) <0>
+[606] CloseClipboard (0x24cff) <0>
+[617] DrawMenuBar (0x24c4b) <0>
+[618] SendNotifyMessageW (0x272ee) <0> stub
+[639] LoadCursorFromFileW (0x272c1) <0> stub
+[640] IsCharUpperW (0x272c1) <0> stub
+[641] CharUpperBuffA (0xa948) <0>
+[652] OffsetRect (0x7418) <0>
+[653] FillRect (0x249b6) <0>
+[654] BeginDeferWindowPos (0x24bc4) <0>
+[661] SetUserObjectInformationW (0x272ee) <0> stub
+[662] FreeDDElParam (0x2501e) <0>
+[672] SetMessageQueue (0x25663) <0>
+[673] LoadMenuW (0x272d0) <0> stub
+[674] MessageBeep (0x2505a) <0>
+[675] SetClassLongW (0x272df) <0> stub
+[691] LoadImageA (0x7f99) <0>
+[698] GetWindowContextHelpId (0x272c1) <0> stub
+[699] MenuItemFromPoint (0x272ee) <0> stub
+[700] VkKeyScanW (0x272c1) <0> stub
+[710] SetSystemTimer (0x272ee) <0> stub
+[711] DialogBoxIndirectParamAorW (0x2730c) <0> stub
+[712] CharNextA (0xa854) <0>
+[713] SetWindowPos (0x249d4) <0>
+[718] SetKeyboardState (0x251ef) <0>
+[719] MapWindowPoints (0x25681) <0>
+[724] GrayStringA (0x2514a) <0>
+[725] SetDeskWallpaper (0x272c1) <0> stub
+[726] CreateDialogIndirectParamA (0x25186) <0>
+[733] DrawFocusRect (0x24af9) <0>
+[734] LoadKeyboardLayoutA (0x272d0) <0> stub
+[735] RegisterClipboardFormatA (0x24ef2) <0>
+[742] InflateRect (0x7438) <0>
+[743] GetSystemMenu (0x24b66) <0>
+[747] GetMenuContextHelpId (0x272c1) <0> stub
+[758] DrawCaption (0x272ee) <0> stub
+[759] DdeAbandonTransaction (0x256db) <0>
+[760] RemoveMenu (0x24da8) <0>
+[761] IsWindowVisible (0x24902) <0>
+[762] LoadCursorA (0x24b57) <0>
+[769] DrawAnimatedRects (0x272ee) <0> stub
+[770] CallMsgFilterA (0x258bc) <0>
+[787] CallWindowProcW (0x272fd) <0> stub
+[794] DdeInitializeW (0x272ee) <0> stub
+[795] EnumWindows (0x24f88) <0>
+[800] CharLowerW (0x8578) <0>
+[801] DrawIcon (0x24d1d) <0>
+[802] DestroyWindow (0x24be2) <0>
+[810] EnumDesktopsA (0x272df) <0> stub
+[811] CreatePopupMenu (0x252a3) <0>
+[818] GetMenuItemRect (0x272ee) <0> stub
+[819] CopyAcceleratorTableW (0x272df) <0> stub
+[820] AdjustWindowRect (0x24b08) <0>
+[821] AttachThreadInput (0x272df) <0> stub
+[827] GetActiveWindow (0x249c5) <0>
+[835] ModifyMenuA (0x24f5b) <0>
+[862] SendMessageTimeoutW (0x2731b) <0> stub
+[863] AppendMenuA (0x24ca5) <0>
+[868] OpenInputDesktop (0x272df) <0> stub
+[869] SetWindowsHookW (0x272d0) <0> stub
+[870] TabbedTextOutA (0x25564) <0>
+[871] DlgDirSelectExA (0x254ec) <0>
+[872] EndPaint (0x24830) <0>
+[881] DestroyCaret (0x24c69) <0>
+[887] GetClassInfoExW (0x272df) <0> stub
+[889] SetWindowContextHelpId (0x272d0) <0> stub
+[890] DdeQueryStringW (0x272fd) <0> stub
+[892] IsDlgButtonChecked (0x2504b) <0>
+[901] GetCursorInfo (0x272fd) <0> stub
+[903] SetLastErrorEx (0x272d0) <0> stub
+[908] RegisterClipboardFormatW (0x272c1) <0> stub
+[909] SwitchToThisWindow (0x272d0) <0> stub
+[910] TranslateAcceleratorA (0x258da) <0>
+[911] TranslateMessage (0x2597f) <0>
+[916] CharLowerBuffA (0xa87e) <0>
+[917] LoadMenuIndirectW (0x272c1) <0> stub
+[918] GetKBCodePage (0x244aa) <0>
+[924] GetWindowTextA (0x2484e) <0>
+[932] ChangeDisplaySettingsA (0x272d0) <0> stub
+[933] SetSystemMenu (0x272d0) <0> stub
+[934] DdeCreateStringHandleW (0x272df) <0> stub
+[942] SetMenuContextHelpId (0x272d0) <0> stub
+[950] GetScrollRange (0x24c5a) <0>
+[957] GetClipCursor (0x252d0) <0>
+[958] GetSubMenu (0x24aaa) <0>
+[959] CheckDlgButton (0x25249) <0>
+[968] TrackPopupMenuEx (0x2730c) <0> stub
+[969] CreateMDIWindowA (0x27348) <0> stub
+[970] RegisterTasklist (0x272c1) <0> stub
+[971] AnyPopup (0x25672) <0>
+[973] DdeConnectList (0x251a4) <0>
+[974] GetWindowTextLengthA (0x25537) <0>
+[982] OemKeyScan (0x2540b) <0>
+[983] PtInRect (0x73ea) <0>
+[984] RemovePropA (0x25555) <0>
+[985] DestroyMenu (0x24f1f) <0>
+[998] OpenWindowStationW (0x272df) <0> stub
+[999] IsCharAlphaNumericW (0x87e2) <0>
+[1000] ReleaseCapture (0x24cc3) <0>
+[1001] GetWindowThreadProcessId (0x6daf) <0>
+[1002] PeekMessageA (0x2598e) <0>
+[1003] GetMessageA (0x2599d) <0>
+[1004] LookupIconIdFromDirectory (0x272d0) <0> stub
+[1015] DdeDisconnectList (0x251e0) <0>
+[1016] SendDlgItemMessageW (0x272fd) <0> stub
+[1020] GetUpdateRect (0x2495c) <0>
+[1021] SetSysColors (0x25492) <0>
+[1030] EnumDesktopWindows (0x272df) <0> stub
+[1031] GetWindowLongA (0x247f4) <0>
+[1032] GetScrollPos (0x24c3c) <0>
+[1033] SetActiveWindow (0x25447) <0>
+[1034] GetClipboardData (0x250f0) <0>
+[1035] GetClassWord (0x2530c) <0>
+[1041] FindWindowA (0x24f01) <0>
+[1049] DdeGetData (0x255dc) <0>
+[1054] UnionRect (0x74c8) <0>
+[1055] DlgDirListComboBoxW (0x272fd) <0> stub
+[1056] DefFrameProcA (0x258ad) <0>
+[1057] ExcludeUpdateRgn (0x24bf1) <0>
+[1058] DefWindowProcW (0x272ee) <0> stub
+[1059] LockWindowStation (0x272c1) <0> stub
+[1072] BroadcastSystemMessage (0x272fd) <0> stub
+[1073] CharNextW (0x272c1) <0> stub
+[1074] InsertMenuW (0x272fd) <0> stub
+[1075] ClipCursor (0x25276) <0>
+[1079] DrawTextExA (0x2730c) <0> stub
+[1080] WindowFromPoint (0x24b93) <0>
+[1081] EmptyClipboard (0x24d59) <0>
+[1082] SwapMouseButton (0x254b0) <0>
+[1090] MapDialogRect (0x2521c) <0>
+[1094] HiliteMenuItem (0x253ed) <0>
+[1095] ChangeMenuW (0x272fd) <0> stub
+[1096] GetCapture (0x24a1f) <0>
+[1099] EnumWindowStationsW (0x272d0) <0> stub
+[1100] DestroyAcceleratorTable (0x272c1) <0> stub
+[1101] GetLastActivePopup (0x24fb5) <0>
+[1111] CreateWindowExW (0x27357) <0> stub
+[1112] ExitWindowsEx (0x6df8) <0>
+[1113] OpenIcon (0x2541a) <0>
+[1116] ScrollWindow (0x25069) <0>
+[1120] GetAppCompatFlags (0x272c1) <0> stub
+[1121] SetWindowTextA (0x24a5b) <0>
+[1126] ImpersonateDdeClientWindow (0x272d0) <0> stub
+[1127] CreateDesktopW (0x2730c) <0> stub
+[1128] DefDlgProcW (0x272ee) <0> stub
+[1129] GetParent (0x2487b) <0>
+[1141] TileChildWindows (0x272d0) <0> stub
+[1142] ScrollDC (0x24c0f) <0>
+[1148] SetScrollRange (0x7011) <0>
+[1149] ValidateRgn (0x2511d) <0>
+[1150] GetSystemMetrics (0x7136) <0>
+[1157] CreateMDIWindowW (0x27348) <0> stub
+[1158] IsDialogMessage (0x734c) <0>
+[1167] CharToOemBuffW (0x272df) <0> stub
+[1168] CopyRect (0x73aa) <0>
+[1169] GetDCEx (0x2512c) <0>
+[1170] GetWindowTextLengthW (0x272c1) <0> stub
+[1172] EnumDesktopsW (0x272df) <0> stub
+[1183] CloseWindowStation (0x272c1) <0> stub
+[1184] OemToCharBuffW (0x272df) <0> stub
+[1185] SetRect (0x7368) <0>
+[1186] SetMenuItemBitmaps (0x2510e) <0>
+[1187] GetMenuState (0x24a97) <0>
+[1188] GetWindow (0x248e4) <0>
+[1189] PeekMessageW (0x272fd) <0> stub
+[1198] CreateDialogParamW (0x272fd) <0> stub
+[1199] DrawTextA (0x24b48) <0>
+[1207] CheckMenuItem (0x24d95) <0>
+[1214] KillTimer (0x248f3) <0>
+[1215] InternalGetWindowText (0x272df) <0> stub
+[1226] SetWindowLongA (0x6f36) <0>
+[1227] MessageBoxExA (0x25546) <0>
+[1228] SetScrollPos (0x6fbd) <0>
+[1229] GetClipboardFormatNameA (0x25519) <0>
+[1230] SetClipboardData (0x24db7) <0>
+[1231] EnumClipboardFormats (0x252b2) <0>
+[1232] SetClassWord (0x25465) <0>
+[1236] DdeAccessData (0x255eb) <0>
+[1244] DialogBoxParamA (0x24e7a) <0>
+[1248] EnumDisplayDevicesA (0x272d0) <0> stub
+[1254] IsIconic (0x24803) <0>
+[1260] GetKeyboardLayoutList (0x272d0) <0> stub
+[1261] CreateIconIndirect (0x88fb) <0>
+[1265] wvsprintfA (0xabec) <0>
+[1266] TranslateAcceleratorW (0x272df) <0> stub
+[1285] MenuWindowProcW (0x272fd) <0> stub
+[1286] GetMenuCheckMarkDimensions (0x25384) <0>
+[1287] SetCapture (0x24cd2) <0>
+[1288] GetPriorityClipboardFormat (0x253cf) <0>
+[1293] MessageBoxIndirectW (0x272c1) <0> stub
+[1294] LoadCursorFromFileA (0x272c1) <0> stub
+[1304] DrawStateA (0x27348) <0> stub
+[1305] GetDialogBaseUnits (0x2532a) <0>
+[1309] ValidateRect (0x2497a) <0>
+[1315] GetUserObjectSecurity (0x272fd) <0> stub
+[1316] EnumPropsA (0x711f) <0>
+[1317] SetParent (0x25483) <0>
+[1318] UnregisterHotKey (0x272d0) <0> stub
+[1326] GetTopWindow (0x24a01) <0>
+[1330] GetClipboardOwner (0x24ee3) <0>
+[1339] WaitForInputIdle (0x272d0) <0> stub
+[1343] CharUpperBuffW (0x86fe) <0>
+[1344] ShowWindow (0x6e22) <0>
+[1354] GetDlgItemTextW (0x272ee) <0> stub
+[1355] GetMenu (0x24bd3) <0>
+[1356] FlashWindow (0x252fd) <0>
+[1363] GetKeyboardType (0x25366) <0>
+[1364] IsClipboardFormatAvailable (0x24e20) <0>
+[1365] IsWindowEnabled (0x24a79) <0>
+[1376] GetOpenClipboardWindow (0x252df) <0>
+[1377] LoadAcceleratorsA (0x24f3d) <0>
+[1378] UnlockWindowStation (0x272c1) <0> stub
+[1400] LoadImageW (0x2730c) <0> stub
+[1401] DefFrameProcW (0x272fd) <0> stub
+[1402] ShowCaret (0x2492f) <0>
+[1403] TranslateAccelerator (0x258da) <0>
+[1410] SetRectEmpty (0x738e) <0>
+[1411] EnableScrollBar (0x252ee) <0>
+[1423] GetUpdateRgn (0x24b17) <0>
+[1424] GetClientRect (0x24812) <0>
+[1437] CreateDialogIndirectParamW (0x272fd) <0> stub
+[1438] CallWindowProcA (0x70ad) <0>
+[1445] RegisterServicesProcess (0x272c1) <0> stub
+[1446] ShowStartGlass (0x272c1) <0> stub
+[1454] UnhookWindowsHook (0x6d37) <0>
+[1463] GetMenuItemInfoA (0x272ee) <0> stub
+[1467] InvalidateRect (0x2485d) <0>
+[1471] GetInternalWindowPos (0x272df) <0> stub
+[1472] GetDoubleClickTime (0x25348) <0>
+[1478] CallMsgFilterW (0x272d0) <0> stub
+[1487] KillSystemTimer (0x272d0) <0> stub
+[1488] LockWindowUpdate (0x252c1) <0>
+[1500] GetDlgCtrlID (0x2502d) <0>
+[1506] SendMessageTimeoutA (0x2731b) <0> stub
+[1507] EqualRect (0x757b) <0>
+[1508] UnpackDDElParam (0x2500f) <0>
+[1509] SetUserObjectSecurity (0x272df) <0> stub
+[1512] ChildWindowFromPointEx (0x272ee) <0> stub
+[1513] ServerSetFunctionPointers (0x27366) <0> stub
+[1514] GetTabbedTextExtentA (0x24f2e) <0>
+[1515] SetWindowsHookA (0x6cef) <0>
+[1516] CreateWindowStationA (0x272c1) <0> stub
+[1526] GetInputDesktop (0x272b4) <0> stub
+[1531] GetClassInfoExA (0x7325) <0>
+[1534] UpdatePerUserSystemParameters (0x272b4) <0> stub
+[1535] DrawTextW (0x272fd) <0> stub
+[1536] DdeQueryStringA (0x25627) <0>
+[1537] SetTimer (0x248d5) <0>
+[1538] MapVirtualKeyA (0x25744) <0>
+[1552] SetDlgItemTextW (0x272df) <0> stub
+[1553] SetMenu (0x24c87) <0>
+[1554] InSendMessage (0x253fc) <0>
+[1555] ReplyMessage (0x25429) <0>
+[1556] RegisterLogonProcess (0x272d0) <0> stub
+[1562] InsertMenuItemW (0x272ee) <0> stub
+[1563] GetCursorPos (0x24a6a) <0>
+[1573] LoadBitmapW (0x272d0) <0> stub
+[1574] DragObject (0x272fd) <0> stub
+[1575] MessageBoxExW (0x272fd) <0> stub
+[1576] SendMessageA (0x25952) <0>
+[1584] TabbedTextOutW (0x2732a) <0> stub
+[1585] GetKeyboardLayoutNameA (0x272c1) <0> stub
+[1586] BeginPaint (0x2483f) <0>
+[1587] CheckRadioButton (0x25258) <0>
+[1588] RegisterHotKey (0x272ee) <0> stub
+[1594] RegisterSystemThread (0x272d0) <0> stub
+[1595] LoadRemoteFonts (0x272b4) <0> stub
+[1596] GetIconInfo (0x8a5c) <0>
+[1603] DlgDirSelectComboBoxExW (0x272ee) <0> stub
+[1611] GetDlgItemInt (0x25339) <0>
+[1629] CharLowerBuffW (0x8628) <0>
+[1634] GetMenuItemInfoW (0x272ee) <0> stub
+[1635] GetWindowTextW (0x272df) <0> stub
+[1636] ShowCursor (0x24b26) <0>
+[1637] UnregisterClassA (0x250a5) <0>
+[1644] ChangeDisplaySettingsW (0x272d0) <0> stub
+[1645] IsCharAlphaNumericA (0xaa9e) <0>
+[1649] SetMenuItemInfoA (0x272ee) <0> stub
+[1650] SendDlgItemMessageA (0x258f8) <0>
+[1651] GetClassInfoA (0x24e02) <0>
+[1666] ShowOwnedPopups (0x254a1) <0>
+[1667] PostThreadMessageA (0x6d8a) <0>
+[1670] CreateCursor (0x251fe) <0>
+[1671] SetInternalWindowPos (0x272ee) <0> stub
+[1672] SetDoubleClickTime (0x25474) <0>
+[1679] PaintDesktop (0x272c1) <0> stub
+[1680] CopyIcon (0x250e1) <0>
+[1681] ToUnicode (0x2730c) <0> stub
+[1682] IsChild (0x24f79) <0>
+[1683] SetLogonNotifyWindow (0x272d0) <0> stub
+[1691] GetWindowRect (0x24920) <0>
+[1692] GetClassNameA (0x24a2e) <0>
+[1698] LookupIconIdFromDirectoryEx (0x272fd) <0> stub
+[1699] CharToOemA (0x24450) <0>
+[1700] DlgDirListComboBoxA (0x254fb) <0>
+[1710] EnumDisplaySettingsA (0x2731b) <0> stub
+[1711] UserRegisterWowHandlers (0x272d0) <0> stub
+[1712] CreateWindowStationW (0x272ee) <0> stub
+[1713] GetTabbedTextExtentW (0x272fd) <0> stub
+[1714] GetCaretPos (0x24dd5) <0>
+[1715] EnumChildWindows (0x250c3) <0>
+[1726] CreateIconFromResourceEx (0x2731b) <0> stub
+[1727] OemToCharA (0x24441) <0>
+[1728] InsertMenuA (0x24e98) <0>
+[1729] DeferWindowPos (0x24c1e) <0>
+[1748] DialogBoxIndirectParamW (0x272fd) <0> stub
+[1749] DdeFreeDataHandle (0x25609) <0>
+[1750] DdePostAdvise (0x256ea) <0>
+[1751] WinHelpA (0x7b08) <0>
+[1755] LoadAcceleratorsW (0x272d0) <0> stub
+[1756] GetWindowLongW (0x272d0) <0> stub
+[1757] EnumPropsExA (0x70d3) <0>
+[1758] TrackPopupMenu (0x254bf) <0>
+[1759] ChangeMenuA (0x249f2) <0>
+[1760] GetNextDlgGroupItem (0x253b1) <0>
+[1770] EnumWindowStationsA (0x272d0) <0> stub
+[1777] GetMenuDefaultItem (0x272d0) <0> stub
+[1778] ShowScrollBar (0x24fd3) <0>
+[1779] CreateWindowExA (0x6e95) <0>
+[1780] SendMessageW (0x272ee) <0> stub
+[1791] DdeGetLastError (0x255a0) <0>
+[1792] SetCursorPos (0x25087) <0>
+[1797] QuerySendMessage (0x272c1) <0> stub
+[1798] CallMsgFilter (0x258bc) <0>
+[1799] GetMenuStringA (0x24c00) <0>
+[1800] RegisterClassA (0x24df3) <0>
+[1810] FindWindowExA (0x272ee) <0> stub
+[1811] GetShellWindow (0x272b4) <0> stub
+[1812] DefDlgProcA (0x25907) <0>
+[1827] ScreenToClient (0x24989) <0>
+[1828] ClientToScreen (0x24a10) <0>
+[1829] MoveWindow (0x24ab9) <0>
+[1841] SetDlgItemInt (0x24fc4) <0>
+[1854] UnregisterClassW (0x272d0) <0> stub
+[1855] ToAscii (0x250ff) <0>
+[1861] EnumThreadWindows (0x6d68) <0>
+[1864] SetMenuItemInfoW (0x272ee) <0> stub
+[1865] SetWindowTextW (0x272d0) <0> stub
+[1871] RegisterWindowMessageA (0x24d68) <0>
+[1887] DestroyCursor (0x24e6b) <0>
+[1888] MsgWaitForMultipleObjects (0x272fd) <0> stub
+[1893] CreateIcon (0x24e5c) <0>
+[1902] EnumDisplaySettingsW (0x2731b) <0> stub
+[1903] EnableWindow (0x249e3) <0>
+[1909] ShowWindowAsync (0x272d0) <0> stub
+[1910] CharUpperA (0xa7ea) <0>
+[1911] CallNextHookEx (0x258cb) <0>
+[1912] MBToWCSEx (0x12000) <0>
+[1919] SetCaretPos (0x24a88) <0>
+[1920] MessageBoxW (0x272ee) <0> stub
+[1929] CharPrevExA (0x272ee) <0> stub
+[1930] SetCursorContents (0x272d0) <0> stub
+[1931] WinHelpW (0x272ee) <0> stub
+[1932] WindowFromDC (0x272c1) <0> stub
+[1940] EnumPropsExW (0x272df) <0> stub
+[1947] GetMessageTime (0x253a2) <0>
+[1959] MenuWindowProcA (0x272fd) <0> stub
+[1961] SetWindowLongW (0x272df) <0> stub
+[1962] GetKeyNameTextW (0x272df) <0> stub
+[1963] UnloadKeyboardLayout (0x272c1) <0> stub
+[1964] GetWindowPlacement (0x24f6a) <0>
+[1971] MessageBoxIndirectA (0x272c1) <0> stub
+[1979] SetMenuDefaultItem (0x272df) <0> stub
+[1981] InvertRect (0x25159) <0>
+[1982] IsDialogMessageA (0x734c) <0>
+[1989] MapVirtualKeyExA (0x272df) <0> stub
+[1990] SystemParametersInfoA (0x717d) <0>
+[1991] GetSysColor (0x247e5) <0>
+[1997] LoadStringW (0x272ee) <0> stub
+[2005] SetShellWindow (0x272c1) <0> stub
+[2006] DrawFrame (0x272ee) <0> stub
+[2007] GetCaretBlinkTime (0x24cf0) <0>
+[2008] GetNextDlgTabItem (0x253c0) <0>
+[2016] wvsprintfW (0x272df) <0> stub
+[2017] GetKeyState (0x248c6) <0>
+[2018] GetClipboardViewer (0x2531b) <0>
+[2027] CreateAcceleratorTableW (0x272d0) <0> stub
+[2028] SendNotifyMessageA (0x272ee) <0> stub
+[2037] DdeImpersonateClient (0x272c1) <0> stub
+[2038] DdeConnect (0x25195) <0>
+[2048] GetMenuItemCount (0x24ac8) <0>
+[2054] DlgDirListW (0x272fd) <0> stub
+[2055] CloseDesktop (0x272c1) <0> stub
+[2056] GetDlgItemTextA (0x24de4) <0>
+[2057] GetClassInfoW (0x272df) <0> stub
+[2065] DrawStateW (0x27348) <0> stub
+[2066] CharPrevA (0xa869) <0>
+[2074] GetDesktopWindow (0x24ce1) <0>
+[2081] EnumPropsW (0x272d0) <0> stub
+[2091] GetQueueStatus (0x253de) <0>
+[2092] InvalidateRgn (0x24ea7) <0>
+[2093] GetClassNameW (0x272df) <0> stub
+[2100] GetFocus (0x249a7) <0>
+[2104] IsCharLowerA (0xaa12) <0>
+[2105] DdeFreeStringHandle (0x25636) <0>
+[2106] VkKeyScanA (0x24ff1) <0>
+[2107] DispatchMessageA (0x25961) <0>
+[2116] SwitchDesktop (0x272c1) <0> stub
+[2119] DrawFrameControl (0xa3d5) <0>
+[2120] BringWindowToTop (0x24dc6) <0>
+[2128] UserClientDllInitialize (0x272df) <0> stub
+[2134] GetWindowRgn (0x272d0) <0> stub
+[2135] IntersectRect (0x7458) <0>
+[2136] ArrangeIconicWindows (0x2522b) <0>
+[2142] GetPropA (0x24e2f) <0>
+[2152] TranslateMDISysAccel (0x2588f) <0>
+[2153] GetForegroundWindow (0x249c5) <0>
+[2166] ChangeClipboardChain (0x2523a) <0>
+[2167] IsDialogMessageW (0x272d0) <0> stub
+[2168] SetWindowPlacement (0x24fa6) <0>
+[2173] FindWindowExW (0x272ee) <0> stub
+[2174] MapVirtualKeyExW (0x272df) <0> stub
+[2175] SendMessageCallbackA (0x2730c) <0> stub

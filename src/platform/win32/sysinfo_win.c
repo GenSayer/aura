@@ -102,6 +102,8 @@ static void os_name(char *out, size_t cap)
         /* AuSysInfo.os holds 40 bytes: "Windows NT 4.0.1381 Service Pack 6". */
         snprintf(out, cap, "Windows NT %lu.%lu.%lu%s%.14s", maj % 100, min % 100, build % 100000,
                  v.szCSDVersion[0] ? " " : "", v.szCSDVersion);
+    } else if (v.dwPlatformId == VER_PLATFORM_WIN32s) {
+        snprintf(out, cap, "Windows %lu.%lu, Win32s %lu", maj % 100, min % 100, build);
     } else {
         const char *name = min >= 90 ? "Windows Me" : min >= 10 ? "Windows 98" : "Windows 95";
         snprintf(out, cap, "%s (%lu.%lu.%lu)", name, maj, min, build);
@@ -129,6 +131,8 @@ static void ua_platform(char *out, size_t cap, const OSVERSIONINFOA *v, unsigned
     }
     if (v->dwPlatformId == VER_PLATFORM_WIN32_NT)
         snprintf(out, cap, "Windows NT %lu.%lu%s", maj % 100, min % 100, cpu);
+    else if (v->dwPlatformId == VER_PLATFORM_WIN32s)
+        snprintf(out, cap, "Windows 3.1");
     else
         snprintf(out, cap, "%s", min >= 90 ? "Windows 98; Win 9x 4.90" : min >= 10 ? "Windows 98" : "Windows 95");
 }
