@@ -74,10 +74,9 @@ The build must finish without warnings, and the tests must still pass
 The x86 program is being made to run on Windows 3.1 with Win32s 1.30c.
 On 2026-12-21 it started on Windows for Workgroups 3.11 in 86Box (Pentium
 100 MHz, 64 MB), painted the start page, kept the time with `TZ` set and
-quit cleanly. It also fetched its blocklist over HTTPS and loaded
-`https://frogfind.com/`, kept its profile and cache in 8.3 names, and
-took its keyboard shortcuts; other pages from the network are not tried
-yet.
+quit cleanly. It kept its profile and cache in 8.3 names, took its
+keyboard shortcuts, and loaded pages over HTTPS and plain HTTP (the
+table below).
 
 | To | Run |
 |---|---|
@@ -101,10 +100,31 @@ import check fails on those ("To check imports").
 | fonts and roots | `tools/short-fonts.py` gives the files 8.3 names, and `au_win_asset_path` cuts names to match |
 | profile names | DOS cuts a longer name without a word ("Local Storage" is `LOCAL ST`). `au_win_profile_path` gives each folder and file its name from `au_dos_name` (`dosnames_win.c`): the name itself in capitals where it fits 8 characters, else two of its letters, `~` and a hash (`LO~S9ZDQ`). Each folder keeps the long names written in it in `~NAMES`, one to a line, so a listing gives them back; the file drops removed names once they are most of it. A safe write goes through `~AURA.TMP` and `~AURA.OLD` |
 | downloads | in `DOWNLOAD` beside `Aura.exe`, written to `AU<id>.PRT`, then named by `au_dos_download_name`: `REPORT.PDF` as it is, `Annual Report 2026.pdf` as `ANNUAL~1.PDF`, or `~2` and on where that is taken. A save dialog offers the same kind of name |
+| network | Winsock 1.1 as it is elsewhere: `WSAAsyncSelect` and `WSAAsyncGetHostByName` need no threads, and `send` and `recv` of up to 64 KB pass through the 16-bit `WINSOCK.DLL`. The user agent says `Windows 3.1`, as Internet Explorer 5 does there (`Mozilla/4.0 (compatible; MSIE 5.0; Windows 3.1)`) |
 | keyboard shortcuts | `CreateAcceleratorTable` makes nothing, so `au_win_translate_accel` (`menus.c`) matches the key and its Ctrl, Shift and Alt itself, brings the menu up to date with `WM_INITMENU`, and takes the key without a command where the item is grey |
 
 Test the names with `test_win32_dosnames`, and the profile over them with
 `test_win32_services` (both in `./build.sh test` on Windows).
+
+Pages on Windows for Workgroups 3.11, Win32s 1.30c, 86Box Pentium 100
+MHz with 64 MB, Microsoft TCP/IP-32 over SLiRP, 2026-12-21:
+
+| Page | Result |
+|---|---|
+| `https://news.ycombinator.com/` | whole page |
+| `https://en.wikipedia.org/` | whole page with its images and scripts, 29 resources, done within 70 s |
+| `https://frogfind.com/`, `68k.news` (redirected to `https://frogfind.com/news`) | whole page |
+| `info.cern.ch` | refused: its certificate expired on 2026-11-24, as the host sees too |
+| `neverssl.com` | over plain HTTP, after the HTTPS-first page |
+| the blocklist, 638 KB over HTTPS | saved |
+
+Writing to the profile is slow: the HTTP cache wrote 46 files in 6.3 s,
+about 137 ms each (each is a temporary file, a rename and a line in
+`~NAMES`).
+
+Still to do: memory limits, file dialogs (`SHBrowseForFolder` is a stub),
+and long scripts, which stop all of Windows. In System Status, Page Down
+goes to the page behind the window.
 
 ## Toolchains
 
