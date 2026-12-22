@@ -99,7 +99,9 @@ cp LICENSE "$d/Licences/Aura.txt"
 cp third_party/mbedtls/LICENSE "$d/Licences/MbedTLS.txt"
 if [ "$arch" = win32s ]; then qjs=QuickJS; else qjs=QuickJS-ng; fi
 cp third_party/quickjs/LICENSE "$d/Licences/$qjs.txt"
-sed "s/@VERSION@/$version/" packaging/win32/README.txt >"$d/README.txt"
+readme=README.txt
+[ "$arch" != win32s ] || readme=README-win32s.txt
+sed "s/@VERSION@/$version/" "packaging/win32/$readme" >"$d/README.txt"
 # Notepad of the time shows a file without carriage returns as one line.
 for f in "$d"/README.txt "$d"/Licences/*.txt; do
     sed -i 's/\r*$/\r/' "$f"
