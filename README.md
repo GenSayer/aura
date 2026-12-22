@@ -202,8 +202,9 @@ WOFF or TrueType, variable fonts included).
 ### On Windows
 
 Build the Windows port on Windows, in Git Bash, with CMake and the
-compilers in `comp/`: MinGW-w64, and Clang with a Windows SDK for some
-processors. `docs/win32.md` lists them. To build the x86 release zip, run:
+compilers in `comp/`: MinGW-w64, and Clang with or without a Windows SDK 
+for some processors. `docs/win32.md` lists them. To build the x86 release 
+zip, run:
 
 ```bash
 tools/package-win32.sh x86
