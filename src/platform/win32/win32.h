@@ -254,7 +254,7 @@ void au_win_edit(AuEditAction a);
 void au_win_browser_host(AuBrowserHost *out);
 void au_win_modal_begin(void);
 void au_win_modal_end(void);
-void au_win_hide_windows(void); /* every window, before the program ends */
+void au_win_drop_windows(void); /* destroys every window, just before the program ends */
 bool au_win_ask(HWND parent, const char *message, const char *detail);
 void au_win_notice(HWND parent, const char *message, const char *detail);
 void au_win_copy_text(const char *utf8, size_t len);

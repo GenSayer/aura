@@ -726,12 +726,23 @@ static void dialog_finish(Dialog *d, HWND owner, int width, int y, bool cancel)
     MoveWindow(d->hwnd, px < work.left ? work.left : px, py < work.top ? work.top : py, w, h, FALSE);
 }
 
-void au_win_hide_windows(void)
+/* Destroys hwnd, with what it owns and holds, without its own procedure:
+ * that would free the model's part, which code on the stack may use. */
+static void drop_window(HWND hwnd)
+{
+    if (!hwnd)
+        return;
+    SetWindowLongPtrA(hwnd, GWLP_WNDPROC, (LONG_PTR)DefWindowProcA);
+    DestroyWindow(hwnd);
+}
+
+void au_win_drop_windows(void)
 {
     for (AuTool *t = tools; t; t = t->next)
-        ShowWindow(t->hwnd, SW_HIDE);
+        drop_window(t->hwnd);
     for (AuWin *w = au_win.wins; w; w = w->next)
-        ShowWindow(w->hwnd, SW_HIDE);
+        drop_window(w->hwnd);
+    drop_window(au_win.msg_hwnd);
 }
 
 void au_win_enable_windows(bool on)

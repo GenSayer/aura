@@ -98,6 +98,7 @@ import check fails on those ("To check imports").
 | one Aura for a profile | the first one's window is looked for; `CreateMutex` says it works but does nothing |
 | threads and fibers | none: `au_win_stack_ops` (`coro_win.c`) switches between stacks of its own, for workers and page script. A long script parks as it does on NT, so the page scrolls and `WinMain` keeps giving time to other programs. Calls into 16-bit Windows accept such a stack, a message box's and the window procedure's included. 64 KB without memory lie below each stack |
 | memory | `GlobalMemoryStatus` gives 0 free once Windows swaps; `au_win_memory_free_kb` then says 1, as the model takes 0 for unknown and would allow the largest limits. `au_win_memory_low` refuses script more when memory and swap file together fall under 4 MB |
+| ending | call `ExitProcess` only after `au_win_drop_windows`: with Aura's windows left, Win32s faults in `WIN32S16.DLL` (0005:0632). `TerminateProcess` always fails |
 | scroll bars | they know no page size and keep 16-bit positions: `au_win_set_scroll` and `au_win_get_scroll` leave the page out of the range and scale a page taller than 32,767 pixels |
 | choosing a folder | `SHBrowseForFolder` is a stub, so the file dialog stands in, as on NT 3.51 |
 | fonts and roots | `tools/short-fonts.py` gives the files 8.3 names, and `au_win_asset_path` cuts names to match |
@@ -133,7 +134,7 @@ MB of script memory, a download, a page 60,000 pixels tall, and the Open,
 Save As and folder dialogs.
 
 Out of memory, Aura on any Windows now first drops the documents kept for
-Back and Forward, background tabs and saved web storage, then hides its
+Back and Forward, background tabs and saved web storage, then destroys its
 windows, says so and closes (`release_caches` and `out_of_memory` in
 `main.c`). 256 KB kept from the start pay for the message. The next start
 offers the session. To see it, open an HTML page without an end on NT 3.51
