@@ -122,8 +122,6 @@ memory and CPU, but there is only so much we can do there.
 The same limits apply. Two more are specific to old versions of Windows:
 
 - On Windows 95, a page's long scripts freeze the window until they end.
-- On a 256-colour display, pages and images show in only 16 colours. Use a
-  high-colour or true-colour mode if you can.
 
 ## Download
 
